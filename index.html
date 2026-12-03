@@ -1,0 +1,2791 @@
+<!DOCTYPE html>
+<html lang="ka" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>რა? სად? როდის?</title>
+
+  <!-- Google Fonts: Noto Sans Georgian -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Georgian"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-outer: #060d18;
+      --bg-card: #0a1526;
+      --gold: #f4c152;
+      --steel: #8da2be;
+      --slate-soft: #a8b8d0;
+      --live-green: #34d399;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #060d18;
+      color: #ffffff;
+      font-family: 'Noto Sans Georgian', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    body {
+      background-image: radial-gradient(circle at 50% -10%, rgba(244, 193, 82, 0.08) 0%, transparent 55%);
+    }
+
+    /* Subtle scrollbar */
+    .custom-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #060d18; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #1e2d48; border-radius: 9999px; }
+
+    /* Score pills */
+    .score-pill {
+      position: relative;
+      width: 64px;
+      height: 38px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      transition: transform 0.14s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .score-pill-1 {
+      background-color: #14533c;
+      color: #4ade80;
+      border: 1px solid #227a59;
+    }
+
+    .score-pill-0 {
+      background-color: #4c2330;
+      color: #f87171;
+      border: 1px solid #753448;
+    }
+
+    .score-pill-null {
+      background-color: #132035;
+      color: #64748b;
+      border: 1px solid #1f314d;
+    }
+
+    /* Unpublished (dirty) score cell highlight in Admin mode */
+    body.mode-admin .score-pill-dirty {
+      border: 1.5px dashed #f4c152 !important;
+      box-shadow: 0 0 12px rgba(244, 193, 82, 0.32);
+    }
+    body.mode-admin .score-pill-dirty::after {
+      content: '';
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background-color: #f4c152;
+      box-shadow: 0 0 8px rgba(244, 193, 82, 0.9);
+    }
+
+    /* Reveal animation on Viewer screen when published */
+    @keyframes revealPop {
+      0% { transform: scale(0.84); box-shadow: 0 0 0 0 rgba(244, 193, 82, 0.7); }
+      55% { transform: scale(1.1); box-shadow: 0 0 22px 4px rgba(244, 193, 82, 0.45); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 193, 82, 0); }
+    }
+    .reveal-pop {
+      animation: revealPop 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Admin-only interactive states */
+    body.mode-admin .score-pill { cursor: pointer; }
+    body.mode-admin .score-pill:hover { transform: translateY(-1px); filter: brightness(1.15); }
+    body.mode-admin .score-pill:active { transform: scale(0.95); }
+    body.mode-viewer .score-pill { cursor: default; pointer-events: none; }
+
+    /* Inline editable elements (Admin only) */
+    body.mode-admin .inline-editable {
+      cursor: pointer;
+      border-radius: 6px;
+      padding: 2px 6px;
+      margin: -2px -6px;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    body.mode-admin .inline-editable:hover {
+      background-color: rgba(244, 193, 82, 0.09);
+      border-color: rgba(244, 193, 82, 0.35);
+    }
+    body.mode-admin .inline-editable::after {
+      content: ' ✎';
+      font-size: 0.65em;
+      opacity: 0;
+      color: #f4c152;
+      transition: opacity 0.15s ease;
+      vertical-align: middle;
+    }
+    body.mode-admin .inline-editable:hover::after { opacity: 0.85; }
+    body.mode-viewer .inline-editable { cursor: default; }
+
+    /* Active Question Column Highlight */
+    .active-col-head {
+      color: #f4c152 !important;
+      background: linear-gradient(180deg, rgba(244, 193, 82, 0.2) 0%, rgba(244, 193, 82, 0.04) 100%);
+      border-radius: 8px 8px 0 0;
+    }
+    .active-col-cell {
+      background-color: rgba(244, 193, 82, 0.06);
+      box-shadow: inset 0 0 18px rgba(244, 193, 82, 0.07);
+    }
+
+    /* Pulsing LIVE dot */
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+      50% { opacity: 0.85; transform: scale(1.12); box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+    }
+    .live-dot { animation: livePulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+    /* Publish button glow when dirty */
+    @keyframes publishGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 193, 82, 0.55); }
+      50% { box-shadow: 0 0 20px 3px rgba(52, 211, 153, 0.45); }
+    }
+    .publish-ready-btn {
+      animation: publishGlow 2s ease-in-out infinite;
+    }
+
+    /* Viewer mode centering */
+    body.mode-viewer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* 100% OPAQUE Studio Overlays */
+    .studio-opaque-bg {
+      background: radial-gradient(circle at 50% 35%, #112240 0%, #060d18 60%, #030710 100%);
+      opacity: 1;
+    }
+    .studio-beams {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        conic-gradient(from 165deg at 50% -15%, transparent 0deg, rgba(244, 193, 82, 0.09) 14deg, transparent 28deg, rgba(244, 193, 82, 0.06) 42deg, transparent 58deg),
+        radial-gradient(circle at 50% 45%, rgba(244, 193, 82, 0.08) 0%, transparent 55%);
+    }
+
+    @keyframes spotlightEnter {
+      0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .spotlight-enter { animation: spotlightEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes scorePop {
+      0% { transform: scale(0.86); }
+      60% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .score-pop { animation: scorePop 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    .gold-glow {
+      text-shadow: 0 0 46px rgba(244, 193, 82, 0.42), 0 10px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Hide admin controls inside overlays in Viewer mode */
+    body.mode-viewer .spotlight-nav-btn,
+    body.mode-viewer .spotlight-close-wrap,
+    body.mode-viewer .spotlight-counter-wrap,
+    body.mode-viewer .overlay-close-btn {
+      display: none !important;
+    }
+
+    /* Timer urgent pulse */
+    @keyframes urgentPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.5); }
+      50% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
+    }
+    .timer-urgent { animation: urgentPulse 0.9s infinite; }
+
+    /* Floating Viewer Fullscreen & Return Controls (auto-hide) */
+    #viewerFloatingControls {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    #viewerFloatingControls.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+
+<body class="mode-admin selection:bg-amber-400/25 selection:text-amber-200">
+  <!-- ==================== MAIN WRAPPER ==================== -->
+  <div id="appWrapper" class="w-full max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 transition-all duration-300">
+
+    <!-- ==================== ADMIN CONTROL PANEL (100% HIDDEN IN VIEWER MODE) ==================== -->
+    <section id="adminPanel" class="mb-5 space-y-2.5">
+
+      <!-- Bar 1: STAGED PUBLISH WORKFLOW BAR (Draft -> Live) -->
+      <div id="publishBar" class="flex flex-wrap items-center justify-between gap-3 bg-[#0a1526] border border-slate-400/15 rounded-xl px-4 py-3 shadow-lg">
+        <!-- Left: Mode Toggle + Sync Status Pill -->
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Manual Publish vs Instant Live Toggle -->
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input id="toggleManualPublish" type="checkbox" checked class="sr-only peer" />
+            <div class="relative w-10 h-5 bg-[#16243d] border border-slate-500/30 rounded-full peer peer-checked:bg-amber-500/30 peer-checked:border-[#f4c152]/60 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-300 peer-checked:after:bg-[#f4c152] after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:after:translate-x-5"></div>
+            <span id="publishModeLabel" class="text-xs font-bold text-[#f4c152]">ხელით გამოქვეყნება</span>
+          </label>
+
+          <div class="h-4 w-px bg-[#1e2d48] hidden sm:block"></div>
+
+          <!-- Draft vs Live Diff Status Pill -->
+          <div id="draftStatusPill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/35 text-xs font-semibold text-emerald-300">
+            <span>✓ ეკრანთან სინქრონშია</span>
+          </div>
+        </div>
+
+        <!-- Right: Publish & Revert Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btnRevertDraft"
+            type="button"
+            class="hidden px-3 py-1.5 rounded-lg bg-[#152238] hover:bg-rose-500/15 border border-[#263b5e] hover:border-rose-500/40 text-xs font-semibold text-slate-300 hover:text-rose-300 transition"
+            title="შეუნახავი ცვლილებების გაუქმება და ეკრანის მდგომარეობაზე დაბრუნება"
+          >
+            ↩ გაუქმება
+          </button>
+
+          <button
+            id="btnPublishLive"
+            type="button"
+            disabled
+            class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#152238] border border-[#263b5e] text-xs font-extrabold text-slate-400 cursor-not-allowed transition"
+            title="ცვლილებების გაშვება მაყურებლის ეკრანზე (Ctrl+Enter)"
+          >
+            <span>🚀 ეკრანზე გაშვება</span>
+            <kbd class="hidden sm:inline-block ml-1 px-1.5 py-0.5 rounded bg-black/25 text-[10px] font-mono opacity-80">Ctrl+↵</kbd>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bar 2: Room, Real-Time Sync Status & Audience Launch -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 bg-[#0a1526] border border-slate-400/15 rounded-xl px-3.5 py-2.5 shadow-lg">
+        <!-- Left: Room + Sync Status -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-[#8da2be]">ოთახი:</span>
+          <input
+            id="roomCodeInput"
+            type="text"
+            value="main-championship"
+            class="w-36 sm:w-40 px-2.5 py-1 rounded-lg bg-[#060d18] border border-[#1e2d48] text-xs font-mono text-[#f4c152] focus:outline-none focus:border-[#f4c152]"
+            placeholder="room-code"
+          />
+          <button
+            id="btnJoinRoom"
+            type="button"
+            class="px-2.5 py-1 rounded-lg bg-[#152238] hover:bg-[#1e3150] border border-[#263b5e] text-xs font-medium text-slate-200 transition"
+          >
+            შეცვლა
+          </button>
+
+          <div class="h-4 w-px bg-[#1e2d48] hidden sm:block"></div>
+
+          <div id="syncStatusPill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-[11px] font-medium text-sky-300">
+            <span id="syncDot" class="w-2 h-2 rounded-full bg-sky-400"></span>
+            <span id="syncLabel">ლოკალური სინქრონიზაცია</span>
+          </div>
+
+          <div id="audienceWinBadge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-[11px] font-semibold text-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+            <span>მაყურებლის ფანჯარა დაკავშირებულია</span>
+          </div>
+        </div>
+
+        <!-- Right: Audience Window, Viewer Mode, Copy Link -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button
+            id="btnOpenAudienceWindow"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/45 text-xs font-bold text-emerald-300 transition shadow"
+          >
+            📺 მაყურებლის ეკრანი (ახალ ფანჯარაში)
+          </button>
+
+          <button
+            id="btnSwitchToViewerHere"
+            type="button"
+            class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-xs font-semibold text-[#f4c152] transition"
+          >
+            🖥️ ამ ეკრანზე მაყურებლის რეჟიმი
+          </button>
+
+          <button
+            id="btnCopyLink"
+            type="button"
+            class="px-2.5 py-1.5 rounded-lg bg-[#152238] hover:bg-[#1e3150] border border-[#263b5e] text-xs font-medium text-slate-200 transition"
+            title="ოთახის კოდის/ბმულის კოპირება"
+          >
+            🔗 ბმულის კოპირება
+          </button>
+        </div>
+      </div>
+
+      <!-- Bar 3: Studio Controls (Timer, Podium, Break, Sound) -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 bg-[#0a1526]/95 border border-slate-400/15 rounded-xl px-3.5 py-2.5">
+        <!-- Timer Controls -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-semibold text-[#8da2be] mr-0.5">⏱ ტაიმერი:</span>
+          <div class="inline-flex items-center rounded-lg bg-[#060d18] border border-[#1e2d48] overflow-hidden text-[11px]">
+            <button data-timer-preset="60" type="button" class="timer-preset-btn px-2 py-1 hover:bg-[#152238] text-slate-300 transition">60წმ</button>
+            <button data-timer-preset="30" type="button" class="timer-preset-btn px-2 py-1 hover:bg-[#152238] text-slate-300 border-l border-[#1e2d48] transition">30წმ</button>
+            <button data-timer-preset="20" type="button" class="timer-preset-btn px-2 py-1 hover:bg-[#152238] text-slate-300 border-l border-[#1e2d48] transition">20წმ</button>
+            <button data-timer-preset="10" type="button" class="timer-preset-btn px-2 py-1 hover:bg-[#152238] text-slate-300 border-l border-[#1e2d48] transition">10წმ</button>
+          </div>
+          <button
+            id="btnTimerStartPause"
+            type="button"
+            class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-semibold text-emerald-300 transition"
+          >
+            ▶ დაწყება
+          </button>
+          <button
+            id="btnTimerReset"
+            type="button"
+            class="px-2 py-1 rounded-lg bg-[#152238] hover:bg-[#1e3150] border border-[#263b5e] text-xs text-slate-300 transition"
+            title="ტაიმერის განულება"
+          >
+            ↺
+          </button>
+          <button
+            id="btnTimerToggleShow"
+            type="button"
+            class="px-2 py-1 rounded-lg bg-[#152238] hover:bg-[#1e3150] border border-[#263b5e] text-xs text-slate-300 transition"
+            title="ტაიმერის ჩვენება/დამალვა ეკრანზე"
+          >
+            👁 ეკრანზე
+          </button>
+          <button
+            id="btnSoundToggle"
+            type="button"
+            class="px-2 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-xs text-[#f4c152] transition"
+            title="გონგისა და ხმოვანი ეფექტების ჩართვა/გამორთვა"
+          >
+            🔊 ხმა
+          </button>
+        </div>
+
+        <!-- Show Overlays: Podium, Break -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button
+            id="btnOpenPodium"
+            type="button"
+            class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-xs font-semibold text-[#f4c152] transition"
+          >
+            🏆 კვარცხლბეკი
+          </button>
+
+          <button
+            id="btnToggleBreak"
+            type="button"
+            class="px-2.5 py-1.5 rounded-lg bg-[#152238] hover:bg-[#1e3150] border border-[#263b5e] text-xs font-medium text-slate-200 transition"
+          >
+            ⏸ შესვენება
+          </button>
+        </div>
+      </div>
+
+      <!-- Bar 4: Rounds, Teams, Questions, Auto-Sort, Undo, Clear, CSV -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 bg-[#0a1526]/90 border border-slate-400/15 rounded-xl px-3.5 py-2.5">
+        <div id="roundsBar" class="flex flex-wrap items-center gap-1.5"></div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button
+            id="btnAddCity"
+            type="button"
+            class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-xs font-semibold text-emerald-300 transition"
+          >
+            + გუნდი
+          </button>
+
+          <div id="questionCountControls" class="inline-flex items-center rounded-lg bg-[#152238] border border-[#263b5e] overflow-hidden">
+            <button id="btnRemoveQuestion" type="button" class="px-2 py-1.5 text-xs font-medium text-slate-300 hover:bg-[#1e3150] hover:text-white transition">− კითხვა</button>
+            <div class="w-px h-4 bg-[#263b5e]"></div>
+            <button id="btnAddQuestion" type="button" class="px-2 py-1.5 text-xs font-medium text-slate-300 hover:bg-[#1e3150] hover:text-white transition">+ კითხვა</button>
+          </div>
+
+          <button
+            id="btnToggleAutoSort"
+            type="button"
+            class="px-2.5 py-1.5 rounded-lg bg-[#152238] hover:bg-[#1e3150] border border-[#263b5e] text-xs font-medium text-slate-300 transition"
+          >
+            დალაგება: გამორთ.
+          </button>
+
+          <button
+            id="btnUndo"
+            type="button"
+            class="px-2.5 py-1.5 rounded-lg bg-[#152238] hover:bg-[#1e3150] border border-[#263b5e] text-xs font-medium text-slate-300 disabled:opacity-40 transition"
+            title="ბოლო მოქმედების გაუქმება (Ctrl+Z)"
+            disabled
+          >
+            ↶ უკან
+          </button>
+
+          <button
+            id="btnClearRound"
+            type="button"
+            class="px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-xs font-medium text-rose-300 transition"
+          >
+            გასუფთავება
+          </button>
+
+          <button
+            id="btnExportCsv"
+            type="button"
+            class="px-2.5 py-1.5 rounded-lg bg-[#152238] hover:bg-[#1e3150] border border-[#263b5e] text-xs font-medium text-slate-200 transition"
+          >
+            CSV ექსპორტი
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BROADCAST SCOREBOARD CARD ==================== -->
+    <main
+      id="scoreboardCard"
+      class="relative bg-[#0a1526] border border-slate-400/15 rounded-[18px] shadow-[0_28px_72px_rgba(0,0,0,0.72)] overflow-hidden"
+    >
+      <div class="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#f4c152]/45 to-transparent pointer-events-none"></div>
+
+      <!-- Card Header -->
+      <header class="px-6 sm:px-10 pt-6 pb-5">
+        <div class="flex items-center justify-between gap-4 mb-3">
+          <div
+            id="brandLabel"
+            data-edit-field="brandLabel"
+            class="inline-editable text-xs sm:text-[13px] font-semibold tracking-[0.14em] uppercase text-[#8da2be] select-none"
+          >
+            INTELLECTUAL CHAMPIONSHIP
+          </div>
+
+          <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider uppercase text-[#34d399]">
+            <span class="w-2 h-2 rounded-full bg-[#34d399] live-dot"></span>
+            <span>LIVE</span>
+          </div>
+        </div>
+
+        <div class="text-center space-y-2">
+          <div>
+            <h1
+              id="mainTitleEl"
+              data-edit-field="mainTitle"
+              class="inline-editable inline-block text-3xl sm:text-4xl md:text-[44px] font-extrabold text-[#f4c152] tracking-tight leading-tight"
+            >
+              რა? სად? როდის?
+            </h1>
+          </div>
+
+          <div class="flex items-center justify-center flex-wrap gap-1.5 text-sm sm:text-base font-medium text-[#a8b8d0]">
+            <span
+              id="roundNameInline"
+              data-edit-field="activeRoundName"
+              class="inline-editable font-semibold text-slate-200"
+            >
+              I ტური
+            </span>
+            <span class="text-[#4b6082] select-none">•</span>
+            <span
+              id="subSuffixInline"
+              data-edit-field="subSuffix"
+              class="inline-editable"
+            >
+              მიმდინარე შედეგები
+            </span>
+          </div>
+        </div>
+
+        <!-- Broadcast Countdown Timer Widget -->
+        <div id="broadcastTimerBar" class="hidden mt-5 max-w-md mx-auto bg-[#060d18]/90 border border-[#1e2d48] rounded-2xl px-5 py-3 shadow-inner">
+          <div class="flex items-center justify-between gap-4 mb-2">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#8da2be]">ფიქრის დრო</span>
+            <span id="timerDigits" class="text-2xl sm:text-3xl font-black tabular-nums text-[#f4c152]">01:00</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[#121e33] overflow-hidden">
+            <div id="timerProgress" class="h-full rounded-full bg-[#f4c152] transition-all duration-300" style="width: 100%;"></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="mx-6 sm:mx-10 border-t border-[#1d2b45]"></div>
+
+      <!-- Table Area -->
+      <div class="px-4 sm:px-10 pt-5 pb-8 overflow-x-auto custom-scroll">
+        <table class="w-full border-collapse min-w-[640px]">
+          <thead>
+            <tr id="tableHeadRow" class="text-xs sm:text-sm font-semibold text-[#8da2be]"></tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-[#152238]"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== 1. FULLSCREEN OPAQUE CITY SPOTLIGHT OVERLAY ==================== -->
+  <div
+    id="spotlightOverlay"
+    class="hidden fixed inset-0 z-50 studio-opaque-bg flex flex-col justify-between p-5 sm:p-10 select-none overflow-hidden"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="studio-beams"></div>
+
+    <div class="relative z-10 flex items-center justify-between gap-4 w-full max-w-6xl mx-auto">
+      <div class="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm">
+        <span id="spMainTitle" class="font-extrabold text-[#f4c152] tracking-tight">რა? სად? როდის?</span>
+        <span class="text-[#334666]">•</span>
+        <span id="spRoundSubtitle" class="font-medium text-[#a8b8d0]">I ტური • მიმდინარე შედეგები</span>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider uppercase text-[#34d399]">
+          <span class="w-2 h-2 rounded-full bg-[#34d399] live-dot"></span>
+          <span>LIVE</span>
+        </div>
+
+        <div class="spotlight-close-wrap">
+          <button
+            id="btnCloseSpotlight"
+            type="button"
+            class="px-3.5 py-1.5 rounded-xl bg-[#0a1526] hover:bg-[#172640] border border-[#263b5e] text-xs font-semibold text-slate-200 hover:text-white transition"
+          >
+            ცხრილზე დაბრუნება (ESC)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative z-10 flex-1 flex items-center justify-center w-full max-w-6xl mx-auto my-4">
+      <button
+        id="btnSpotlightPrev"
+        type="button"
+        class="spotlight-nav-btn absolute left-0 sm:left-2 z-20 w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-[#0a1526] hover:bg-[#172640] border border-[#263b5e] hover:border-[#f4c152]/70 text-slate-200 hover:text-[#f4c152] flex items-center justify-center shadow-2xl transition active:scale-95"
+        aria-label="წინა ქალაქი"
+      >
+        <svg class="w-6 h-6 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <div id="spotlightContent" class="text-center px-14 sm:px-24 max-w-4xl mx-auto spotlight-enter">
+        <h2
+          id="spCityName"
+          class="font-black text-[#f8fafc] tracking-tight leading-none mb-5 drop-shadow-[0_6px_24px_rgba(0,0,0,0.6)]"
+          style="font-size: clamp(3.2rem, 8.5vw, 6.8rem);"
+        >
+          ქუთაისი
+        </h2>
+
+        <div class="mb-4">
+          <span id="spRankBadge" class="inline-flex items-center px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold border">
+            1-ლი ადგილი
+          </span>
+        </div>
+
+        <div
+          id="spScoreValue"
+          class="font-black text-[#f4c152] leading-none tabular-nums gold-glow"
+          style="font-size: clamp(5rem, 13vw, 9.5rem);"
+        >
+          5
+        </div>
+
+        <div class="mt-2 text-base sm:text-xl font-semibold tracking-[0.22em] uppercase text-[#8da2be]">
+          ქულა
+        </div>
+
+        <div id="spBreakdown" class="mt-7 flex flex-wrap items-center justify-center gap-2"></div>
+      </div>
+
+      <button
+        id="btnSpotlightNext"
+        type="button"
+        class="spotlight-nav-btn absolute right-0 sm:right-2 z-20 w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-[#0a1526] hover:bg-[#172640] border border-[#263b5e] hover:border-[#f4c152]/70 text-slate-200 hover:text-[#f4c152] flex items-center justify-center shadow-2xl transition active:scale-95"
+        aria-label="შემდეგი ქალაქი"
+      >
+        <svg class="w-6 h-6 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="relative z-10 spotlight-counter-wrap flex items-center justify-center gap-3 w-full max-w-6xl mx-auto">
+      <span id="spCounter" class="px-3 py-1 rounded-full bg-[#0a1526] border border-[#1e2d48] text-xs font-semibold text-[#8da2be] tabular-nums">
+        1 / 5
+      </span>
+    </div>
+  </div>
+
+  <!-- ==================== 2. FULLSCREEN OPAQUE TOP-3 PODIUM OVERLAY ==================== -->
+  <div
+    id="podiumOverlay"
+    class="hidden fixed inset-0 z-50 studio-opaque-bg flex flex-col justify-between p-6 sm:p-10 select-none overflow-hidden"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="studio-beams"></div>
+    <canvas id="confettiCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+    <div class="relative z-20 flex items-center justify-between w-full max-w-6xl mx-auto">
+      <div id="podiumBrand" class="text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-[#8da2be]">INTELLECTUAL CHAMPIONSHIP</div>
+      <div class="flex items-center gap-3">
+        <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider uppercase text-[#34d399]">
+          <span class="w-2 h-2 rounded-full bg-[#34d399] live-dot"></span>
+          <span>LIVE</span>
+        </div>
+        <button
+          id="btnClosePodium"
+          type="button"
+          class="overlay-close-btn px-3.5 py-1.5 rounded-xl bg-[#0a1526] hover:bg-[#172640] border border-[#263b5e] text-xs font-semibold text-slate-200 transition"
+        >
+          დახურვა (ESC)
+        </button>
+      </div>
+    </div>
+
+    <div class="relative z-20 flex-1 flex flex-col items-center justify-center w-full max-w-5xl mx-auto my-4">
+      <div class="text-center mb-8 sm:mb-12">
+        <div class="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#f4c152] mb-2">გამარჯვებულთა სამეული</div>
+        <h2 id="podiumTitle" class="text-3xl sm:text-5xl font-black text-white tracking-tight">რა? სად? როდის?</h2>
+        <p id="podiumSubtitle" class="text-sm sm:text-base text-[#a8b8d0] mt-1">I ტური</p>
+      </div>
+      <div id="podiumGrid" class="w-full grid grid-cols-3 items-end gap-3 sm:gap-6 max-w-4xl mx-auto"></div>
+    </div>
+
+    <div class="relative z-20 h-4"></div>
+  </div>
+
+  <!-- ==================== 3. FULLSCREEN OPAQUE BREAK SCREEN ==================== -->
+  <div
+    id="breakOverlay"
+    class="hidden fixed inset-0 z-50 studio-opaque-bg flex flex-col justify-between p-6 sm:p-10 select-none overflow-hidden"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="studio-beams"></div>
+
+    <div class="relative z-10 flex items-center justify-between w-full max-w-6xl mx-auto">
+      <div id="breakBrand" class="text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-[#8da2be]">INTELLECTUAL CHAMPIONSHIP</div>
+      <div class="flex items-center gap-3">
+        <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider uppercase text-[#34d399]">
+          <span class="w-2 h-2 rounded-full bg-[#34d399] live-dot"></span>
+          <span>LIVE</span>
+        </div>
+        <button
+          id="btnCloseBreak"
+          type="button"
+          class="overlay-close-btn px-3.5 py-1.5 rounded-xl bg-[#0a1526] hover:bg-[#172640] border border-[#263b5e] text-xs font-semibold text-slate-200 transition"
+        >
+          დაბრუნება (ESC)
+        </button>
+      </div>
+    </div>
+
+    <div class="relative z-10 flex-1 flex flex-col items-center justify-center text-center max-w-3xl mx-auto px-4">
+      <div class="w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-3xl mb-6 shadow-xl">
+        🦉
+      </div>
+      <h2 id="breakMainTitle" class="text-4xl sm:text-6xl font-black text-[#f4c152] tracking-tight mb-5 gold-glow">
+        რა? სად? როდის?
+      </h2>
+      <p
+        id="breakMessageEl"
+        data-edit-field="breakMessage"
+        class="inline-editable text-xl sm:text-2xl font-semibold text-slate-200 leading-relaxed"
+      >
+        შესვენება • მალე დავბრუნდებით
+      </p>
+    </div>
+
+    <div class="relative z-10 h-4"></div>
+  </div>
+
+  <!-- ==================== FLOATING VIEWER CONTROLS (AUTO-HIDE IN 2.5s) ==================== -->
+  <div id="viewerFloatingControls" class="hidden fixed bottom-4 right-4 z-[60] flex items-center gap-2">
+    <button
+      id="btnViewerFullscreen"
+      type="button"
+      class="px-3.5 py-2 rounded-xl bg-[#0a1526]/85 hover:bg-[#152238] border border-white/15 text-xs font-semibold text-slate-200 backdrop-blur-md shadow-2xl transition"
+    >
+      ⛶ მთელ ეკრანზე (F)
+    </button>
+    <button
+      id="btnExitViewerMode"
+      type="button"
+      class="px-3.5 py-2 rounded-xl bg-[#0a1526]/85 hover:bg-[#152238] border border-[#f4c152]/35 text-xs font-semibold text-[#f4c152] backdrop-blur-md shadow-2xl transition"
+    >
+      ადმინ პანელი (Shift+A)
+    </button>
+  </div>
+
+  <!-- ==================== CUSTOM IN-APP MODALS ==================== -->
+  <div id="cityModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm bg-[#0a1526] border border-white/10 rounded-2xl p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="cityModalTitle" class="text-base font-bold text-white">გუნდის დამატება</h3>
+        <button id="closeCityModal" type="button" class="text-slate-400 hover:text-white p-1">✕</button>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-[#8da2be] mb-1.5">ქალაქის / გუნდის სახელი</label>
+        <input
+          id="cityModalInput"
+          type="text"
+          placeholder="მაგ: გორი"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-[#060d18] border border-[#263b5e] text-sm text-white focus:outline-none focus:border-[#f4c152]"
+        />
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="cancelCityModal" type="button" class="px-4 py-2 rounded-xl bg-[#152238] hover:bg-[#1e3150] text-xs font-medium text-slate-300 transition">გაუქმება</button>
+        <button id="saveCityModal" type="button" class="px-4 py-2 rounded-xl bg-[#f4c152] hover:bg-amber-300 text-xs font-bold text-slate-950 transition">შენახვა</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm bg-[#0a1526] border border-white/10 rounded-2xl p-6 shadow-2xl space-y-4">
+      <h3 id="confirmTitle" class="text-base font-bold text-white">დადასტურება</h3>
+      <p id="confirmMessage" class="text-sm text-slate-300 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="cancelConfirm" type="button" class="px-4 py-2 rounded-xl bg-[#152238] hover:bg-[#1e3150] text-xs font-medium text-slate-300 transition">გაუქმება</button>
+        <button id="okConfirm" type="button" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-xs font-bold text-white transition">დადასტურება</button>
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="toastEl"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#152238] border border-[#2b446e] text-xs font-medium text-white shadow-2xl opacity-0 pointer-events-none transition-all duration-200 translate-y-2"
+  ></div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import { getFirestore, doc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    // -------------------- URL Parameters & Mode --------------------
+    const urlParams = new URLSearchParams(window.location.search);
+    const viewParam = urlParams.get('view') || urlParams.get('mode');
+    let currentMode = viewParam === 'viewer' ? 'viewer' : 'admin';
+    let currentRoomId = sanitizeRoomId(urlParams.get('room') || 'main-championship');
+
+    function sanitizeRoomId(raw) {
+      const cleaned = String(raw || '').trim().toLowerCase().replace(/[^a-z0-9-_]/g, '');
+      return cleaned || 'main-championship';
+    }
+
+    // -------------------- Synthesized Studio Web Audio --------------------
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function getAudioCtx() {
+      if (!soundEnabled) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playGong(pitch = 110) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [pitch, pitch * 1.49, pitch * 2.02, pitch * 2.98].forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = idx === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(f, now);
+        osc.frequency.exponentialRampToValueAtTime(f * 0.985, now + 2.4);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(idx === 0 ? 0.28 : 0.1 / (idx + 1), now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 2.4);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 2.5);
+      });
+    }
+
+    function playWarningChime() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [660, 880].forEach((f, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now + i * 0.12);
+        gain.gain.setValueAtTime(0.001, now + i * 0.12);
+        gain.gain.linearRampToValueAtTime(0.16, now + i * 0.12 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.12);
+        osc.stop(now + i * 0.12 + 0.38);
+      });
+    }
+
+    function playRevealChime() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [587.33, 880, 1174.66].forEach((f, i) => {
+        const t = now + i * 0.07;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.14, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.48);
+      });
+    }
+
+    function playVictoryFanfare() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        const t = now + i * 0.13;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(f, t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.2, t + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + (i === 3 ? 1.4 : 0.45));
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + (i === 3 ? 1.45 : 0.5));
+      });
+    }
+
+    // ==================== STAGED ARCHITECTURE: draftState, liveState, overlayState ====================
+    const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+
+    function createDefaultBoardContent() {
+      return {
+        brandLabel: 'INTELLECTUAL CHAMPIONSHIP',
+        mainTitle: 'რა? სად? როდის?',
+        subSuffix: 'მიმდინარე შედეგები',
+        firstColHeader: 'ქალაქი',
+        autoSort: false,
+        activeRoundId: 'r1',
+        activeQuestionIdx: null,
+        teams: [
+          { id: 't1', name: 'ქუთაისი' },
+          { id: 't2', name: 'თბილისი' },
+          { id: 't3', name: 'ბათუმი' },
+          { id: 't4', name: 'რუსთავი' },
+          { id: 't5', name: 'ზუგდიდი' },
+        ],
+        rounds: [
+          {
+            id: 'r1',
+            name: 'I ტური',
+            questionCount: 6,
+            scores: {
+              t1: [1, 1, 1, 0, 1, 1],
+              t2: [1, 0, 1, 1, 1, 0],
+              t3: [1, 1, 0, 0, 1, 0],
+              t4: [0, 1, 0, 1, 0, 1],
+              t5: [1, 0, 0, 1, 0, 0],
+            },
+          },
+        ],
+      };
+    }
+
+    function createDefaultOverlayState() {
+      return {
+        spotlightTeamId: null,
+        showPodium: false,
+        showBreak: false,
+        breakMessage: 'შესვენება • მალე დავბრუნდებით',
+        publishSeq: 0,
+        timer: {
+          duration: 60,
+          remaining: 60,
+          running: false,
+          visible: false,
+          endAt: null,
+        },
+      };
+    }
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function normalizeBoardContent(raw) {
+      const def = createDefaultBoardContent();
+      const s = { ...def, ...(raw || {}) };
+      if (!Array.isArray(s.teams)) s.teams = def.teams;
+      if (!Array.isArray(s.rounds) || s.rounds.length === 0) s.rounds = def.rounds;
+      if (s.activeRoundId !== 'overall' && !s.rounds.some((r) => r.id === s.activeRoundId)) {
+        s.activeRoundId = s.rounds[0].id;
+      }
+      return s;
+    }
+
+    function normalizeAppState(raw) {
+      const defBoard = createDefaultBoardContent();
+      const defOverlay = createDefaultOverlayState();
+      if (!raw || typeof raw !== 'object') {
+        return {
+          manualPublishMode: true,
+          draftState: deepClone(defBoard),
+          liveState: deepClone(defBoard),
+          overlayState: deepClone(defOverlay),
+          updatedAt: Date.now(),
+        };
+      }
+      return {
+        manualPublishMode: raw.manualPublishMode !== undefined ? Boolean(raw.manualPublishMode) : true,
+        draftState: normalizeBoardContent(raw.draftState || defBoard),
+        liveState: normalizeBoardContent(raw.liveState || raw.draftState || defBoard),
+        overlayState: {
+          ...defOverlay,
+          ...(raw.overlayState || {}),
+          timer: { ...defOverlay.timer, ...((raw.overlayState && raw.overlayState.timer) || {}) },
+        },
+        updatedAt: raw.updatedAt || Date.now(),
+      };
+    }
+
+    let appState = normalizeAppState(null);
+    let lastRenderedPublishSeq = 0;
+    const undoStack = [];
+
+    function pushUndo() {
+      undoStack.push(deepClone(appState.draftState));
+      if (undoStack.length > 25) undoStack.shift();
+      document.getElementById('btnUndo').disabled = undoStack.length === 0;
+    }
+
+    // Count differences between draftState and liveState
+    function countUnpublishedChanges() {
+      const d = appState.draftState;
+      const l = appState.liveState;
+      if (JSON.stringify(d) === JSON.stringify(l)) return 0;
+
+      let count = 0;
+      if (d.brandLabel !== l.brandLabel) count++;
+      if (d.mainTitle !== l.mainTitle) count++;
+      if (d.subSuffix !== l.subSuffix) count++;
+      if (d.firstColHeader !== l.firstColHeader) count++;
+      if (d.autoSort !== l.autoSort) count++;
+      if (d.activeRoundId !== l.activeRoundId) count++;
+      if (d.activeQuestionIdx !== l.activeQuestionIdx) count++;
+
+      // Teams diff
+      if (d.teams.length !== l.teams.length) {
+        count += Math.abs(d.teams.length - l.teams.length);
+      }
+      d.teams.forEach((dt) => {
+        const lt = l.teams.find((x) => x.id === dt.id);
+        if (!lt) count++;
+        else if (lt.name !== dt.name) count++;
+      });
+
+      // Rounds & scores diff
+      if (d.rounds.length !== l.rounds.length) {
+        count += Math.abs(d.rounds.length - l.rounds.length);
+      }
+      d.rounds.forEach((dr) => {
+        const lr = l.rounds.find((x) => x.id === dr.id);
+        if (!lr) {
+          count++;
+        } else {
+          if (dr.name !== lr.name) count++;
+          if (dr.questionCount !== lr.questionCount) count++;
+          d.teams.forEach((t) => {
+            const dArr = (dr.scores && dr.scores[t.id]) || [];
+            const lArr = (lr.scores && lr.scores[t.id]) || [];
+            const maxLen = Math.max(dr.questionCount, lr.questionCount);
+            for (let i = 0; i < maxLen; i++) {
+              if ((dArr[i] ?? null) !== (lArr[i] ?? null)) count++;
+            }
+          });
+        }
+      });
+
+      return Math.max(1, count);
+    }
+
+    function isScoreCellDirty(roundId, teamId, qIdx) {
+      if (!appState.manualPublishMode) return false;
+      const dr = appState.draftState.rounds.find((r) => r.id === roundId);
+      const lr = appState.liveState.rounds.find((r) => r.id === roundId);
+      if (!dr) return false;
+      const dVal = (dr.scores?.[teamId]?.[qIdx]) ?? null;
+      if (!lr) return dVal !== null;
+      const lVal = (lr.scores?.[teamId]?.[qIdx]) ?? null;
+      return dVal !== lVal;
+    }
+
+    // Commit draft edits (auto-publishes if manualPublishMode is OFF)
+    function commitDraftChange() {
+      if (!appState.manualPublishMode) {
+        appState.liveState = deepClone(appState.draftState);
+        appState.overlayState.publishSeq += 1;
+      }
+      persistState();
+    }
+
+    // Publish draftState -> liveState
+    function publishDraftToLive() {
+      const diffCount = countUnpublishedChanges();
+      if (diffCount === 0) return;
+      appState.liveState = deepClone(appState.draftState);
+      appState.overlayState.publishSeq += 1;
+      playRevealChime();
+      persistState();
+      showToast('🚀 შედეგები გაშვებულია მაყურებლის ეკრანზე!');
+    }
+
+    // Revert draftState back to liveState
+    function revertDraftToLive() {
+      pushUndo();
+      appState.draftState = deepClone(appState.liveState);
+      persistState();
+      showToast('↩ ცვლილებები გაუქმდა');
+    }
+
+    // ==================== TRIPLE-REDUNDANT REAL-TIME SYNC ====================
+    // 1. Direct Popup Window (window.postMessage - 0ms latency)
+    // 2. BroadcastChannel (same-origin tab sync)
+    // 3. Firebase Firestore (cross-device collaborative sync)
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    let db = null;
+    let authUser = null;
+    let unsubscribeFirestore = null;
+    let broadcastChannel = null;
+    let audiencePopup = null;
+
+    function updateSyncPill(online) {
+      const pill = document.getElementById('syncStatusPill');
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncLabel');
+      if (!pill) return;
+      if (online) {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/35 text-[11px] font-medium text-emerald-300';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 live-dot';
+        label.textContent = 'ონლაინ სინქრონიზაცია აქტიურია';
+      } else {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-[11px] font-medium text-sky-300';
+        dot.className = 'w-2 h-2 rounded-full bg-sky-400';
+        label.textContent = 'ლოკალური სინქრონიზაცია';
+      }
+    }
+
+    function updateAudienceWindowBadge() {
+      const badge = document.getElementById('audienceWinBadge');
+      if (!badge) return;
+      const connected = Boolean(audiencePopup && !audiencePopup.closed);
+      badge.classList.toggle('hidden', !connected);
+    }
+
+    // IMPORTANT ANTI-LEAK: Only send liveState + overlayState to Viewer popup!
+    function getViewerPayload() {
+      return {
+        liveState: appState.liveState,
+        overlayState: appState.overlayState,
+        updatedAt: appState.updatedAt,
+      };
+    }
+
+    function pushStateToAudiencePopup() {
+      if (audiencePopup && !audiencePopup.closed) {
+        try {
+          audiencePopup.postMessage({ type: 'WSR_VIEWER_SYNC', payload: getViewerPayload(), roomId: currentRoomId }, '*');
+        } catch (_) {}
+      }
+      updateAudienceWindowBadge();
+    }
+
+    window.addEventListener('message', (event) => {
+      if (event.data && (event.data.type === 'VIEWER_READY' || event.data.type === 'AUDIENCE_READY')) {
+        pushStateToAudiencePopup();
+      }
+    });
+
+    setInterval(updateAudienceWindowBadge, 1500);
+
+    function setupBroadcastChannel(roomId) {
+      if (broadcastChannel) {
+        try { broadcastChannel.close(); } catch (_) {}
+      }
+      if (typeof BroadcastChannel !== 'undefined') {
+        broadcastChannel = new BroadcastChannel('wsr_scoreboard_v2_' + roomId);
+        broadcastChannel.onmessage = (event) => {
+          const msg = event.data;
+          if (!msg) return;
+          if (msg.type === 'WSR_FULL_SYNC' && msg.payload) {
+            if (!appState.updatedAt || msg.payload.updatedAt >= appState.updatedAt) {
+              appState = normalizeAppState(msg.payload);
+              render();
+              pushStateToAudiencePopup();
+            }
+          } else if (msg.type === 'VIEWER_READY' && currentMode === 'admin') {
+            broadcastChannel.postMessage({ type: 'WSR_VIEWER_SYNC', payload: getViewerPayload(), roomId: currentRoomId });
+            broadcastChannel.postMessage({ type: 'WSR_FULL_SYNC', payload: appState, roomId: currentRoomId });
+          }
+        };
+        if (currentMode === 'viewer') {
+          broadcastChannel.postMessage({ type: 'VIEWER_READY' });
+        }
+      }
+    }
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          updateSyncPill(false);
+          return;
+        }
+        const config = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+        const app = initializeApp(config);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: Authenticate FIRST before any Firestore queries
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          authUser = user;
+          if (user) {
+            subscribeToRoom(currentRoomId);
+          } else {
+            updateSyncPill(false);
+          }
+        });
+      } catch (err) {
+        console.warn('Firebase sync unavailable, using postMessage + BroadcastChannel:', err);
+        updateSyncPill(false);
+      }
+    }
+
+    function subscribeToRoom(roomId) {
+      if (unsubscribeFirestore) {
+        unsubscribeFirestore();
+        unsubscribeFirestore = null;
+      }
+      if (!db || !authUser) {
+        updateSyncPill(false);
+        return;
+      }
+      try {
+        // RULE 1: Strict path /artifacts/{appId}/public/data/scoreboard_rooms/{roomId}
+        const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'scoreboard_rooms', roomId);
+        unsubscribeFirestore = onSnapshot(
+          roomRef,
+          (snap) => {
+            updateSyncPill(true);
+            if (snap.exists()) {
+              const data = snap.data();
+              if (data && data.payload) {
+                const parsed = typeof data.payload === 'string' ? JSON.parse(data.payload) : data.payload;
+                if (!appState.updatedAt || (parsed.updatedAt && parsed.updatedAt >= appState.updatedAt)) {
+                  appState = normalizeAppState(parsed);
+                  render();
+                  pushStateToAudiencePopup();
+                }
+              }
+            } else if (currentMode === 'admin') {
+              persistState();
+            }
+          },
+          (err) => {
+            console.warn('Firestore onSnapshot error:', err);
+            updateSyncPill(false);
+          }
+        );
+      } catch (err) {
+        console.warn('Firestore subscribe error:', err);
+        updateSyncPill(false);
+      }
+    }
+
+    function persistState() {
+      appState.updatedAt = Date.now();
+      render();
+
+      // 1. Instant 0ms postMessage to Audience Popup (strictly liveState + overlayState)
+      pushStateToAudiencePopup();
+
+      // 2. BroadcastChannel for same-origin tabs
+      if (broadcastChannel) {
+        try {
+          broadcastChannel.postMessage({ type: 'WSR_VIEWER_SYNC', payload: getViewerPayload(), roomId: currentRoomId });
+          broadcastChannel.postMessage({ type: 'WSR_FULL_SYNC', payload: appState, roomId: currentRoomId });
+        } catch (_) {}
+      }
+
+      // 3. Firebase Firestore for cross-device real-time collaborative sync
+      if (db && authUser) {
+        try {
+          const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'scoreboard_rooms', currentRoomId);
+          setDoc(roomRef, { payload: JSON.stringify(appState), updatedAt: appState.updatedAt }, { merge: true }).catch(() => {});
+        } catch (_) {}
+      }
+    }
+
+    // ==================== STANDALONE AUDIENCE POPUP GENERATOR ====================
+    function buildAudiencePopupHTML(roomId) {
+      return `<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>რა? სად? როდის?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100vh;
+      background: #060d18; color: #ffffff;
+      font-family: 'Noto Sans Georgian', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    body {
+      background-image: radial-gradient(circle at 50% -10%, rgba(244, 193, 82, 0.08) 0%, transparent 55%);
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+    }
+    .card {
+      width: 100%; max-width: 1180px; background: #0a1526;
+      border: 1px solid rgba(148,163,184,0.14); border-radius: 20px;
+      box-shadow: 0 28px 72px rgba(0,0,0,0.72); position: relative; overflow: hidden;
+    }
+    .card-top-glow {
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(244,193,82,0.5), transparent);
+    }
+    .header { padding: 28px 44px 20px; }
+    .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .brand { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8da2be; }
+    .live { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #34d399; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; animation: livePulse 2s infinite; }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(52,211,153,0.7); }
+      50% { opacity: 0.85; transform: scale(1.12); box-shadow: 0 0 0 6px rgba(52,211,153,0); }
+    }
+    @keyframes revealPop {
+      0% { transform: scale(0.84); box-shadow: 0 0 0 0 rgba(244,193,82,0.7); }
+      55% { transform: scale(1.1); box-shadow: 0 0 22px 4px rgba(244,193,82,0.45); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244,193,82,0); }
+    }
+    .reveal-pop { animation: revealPop 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+    .center-head { text-align: center; }
+    .main-title { margin: 0; font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 800; color: #f4c152; line-height: 1.15; }
+    .subtitle { margin-top: 8px; font-size: 16px; font-weight: 500; color: #a8b8d0; }
+    .subtitle strong { color: #e2e8f0; font-weight: 600; }
+    .timer-box {
+      display: none; max-width: 440px; margin: 20px auto 0; background: rgba(6,13,24,0.92);
+      border: 1px solid #1e2d48; border-radius: 16px; padding: 12px 20px;
+    }
+    .timer-box.show { display: block; }
+    .timer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .timer-label { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8da2be; }
+    .timer-digits { font-size: 30px; font-weight: 900; font-variant-numeric: tabular-nums; color: #f4c152; }
+    .timer-track { width: 100%; height: 8px; border-radius: 999px; background: #121e33; overflow: hidden; }
+    .timer-fill { height: 100%; border-radius: 999px; background: #f4c152; transition: width 0.25s linear; }
+    .divider { margin: 0 44px; border-top: 1px solid #1d2b45; }
+    .table-wrap { padding: 20px 44px 36px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    th { padding: 0 8px 16px; font-size: 13px; font-weight: 600; color: #8da2be; text-align: center; }
+    th.col-city { text-align: left; padding-left: 0; }
+    th.col-total { color: #f4c152; padding-right: 0; }
+    th.active-col { color: #f4c152; background: linear-gradient(180deg, rgba(244,193,82,0.2), rgba(244,193,82,0.04)); border-radius: 8px 8px 0 0; }
+    tbody tr { border-top: 1px solid #152238; }
+    td { padding: 14px 8px; text-align: center; }
+    td.col-city { text-align: left; padding-left: 0; font-size: 19px; font-weight: 700; color: #f1f5f9; white-space: nowrap; }
+    td.col-total { font-size: 24px; font-weight: 800; color: #f4c152; font-variant-numeric: tabular-nums; padding-right: 0; }
+    td.active-col { background: rgba(244,193,82,0.06); }
+    .rank-dot {
+      display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px;
+      border-radius: 50%; font-size: 12px; font-weight: 800; margin-right: 10px; vertical-align: middle;
+    }
+    .rank-1 { background: rgba(244,193,82,0.2); border: 1px solid rgba(244,193,82,0.6); color: #f4c152; }
+    .rank-2 { background: rgba(203,213,225,0.15); border: 1px solid rgba(203,213,225,0.45); color: #e2e8f0; }
+    .rank-3 { background: rgba(251,146,60,0.15); border: 1px solid rgba(251,146,60,0.45); color: #fdba74; }
+    .rank-n { background: #152238; color: #8da2be; }
+    .pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 64px; height: 38px; border-radius: 8px; font-weight: 700; font-size: 15px;
+    }
+    .pill-1 { background: #14533c; color: #4ade80; border: 1px solid #227a59; }
+    .pill-0 { background: #4c2330; color: #f87171; border: 1px solid #753448; }
+    .pill-n { background: #132035; color: #64748b; border: 1px solid #1f314d; }
+    .pill-round { min-width: 48px; height: 36px; padding: 0 12px; background: #152238; border: 1px solid #24385c; color: #e2e8f0; }
+
+    /* 100% Opaque Fullscreen Overlays */
+    .overlay {
+      display: none; position: fixed; inset: 0; z-index: 50;
+      background: radial-gradient(circle at 50% 35%, #112240 0%, #060d18 60%, #030710 100%);
+      flex-direction: column; justify-content: space-between; padding: 36px 48px; overflow: hidden;
+    }
+    .overlay.show { display: flex; }
+    .beams {
+      position: absolute; inset: 0; pointer-events: none;
+      background: conic-gradient(from 165deg at 50% -15%, transparent 0deg, rgba(244,193,82,0.09) 14deg, transparent 28deg, rgba(244,193,82,0.06) 42deg, transparent 58deg);
+    }
+    .ov-head { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; max-width: 1180px; width: 100%; margin: 0 auto; }
+    .ov-center { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .sp-name { font-size: clamp(3.5rem, 9vw, 7rem); font-weight: 900; margin: 0 0 18px; line-height: 1; color: #f8fafc; text-shadow: 0 6px 24px rgba(0,0,0,0.6); }
+    .sp-badge { display: inline-block; padding: 6px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; margin-bottom: 16px; }
+    .sp-score { font-size: clamp(5.5rem, 14vw, 10rem); font-weight: 900; color: #f4c152; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 0 46px rgba(244,193,82,0.42); }
+    .sp-label { margin-top: 8px; font-size: 18px; font-weight: 600; letter-spacing: 0.22em; color: #8da2be; }
+    .sp-breakdown { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .sp-mini { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 46px; padding: 6px 0; border-radius: 8px; font-weight: 700; }
+    .sp-mini small { font-size: 10px; opacity: 0.75; }
+
+    /* Podium */
+    .podium-grid { width: 100%; max-width: 860px; display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 20px; margin-top: 28px; }
+    .pod-col { display: flex; flex-direction: column; align-items: center; }
+    .pod-box { width: 100%; border-radius: 16px 16px 0 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    #confettiCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+
+    /* Floating Fullscreen Button (auto-hides after 2.5s) */
+    #fsBtn {
+      position: fixed; bottom: 18px; right: 18px; z-index: 99;
+      padding: 10px 16px; border-radius: 12px;
+      background: rgba(10, 21, 38, 0.85); color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.16); font-family: inherit;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      backdrop-filter: blur(8px); opacity: 0; pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    #fsBtn.show { opacity: 1; pointer-events: auto; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="card-top-glow"></div>
+    <header class="header">
+      <div class="top-row">
+        <div id="brand" class="brand">INTELLECTUAL CHAMPIONSHIP</div>
+        <div class="live"><span class="live-dot"></span><span>LIVE</span></div>
+      </div>
+      <div class="center-head">
+        <h1 id="mainTitle" class="main-title">რა? სად? როდის?</h1>
+        <div id="subtitle" class="subtitle"><strong>I ტური</strong> • მიმდინარე შედეგები</div>
+      </div>
+      <div id="timerBox" class="timer-box">
+        <div class="timer-top">
+          <span class="timer-label">ფიქრის დრო</span>
+          <span id="timerDigits" class="timer-digits">01:00</span>
+        </div>
+        <div class="timer-track"><div id="timerFill" class="timer-fill" style="width:100%"></div></div>
+      </div>
+    </header>
+    <div class="divider"></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr id="theadRow"></tr></thead>
+        <tbody id="tbodyRows"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Spotlight Overlay -->
+  <div id="spotlightOv" class="overlay">
+    <div class="beams"></div>
+    <div class="ov-head">
+      <div id="spHead" style="font-size:14px;color:#a8b8d0;"><strong style="color:#f4c152;">რა? სად? როდის?</strong> • I ტური</div>
+      <div class="live"><span class="live-dot"></span><span>LIVE</span></div>
+    </div>
+    <div class="ov-center">
+      <h2 id="spName" class="sp-name"></h2>
+      <div id="spBadge" class="sp-badge"></div>
+      <div id="spScore" class="sp-score">0</div>
+      <div class="sp-label">ქულა</div>
+      <div id="spBreakdown" class="sp-breakdown"></div>
+    </div>
+    <div style="height:12px"></div>
+  </div>
+
+  <!-- Podium Overlay -->
+  <div id="podiumOv" class="overlay">
+    <div class="beams"></div>
+    <canvas id="confettiCanvas"></canvas>
+    <div class="ov-head">
+      <div id="podBrand" class="brand">INTELLECTUAL CHAMPIONSHIP</div>
+      <div class="live"><span class="live-dot"></span><span>LIVE</span></div>
+    </div>
+    <div class="ov-center">
+      <div style="font-size:13px;font-weight:700;letter-spacing:0.2em;color:#f4c152;margin-bottom:8px;">გამარჯვებულთა სამეული</div>
+      <h2 id="podTitle" style="margin:0;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;">რა? სად? როდის?</h2>
+      <div id="podSub" style="color:#a8b8d0;margin-top:6px;">I ტური</div>
+      <div id="podGrid" class="podium-grid"></div>
+    </div>
+    <div style="height:12px"></div>
+  </div>
+
+  <!-- Break Overlay -->
+  <div id="breakOv" class="overlay">
+    <div class="beams"></div>
+    <div class="ov-head">
+      <div id="brkBrand" class="brand">INTELLECTUAL CHAMPIONSHIP</div>
+      <div class="live"><span class="live-dot"></span><span>LIVE</span></div>
+    </div>
+    <div class="ov-center">
+      <div style="font-size:48px;margin-bottom:18px;">🦉</div>
+      <h2 id="brkTitle" style="margin:0 0 16px;font-size:clamp(2.4rem,5.5vw,4rem);font-weight:900;color:#f4c152;text-shadow:0 0 40px rgba(244,193,82,0.4);">რა? სად? როდის?</h2>
+      <p id="brkMsg" style="margin:0;font-size:clamp(1.2rem,2.4vw,1.8rem);font-weight:600;color:#e2e8f0;">შესვენება • მალე დავბრუნდებით</p>
+    </div>
+    <div style="height:12px"></div>
+  </div>
+
+  <button id="fsBtn" type="button">⛶ მთელ ეკრანზე (F)</button>
+
+  <script>
+    let lastLive = null;
+    let lastOverlay = null;
+    let lastPubSeq = -1;
+    let confettiRunning = false;
+    let confettiId = null;
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    const fsBtn = document.getElementById('fsBtn');
+    let hideTimer = null;
+    function showFsBtn() {
+      fsBtn.classList.add('show');
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => fsBtn.classList.remove('show'), 2500);
+    }
+    window.addEventListener('mousemove', showFsBtn);
+    fsBtn.addEventListener('click', toggleFullscreen);
+    window.addEventListener('dblclick', toggleFullscreen);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+    });
+
+    function getRoundScore(r, tid) {
+      const arr = (r.scores && r.scores[tid]) || [];
+      let s = 0;
+      for (let i = 0; i < r.questionCount; i++) if (arr[i] === 1) s++;
+      return s;
+    }
+    function getTeamScore(live, tid) {
+      if (live.activeRoundId === 'overall') return live.rounds.reduce((a, r) => a + getRoundScore(r, tid), 0);
+      const r = live.rounds.find(x => x.id === live.activeRoundId) || live.rounds[0];
+      return getRoundScore(r, tid);
+    }
+    function getRank(live, tid) {
+      const my = getTeamScore(live, tid);
+      let hi = 0;
+      live.teams.forEach(t => { if (getTeamScore(live, t.id) > my) hi++; });
+      return hi + 1;
+    }
+
+    function renderTimer(t) {
+      const box = document.getElementById('timerBox');
+      if (!t || (!t.visible && !t.running)) { box.classList.remove('show'); return; }
+      box.classList.add('show');
+      const rem = (t.running && t.endAt) ? Math.max(0, Math.ceil((t.endAt - Date.now()) / 1000)) : Math.max(0, Math.ceil(t.remaining || 0));
+      const m = String(Math.floor(rem / 60)).padStart(2, '0');
+      const s = String(rem % 60).padStart(2, '0');
+      const digits = document.getElementById('timerDigits');
+      const fill = document.getElementById('timerFill');
+      digits.textContent = m + ':' + s;
+      const pct = t.duration > 0 ? Math.max(0, Math.min(100, (rem / t.duration) * 100)) : 0;
+      fill.style.width = pct + '%';
+      const col = (rem <= 5 && rem > 0) ? '#fb7185' : (rem <= 10 && rem > 0) ? '#fbbf24' : '#f4c152';
+      digits.style.color = col;
+      fill.style.background = col;
+    }
+
+    function startConfetti() {
+      if (confettiRunning) return;
+      confettiRunning = true;
+      const c = document.getElementById('confettiCanvas');
+      const ctx = c.getContext('2d');
+      c.width = window.innerWidth; c.height = window.innerHeight;
+      const colors = ['#f4c152', '#fde68a', '#34d399', '#60a5fa', '#ffffff'];
+      const pieces = Array.from({ length: 85 }, () => ({
+        x: Math.random() * c.width, y: Math.random() * c.height - c.height,
+        w: 6 + Math.random() * 6, h: 10 + Math.random() * 8,
+        vy: 1.6 + Math.random() * 2.6, vx: (Math.random() - 0.5) * 1.4,
+        rot: Math.random() * 6, vrot: (Math.random() - 0.5) * 0.1,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      const loop = () => {
+        if (!confettiRunning) return;
+        ctx.clearRect(0, 0, c.width, c.height);
+        pieces.forEach(p => {
+          p.y += p.vy; p.x += p.vx; p.rot += p.vrot;
+          if (p.y > c.height + 20) { p.y = -20; p.x = Math.random() * c.width; }
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = p.color; ctx.globalAlpha = 0.85;
+          ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
+        });
+        confettiId = requestAnimationFrame(loop);
+      };
+      loop();
+    }
+    function stopConfetti() {
+      confettiRunning = false;
+      if (confettiId) cancelAnimationFrame(confettiId);
+      confettiId = null;
+    }
+
+    function renderAll(payload) {
+      if (!payload || !payload.liveState) return;
+      const prevLive = lastLive;
+      const live = payload.liveState;
+      const ov = payload.overlayState || {};
+      const justPublished = lastPubSeq !== -1 && ov.publishSeq !== undefined && ov.publishSeq > lastPubSeq;
+      lastPubSeq = ov.publishSeq ?? 0;
+      lastLive = live;
+      lastOverlay = ov;
+
+      const isOverall = live.activeRoundId === 'overall';
+      const round = isOverall ? null : (live.rounds.find(r => r.id === live.activeRoundId) || live.rounds[0]);
+      const prevRound = (!isOverall && prevLive) ? prevLive.rounds.find(r => r.id === round.id) : null;
+      const teams = [...live.teams];
+      if (live.autoSort) teams.sort((a, b) => getTeamScore(live, b.id) - getTeamScore(live, a.id));
+
+      document.getElementById('brand').textContent = live.brandLabel;
+      document.getElementById('mainTitle').textContent = live.mainTitle;
+      document.getElementById('subtitle').innerHTML = '<strong>' + (isOverall ? '🏆 საერთო ჯამი' : round.name) + '</strong> • ' + live.subSuffix;
+      renderTimer(ov.timer);
+
+      let headHtml = '<th class="col-city">' + (live.firstColHeader || 'ქალაქი') + '</th>';
+      if (isOverall) {
+        live.rounds.forEach(r => { headHtml += '<th>' + r.name + '</th>'; });
+      } else {
+        for (let i = 0; i < round.questionCount; i++) {
+          headHtml += '<th class="' + (live.activeQuestionIdx === i ? 'active-col' : '') + '">' + (i + 1) + '</th>';
+        }
+      }
+      headHtml += '<th class="col-total">ჯამი</th>';
+      document.getElementById('theadRow').innerHTML = headHtml;
+
+      let bodyHtml = '';
+      teams.forEach(t => {
+        const rank = getRank(live, t.id);
+        const rankBadge = live.autoSort
+          ? '<span class="rank-dot ' + (rank <= 3 ? 'rank-' + rank : 'rank-n') + '">' + rank + '</span>'
+          : '';
+        bodyHtml += '<tr><td class="col-city">' + rankBadge + t.name + '</td>';
+        if (isOverall) {
+          live.rounds.forEach(r => {
+            bodyHtml += '<td><span class="pill pill-round">' + getRoundScore(r, t.id) + '</span></td>';
+          });
+        } else {
+          const arr = (round.scores && round.scores[t.id]) || [];
+          const prevArr = (prevRound && prevRound.scores && prevRound.scores[t.id]) || [];
+          for (let i = 0; i < round.questionCount; i++) {
+            const v = arr[i];
+            const changed = justPublished && ((v ?? null) !== (prevArr[i] ?? null));
+            const cls = v === 1 ? 'pill-1' : v === 0 ? 'pill-0' : 'pill-n';
+            const txt = v === 1 ? '1' : v === 0 ? '0' : '—';
+            bodyHtml += '<td class="' + (live.activeQuestionIdx === i ? 'active-col' : '') + '"><span class="pill ' + cls + (changed ? ' reveal-pop' : '') + '">' + txt + '</span></td>';
+          }
+        }
+        const curTotal = getTeamScore(live, t.id);
+        const prevTotal = prevLive ? getTeamScore(prevLive, t.id) : curTotal;
+        const totalChanged = justPublished && curTotal !== prevTotal;
+        bodyHtml += '<td class="col-total"><span class="' + (totalChanged ? 'reveal-pop' : '') + '" style="display:inline-block;">' + curTotal + '</span></td></tr>';
+      });
+      document.getElementById('tbodyRows').innerHTML = bodyHtml;
+
+      // Spotlight (strictly reads liveState!)
+      const spOv = document.getElementById('spotlightOv');
+      const spTeam = ov.spotlightTeamId ? teams.find(t => t.id === ov.spotlightTeamId) : null;
+      if (spTeam) {
+        spOv.classList.add('show');
+        const score = getTeamScore(live, spTeam.id);
+        const rank = getRank(live, spTeam.id);
+        document.getElementById('spHead').innerHTML = '<strong style="color:#f4c152;">' + live.mainTitle + '</strong> • ' + (isOverall ? 'საერთო ჯამი' : round.name) + ' • ' + live.subSuffix;
+        document.getElementById('spName').textContent = spTeam.name;
+        document.getElementById('spScore').textContent = String(score);
+        const badge = document.getElementById('spBadge');
+        badge.textContent = rank === 1 ? '1-ლი ადგილი' : rank + '-ე ადგილი';
+        badge.className = 'sp-badge ' + (rank <= 3 ? 'rank-' + rank : 'rank-n');
+        let brHtml = '';
+        if (isOverall) {
+          live.rounds.forEach(r => {
+            brHtml += '<div class="pill pill-round" style="font-size:12px;">' + r.name + ': <strong style="color:#f4c152;margin-left:4px;">' + getRoundScore(r, spTeam.id) + '</strong></div>';
+          });
+        } else {
+          const arr = (round.scores && round.scores[spTeam.id]) || [];
+          for (let i = 0; i < round.questionCount; i++) {
+            const v = arr[i];
+            const cls = v === 1 ? 'pill-1' : v === 0 ? 'pill-0' : 'pill-n';
+            brHtml += '<div class="sp-mini ' + cls + '"><small>კ' + (i + 1) + '</small><span>' + (v === 1 ? '1' : v === 0 ? '0' : '—') + '</span></div>';
+          }
+        }
+        document.getElementById('spBreakdown').innerHTML = brHtml;
+      } else {
+        spOv.classList.remove('show');
+      }
+
+      // Podium (strictly reads liveState!)
+      const podOv = document.getElementById('podiumOv');
+      if (ov.showPodium) {
+        podOv.classList.add('show');
+        document.getElementById('podBrand').textContent = live.brandLabel;
+        document.getElementById('podTitle').textContent = live.mainTitle;
+        document.getElementById('podSub').textContent = isOverall ? 'საერთო ჯამი' : round.name;
+        const sorted = [...live.teams].sort((a, b) => getTeamScore(live, b.id) - getTeamScore(live, a.id));
+        const slots = [
+          { t: sorted[1], p: 2, m: '🥈', lbl: 'მე-2 ადგილი', h: '160px', c: '#e2e8f0', b: 'rgba(203,213,225,0.45)', g: 'rgba(203,213,225,0.18)' },
+          { t: sorted[0], p: 1, m: '🥇', lbl: '1-ლი ადგილი', h: '215px', c: '#f4c152', b: 'rgba(244,193,82,0.7)', g: 'rgba(244,193,82,0.24)' },
+          { t: sorted[2], p: 3, m: '🥉', lbl: 'მე-3 ადგილი', h: '125px', c: '#fdba74', b: 'rgba(251,146,60,0.45)', g: 'rgba(251,146,60,0.18)' }
+        ];
+        document.getElementById('podGrid').innerHTML = slots.map(s => !s.t ? '<div></div>' :
+          '<div class="pod-col"><div style="font-size:36px;margin-bottom:6px;">' + s.m + '</div>' +
+          '<div style="font-size:22px;font-weight:900;margin-bottom:4px;">' + s.t.name + '</div>' +
+          '<div style="font-size:32px;font-weight:900;color:' + s.c + ';margin-bottom:12px;">' + getTeamScore(live, s.t.id) + ' <span style="font-size:12px;color:#8da2be;">ქულა</span></div>' +
+          '<div class="pod-box" style="height:' + s.h + ';background:linear-gradient(180deg,' + s.g + ',#0a1526);border-top:2px solid ' + s.b + ';border-left:1px solid ' + s.b + ';border-right:1px solid ' + s.b + ';">' +
+          '<div style="font-size:44px;font-weight:900;color:' + s.c + ';">' + s.p + '</div><div style="font-size:12px;color:#8da2be;">' + s.lbl + '</div></div></div>'
+        ).join('');
+        startConfetti();
+      } else {
+        podOv.classList.remove('show');
+        stopConfetti();
+      }
+
+      // Break
+      const brkOv = document.getElementById('breakOv');
+      if (ov.showBreak) {
+        brkOv.classList.add('show');
+        document.getElementById('brkBrand').textContent = live.brandLabel;
+        document.getElementById('brkTitle').textContent = live.mainTitle;
+        document.getElementById('brkMsg').textContent = ov.breakMessage || 'შესვენება • მალე დავბრუნდებით';
+      } else {
+        brkOv.classList.remove('show');
+      }
+    }
+
+    setInterval(() => {
+      if (lastOverlay && lastOverlay.timer && lastOverlay.timer.running) {
+        renderTimer(lastOverlay.timer);
+      }
+    }, 250);
+
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'WSR_VIEWER_SYNC' && e.data.payload) {
+        renderAll(e.data.payload);
+      }
+    });
+
+    if (typeof BroadcastChannel !== 'undefined') {
+      const bc = new BroadcastChannel('wsr_scoreboard_v2_' + ${JSON.stringify(roomId)});
+      bc.onmessage = (e) => {
+        if (e.data && e.data.type === 'WSR_VIEWER_SYNC' && e.data.payload) {
+          renderAll(e.data.payload);
+        }
+      };
+      bc.postMessage({ type: 'VIEWER_READY' });
+    }
+
+    if (window.opener && !window.opener.closed) {
+      window.opener.postMessage({ type: 'VIEWER_READY' }, '*');
+    }
+  <\/script>
+</body>
+</html>`;
+    }
+
+    function openAudiencePopupWindow() {
+      audiencePopup = window.open(
+        '',
+        'WSR_Audience_Window',
+        'width=1280,height=720,menubar=no,toolbar=no,location=no,status=no'
+      );
+      if (!audiencePopup) {
+        showToast('ბრაუზერმა დაბლოკა ახალი ფანჯარა — დაუშვით Pop-up');
+        return;
+      }
+      audiencePopup.document.open();
+      audiencePopup.document.write(buildAudiencePopupHTML(currentRoomId));
+      audiencePopup.document.close();
+      setTimeout(pushStateToAudiencePopup, 120);
+      setTimeout(pushStateToAudiencePopup, 450);
+      updateAudienceWindowBadge();
+      showToast('მაყურებლის ეკრანი გაიხსნა');
+    }
+
+    // ==================== FULLSCREEN API (CURRENT WINDOW VIEWER MODE) ====================
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    let floatingHideTimer = null;
+    function revealViewerFloatingControls() {
+      if (currentMode !== 'viewer') return;
+      const el = document.getElementById('viewerFloatingControls');
+      el.classList.remove('hidden');
+      el.classList.add('visible');
+      clearTimeout(floatingHideTimer);
+      floatingHideTimer = setTimeout(() => {
+        el.classList.remove('visible');
+      }, 2500);
+    }
+
+    window.addEventListener('mousemove', revealViewerFloatingControls);
+    document.getElementById('btnViewerFullscreen').addEventListener('click', toggleFullscreen);
+    document.addEventListener('dblclick', (e) => {
+      if (currentMode === 'viewer') {
+        if (e.target.id === 'brandLabel') {
+          applyMode('admin');
+        } else if (!e.target.closest('button')) {
+          toggleFullscreen();
+        }
+      }
+    });
+
+    // ==================== SCORE CALCULATIONS ====================
+    function getActiveBoard() {
+      // Admin edits draftState; Viewer strictly renders liveState!
+      return currentMode === 'viewer' ? appState.liveState : appState.draftState;
+    }
+
+    function getRoundScore(round, teamId) {
+      const arr = round.scores?.[teamId] || [];
+      let sum = 0;
+      for (let i = 0; i < round.questionCount; i++) if (arr[i] === 1) sum += 1;
+      return sum;
+    }
+
+    function getOverallScore(board, teamId) {
+      return board.rounds.reduce((acc, r) => acc + getRoundScore(r, teamId), 0);
+    }
+
+    function getTeamCurrentScore(board, teamId) {
+      if (board.activeRoundId === 'overall') return getOverallScore(board, teamId);
+      const round = board.rounds.find((r) => r.id === board.activeRoundId) || board.rounds[0];
+      return getRoundScore(round, teamId);
+    }
+
+    function getDisplayTeams(board) {
+      const list = [...board.teams];
+      if (board.autoSort) {
+        list.sort((a, b) => getTeamCurrentScore(board, b.id) - getTeamCurrentScore(board, a.id));
+      }
+      return list;
+    }
+
+    function getTeamRank(board, teamId) {
+      const myScore = getTeamCurrentScore(board, teamId);
+      let higher = 0;
+      board.teams.forEach((t) => {
+        if (getTeamCurrentScore(board, t.id) > myScore) higher += 1;
+      });
+      return higher + 1;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      if (currentMode === 'viewer') return;
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // ==================== MODE SWITCHING ====================
+    function applyMode(mode) {
+      currentMode = mode;
+      const adminPanel = document.getElementById('adminPanel');
+      const floating = document.getElementById('viewerFloatingControls');
+      const appWrapper = document.getElementById('appWrapper');
+
+      if (mode === 'viewer') {
+        document.body.classList.remove('mode-admin');
+        document.body.classList.add('mode-viewer');
+        adminPanel.classList.add('hidden');
+        floating.classList.remove('hidden');
+        revealViewerFloatingControls();
+        appWrapper.classList.remove('py-4', 'sm:py-6');
+        appWrapper.classList.add('py-6');
+      } else {
+        document.body.classList.remove('mode-viewer');
+        document.body.classList.add('mode-admin');
+        adminPanel.classList.remove('hidden');
+        floating.classList.add('hidden');
+        floating.classList.remove('visible');
+        appWrapper.classList.add('py-4', 'sm:py-6');
+        appWrapper.classList.remove('py-6');
+      }
+      render();
+    }
+
+    // ==================== INLINE TEXT EDITING (ADMIN ONLY) ====================
+    function startInlineEdit(el, field) {
+      if (currentMode !== 'admin' || el.querySelector('input')) return;
+      if (field === 'activeRoundName' && appState.draftState.activeRoundId === 'overall') return;
+
+      let currentVal = '';
+      if (field === 'breakMessage') {
+        currentVal = appState.overlayState.breakMessage || '';
+      } else if (field === 'activeRoundName') {
+        const r = appState.draftState.rounds.find((x) => x.id === appState.draftState.activeRoundId) || appState.draftState.rounds[0];
+        currentVal = r.name;
+      } else {
+        currentVal = appState.draftState[field] || '';
+      }
+
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.value = currentVal;
+      input.className = 'bg-[#060d18] text-white border border-[#f4c152] rounded-lg px-2.5 py-0.5 text-center focus:outline-none shadow-lg';
+      input.style.minWidth = Math.max(120, el.offsetWidth + 24) + 'px';
+
+      const originalText = el.textContent;
+      el.textContent = '';
+      el.appendChild(input);
+      input.focus();
+      input.select();
+
+      let finished = false;
+      const commit = (save) => {
+        if (finished) return;
+        finished = true;
+        const val = input.value.trim();
+        if (save && val && val !== currentVal) {
+          if (field === 'breakMessage') {
+            appState.overlayState.breakMessage = val;
+            persistState();
+          } else {
+            pushUndo();
+            if (field === 'activeRoundName') {
+              const r = appState.draftState.rounds.find((x) => x.id === appState.draftState.activeRoundId);
+              if (r) r.name = val;
+            } else {
+              appState.draftState[field] = val;
+            }
+            commitDraftChange();
+          }
+        } else {
+          el.textContent = originalText;
+        }
+      };
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); commit(true); }
+        else if (e.key === 'Escape') { e.preventDefault(); commit(false); }
+      });
+      input.addEventListener('blur', () => commit(true));
+    }
+
+    document.addEventListener('click', (e) => {
+      if (currentMode !== 'admin') return;
+      const editable = e.target.closest('[data-edit-field]');
+      if (editable) startInlineEdit(editable, editable.dataset.editField);
+    });
+
+    // ==================== MAIN RENDER ====================
+    let lastSpotlightKey = '';
+
+    function renderPublishBar() {
+      const toggle = document.getElementById('toggleManualPublish');
+      const modeLabel = document.getElementById('publishModeLabel');
+      const statusPill = document.getElementById('draftStatusPill');
+      const btnPublish = document.getElementById('btnPublishLive');
+      const btnRevert = document.getElementById('btnRevertDraft');
+
+      toggle.checked = appState.manualPublishMode;
+      modeLabel.textContent = appState.manualPublishMode ? 'ხელით გამოქვეყნება' : 'ავტო-გაშვება';
+      modeLabel.className = appState.manualPublishMode
+        ? 'text-xs font-bold text-[#f4c152]'
+        : 'text-xs font-semibold text-emerald-300';
+
+      const diffCount = countUnpublishedChanges();
+
+      if (!appState.manualPublishMode || diffCount === 0) {
+        statusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/35 text-xs font-semibold text-emerald-300';
+        statusPill.innerHTML = '<span>✓ ეკრანთან სინქრონშია</span>';
+        btnRevert.classList.add('hidden');
+        btnPublish.disabled = true;
+        btnPublish.className = 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#152238] border border-[#263b5e] text-xs font-extrabold text-slate-500 cursor-not-allowed transition';
+      } else {
+        statusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-[#f4c152]/60 text-xs font-bold text-[#f4c152] shadow-[0_0_12px_rgba(244,193,82,0.2)]';
+        statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#f4c152] animate-pulse"></span><span>${diffCount} ცვლილება ელოდება გაშვებას</span>`;
+        btnRevert.classList.remove('hidden');
+        btnPublish.disabled = false;
+        btnPublish.className = 'publish-ready-btn inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-amber-400 hover:from-emerald-400 hover:to-amber-300 text-xs font-black text-slate-950 cursor-pointer transition shadow-lg';
+      }
+    }
+
+    function render() {
+      const board = getActiveBoard();
+      const ov = appState.overlayState;
+      const isOverall = board.activeRoundId === 'overall';
+      const activeRound = isOverall ? null : (board.rounds.find((r) => r.id === board.activeRoundId) || board.rounds[0]);
+      const displayTeams = getDisplayTeams(board);
+
+      const justPublishedOnViewer = currentMode === 'viewer' && ov.publishSeq > lastRenderedPublishSeq;
+      if (currentMode === 'viewer') lastRenderedPublishSeq = ov.publishSeq;
+
+      const brandEl = document.getElementById('brandLabel');
+      const titleEl = document.getElementById('mainTitleEl');
+      const roundInlineEl = document.getElementById('roundNameInline');
+      const subSuffixEl = document.getElementById('subSuffixInline');
+
+      if (!brandEl.querySelector('input')) brandEl.textContent = board.brandLabel;
+      if (!titleEl.querySelector('input')) titleEl.textContent = board.mainTitle;
+      if (!roundInlineEl.querySelector('input')) roundInlineEl.textContent = isOverall ? '🏆 საერთო ჯამი' : activeRound.name;
+      if (!subSuffixEl.querySelector('input')) subSuffixEl.textContent = board.subSuffix;
+
+      if (currentMode === 'admin') {
+        renderPublishBar();
+        renderRoundsBar();
+        document.getElementById('questionCountControls').classList.toggle('hidden', isOverall);
+
+        const sortBtn = document.getElementById('btnToggleAutoSort');
+        sortBtn.textContent = appState.draftState.autoSort ? 'დალაგება: ჩართ.' : 'დალაგება: გამორთ.';
+        sortBtn.className = appState.draftState.autoSort
+          ? 'px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-xs font-semibold text-[#f4c152] transition'
+          : 'px-2.5 py-1.5 rounded-lg bg-[#152238] hover:bg-[#1e3150] border border-[#263b5e] text-xs font-medium text-slate-300 transition';
+
+        document.getElementById('btnTimerStartPause').textContent = ov.timer.running ? '⏸ პაუზა' : '▶ დაწყება';
+      }
+
+      renderTimerUI(ov.timer);
+
+      // Table Head
+      const headRow = document.getElementById('tableHeadRow');
+      headRow.innerHTML = '';
+
+      const thCity = document.createElement('th');
+      thCity.className = 'pb-4 pr-4 text-left font-medium text-[#8da2be]';
+      const cityColSpan = document.createElement('span');
+      cityColSpan.dataset.editField = 'firstColHeader';
+      cityColSpan.className = 'inline-editable';
+      cityColSpan.textContent = board.firstColHeader || 'ქალაქი';
+      thCity.appendChild(cityColSpan);
+      headRow.appendChild(thCity);
+
+      if (isOverall) {
+        board.rounds.forEach((r) => {
+          const thR = document.createElement('th');
+          thR.className = 'pb-4 px-2 text-center font-medium text-[#8da2be] whitespace-nowrap';
+          thR.textContent = r.name;
+          headRow.appendChild(thR);
+        });
+      } else {
+        for (let i = 0; i < activeRound.questionCount; i++) {
+          const thQ = document.createElement('th');
+          const isHighlighted = board.activeQuestionIdx === i;
+          thQ.className = `pb-4 px-1.5 text-center font-medium transition ${
+            isHighlighted ? 'active-col-head font-bold' : 'text-[#8da2be]'
+          } ${currentMode === 'admin' ? 'cursor-pointer hover:text-[#f4c152]' : ''}`;
+          thQ.textContent = String(i + 1);
+          if (currentMode === 'admin') {
+            thQ.addEventListener('click', () => {
+              appState.draftState.activeQuestionIdx = appState.draftState.activeQuestionIdx === i ? null : i;
+              commitDraftChange();
+            });
+          }
+          headRow.appendChild(thQ);
+        }
+      }
+
+      const thTotal = document.createElement('th');
+      thTotal.className = 'pb-4 pl-4 text-center font-semibold text-[#f4c152]';
+      thTotal.textContent = 'ჯამი';
+      headRow.appendChild(thTotal);
+
+      // Table Body
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = '';
+
+      displayTeams.forEach((team) => {
+        const tr = document.createElement('tr');
+        tr.className = currentMode === 'admin' ? 'group hover:bg-[#111e36]/75 transition-colors' : 'transition-colors';
+
+        const tdName = document.createElement('td');
+        tdName.className = 'py-3.5 pr-4 whitespace-nowrap';
+        const nameWrap = document.createElement('div');
+        nameWrap.className = 'flex items-center gap-2.5';
+
+        if (board.autoSort) {
+          const rank = getTeamRank(board, team.id);
+          const badge = document.createElement('span');
+          badge.className = rank === 1
+            ? 'w-6 h-6 rounded-full bg-amber-400/20 border border-amber-400/60 text-[#f4c152] text-xs font-black inline-flex items-center justify-center'
+            : rank === 2
+              ? 'w-6 h-6 rounded-full bg-slate-300/15 border border-slate-300/45 text-slate-200 text-xs font-bold inline-flex items-center justify-center'
+              : rank === 3
+                ? 'w-6 h-6 rounded-full bg-orange-400/15 border border-orange-400/45 text-orange-300 text-xs font-bold inline-flex items-center justify-center'
+                : 'w-6 h-6 rounded-full bg-[#152238] text-[#8da2be] text-xs font-semibold inline-flex items-center justify-center';
+          badge.textContent = String(rank);
+          nameWrap.appendChild(badge);
+        }
+
+        const cityBtn = document.createElement('button');
+        cityBtn.type = 'button';
+        cityBtn.dataset.action = 'spotlight';
+        cityBtn.dataset.teamId = team.id;
+        cityBtn.className = 'text-left font-bold text-base sm:text-[18px] text-[#f1f5f9] hover:text-[#f4c152] transition cursor-pointer';
+        cityBtn.textContent = team.name;
+        nameWrap.appendChild(cityBtn);
+
+        if (currentMode === 'admin') {
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.dataset.action = 'edit-city';
+          editBtn.dataset.teamId = team.id;
+          editBtn.className = 'opacity-0 group-hover:opacity-100 px-1.5 py-0.5 rounded text-xs text-slate-400 hover:text-[#f4c152] hover:bg-[#192946] transition';
+          editBtn.textContent = '✎';
+          nameWrap.appendChild(editBtn);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.dataset.action = 'delete-city';
+          delBtn.dataset.teamId = team.id;
+          delBtn.className = 'opacity-0 group-hover:opacity-100 px-1.5 py-0.5 rounded text-xs text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition';
+          delBtn.textContent = '×';
+          nameWrap.appendChild(delBtn);
+        }
+
+        tdName.appendChild(nameWrap);
+        tr.appendChild(tdName);
+
+        if (isOverall) {
+          board.rounds.forEach((r) => {
+            const td = document.createElement('td');
+            td.className = 'py-3.5 px-2 text-center';
+            const pill = document.createElement('span');
+            pill.className = 'inline-flex items-center justify-center min-w-[48px] h-9 px-3 rounded-lg bg-[#152238] border border-[#24385c] text-sm font-bold text-slate-200 tabular-nums';
+            pill.textContent = String(getRoundScore(r, team.id));
+            td.appendChild(pill);
+            tr.appendChild(td);
+          });
+        } else {
+          const teamScores = activeRound.scores?.[team.id] || [];
+          for (let qIdx = 0; qIdx < activeRound.questionCount; qIdx++) {
+            const td = document.createElement('td');
+            td.className = `py-3.5 px-1.5 text-center ${board.activeQuestionIdx === qIdx ? 'active-col-cell' : ''}`;
+            const val = teamScores[qIdx];
+            const pill = document.createElement('button');
+            pill.type = 'button';
+            pill.dataset.action = 'toggle-score';
+            pill.dataset.teamId = team.id;
+            pill.dataset.qIdx = String(qIdx);
+
+            const dirtyCls = (currentMode === 'admin' && isScoreCellDirty(activeRound.id, team.id, qIdx)) ? ' score-pill-dirty' : '';
+            const revealCls = justPublishedOnViewer ? ' reveal-pop' : '';
+
+            if (val === 1) { pill.className = 'score-pill score-pill-1' + dirtyCls + revealCls; pill.textContent = '1'; }
+            else if (val === 0) { pill.className = 'score-pill score-pill-0' + dirtyCls + revealCls; pill.textContent = '0'; }
+            else { pill.className = 'score-pill score-pill-null' + dirtyCls + revealCls; pill.textContent = '—'; }
+            td.appendChild(pill);
+            tr.appendChild(td);
+          }
+        }
+
+        const tdTotal = document.createElement('td');
+        tdTotal.className = 'py-3.5 pl-4 text-center';
+        const totalBtn = document.createElement('button');
+        totalBtn.type = 'button';
+        totalBtn.dataset.action = 'spotlight';
+        totalBtn.dataset.teamId = team.id;
+        totalBtn.className = `font-extrabold text-xl sm:text-2xl text-[#f4c152] tabular-nums px-2.5 py-0.5 rounded-lg hover:bg-amber-500/15 hover:scale-110 transition cursor-pointer ${justPublishedOnViewer ? 'reveal-pop' : ''}`;
+        totalBtn.textContent = String(getTeamCurrentScore(board, team.id));
+        tdTotal.appendChild(totalBtn);
+        tr.appendChild(tdTotal);
+
+        tbody.appendChild(tr);
+      });
+
+      // Anti-leak: In Viewer mode, Spotlight and Podium strictly read appState.liveState
+      renderSpotlight(board, displayTeams, activeRound, isOverall);
+      renderPodium(board, activeRound, isOverall);
+      renderBreakScreen(board);
+    }
+
+    function renderRoundsBar() {
+      const bar = document.getElementById('roundsBar');
+      bar.innerHTML = '';
+
+      appState.draftState.rounds.forEach((r) => {
+        const isActive = r.id === appState.draftState.activeRoundId;
+        const wrap = document.createElement('div');
+        wrap.className = 'inline-flex items-center';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isActive
+          ? 'px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-xs font-bold text-[#f4c152] transition'
+          : 'px-3 py-1.5 rounded-lg bg-[#152238] hover:bg-[#1e3150] border border-[#263b5e] text-xs font-medium text-slate-300 transition';
+        btn.textContent = r.name;
+        btn.addEventListener('click', () => {
+          appState.draftState.activeRoundId = r.id;
+          appState.draftState.activeQuestionIdx = null;
+          commitDraftChange();
+        });
+        wrap.appendChild(btn);
+
+        if (appState.draftState.rounds.length > 1 && isActive) {
+          const delR = document.createElement('button');
+          delR.type = 'button';
+          delR.className = 'ml-1 px-1.5 py-1 rounded text-[11px] text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition';
+          delR.textContent = '×';
+          delR.addEventListener('click', () => {
+            openConfirmModal('ტურის წაშლა', `წავშალოთ „${r.name}“?`, () => {
+              pushUndo();
+              appState.draftState.rounds = appState.draftState.rounds.filter((item) => item.id !== r.id);
+              appState.draftState.activeRoundId = appState.draftState.rounds[0].id;
+              commitDraftChange();
+            });
+          });
+          wrap.appendChild(delR);
+        }
+        bar.appendChild(wrap);
+      });
+
+      const overallActive = appState.draftState.activeRoundId === 'overall';
+      const overallBtn = document.createElement('button');
+      overallBtn.type = 'button';
+      overallBtn.className = overallActive
+        ? 'px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-xs font-bold text-[#f4c152] transition'
+        : 'px-3 py-1.5 rounded-lg bg-[#152238] hover:bg-[#1e3150] border border-[#263b5e] text-xs font-semibold text-amber-200/80 transition';
+      overallBtn.textContent = '🏆 საერთო ჯამი';
+      overallBtn.addEventListener('click', () => {
+        appState.draftState.activeRoundId = 'overall';
+        appState.draftState.activeQuestionIdx = null;
+        commitDraftChange();
+      });
+      bar.appendChild(overallBtn);
+
+      const addRoundBtn = document.createElement('button');
+      addRoundBtn.type = 'button';
+      addRoundBtn.className = 'px-2.5 py-1.5 rounded-lg border border-dashed border-[#2c4268] hover:border-[#f4c152]/60 text-xs font-medium text-[#8da2be] hover:text-[#f4c152] transition';
+      addRoundBtn.textContent = '+ ტური';
+      addRoundBtn.addEventListener('click', () => {
+        pushUndo();
+        const idx = appState.draftState.rounds.length;
+        const roman = ROMAN[idx] || String(idx + 1);
+        const newId = 'r' + Date.now();
+        const scores = {};
+        appState.draftState.teams.forEach((t) => { scores[t.id] = Array(6).fill(null); });
+        appState.draftState.rounds.push({ id: newId, name: `${roman} ტური`, questionCount: 6, scores });
+        appState.draftState.activeRoundId = newId;
+        appState.draftState.activeQuestionIdx = null;
+        commitDraftChange();
+      });
+      bar.appendChild(addRoundBtn);
+    }
+
+    // ==================== SPOTLIGHT, PODIUM, BREAK, TIMER ====================
+    function renderSpotlight(board, displayTeams, activeRound, isOverall) {
+      const overlay = document.getElementById('spotlightOverlay');
+      const spTeamId = appState.overlayState.spotlightTeamId;
+      const teamIndex = displayTeams.findIndex((t) => t.id === spTeamId);
+      if (!spTeamId || teamIndex === -1) {
+        overlay.classList.add('hidden');
+        lastSpotlightKey = '';
+        return;
+      }
+
+      const team = displayTeams[teamIndex];
+      const score = getTeamCurrentScore(board, team.id);
+      const rank = getTeamRank(board, team.id);
+      overlay.classList.remove('hidden');
+
+      const key = `${team.id}_${score}`;
+      if (lastSpotlightKey !== key) {
+        const content = document.getElementById('spotlightContent');
+        content.classList.remove('spotlight-enter');
+        void content.offsetWidth;
+        content.classList.add('spotlight-enter');
+        const scoreEl = document.getElementById('spScoreValue');
+        scoreEl.classList.remove('score-pop');
+        void scoreEl.offsetWidth;
+        scoreEl.classList.add('score-pop');
+        lastSpotlightKey = key;
+      }
+
+      document.getElementById('spMainTitle').textContent = board.mainTitle;
+      document.getElementById('spRoundSubtitle').textContent = `${isOverall ? 'საერთო ჯამი' : activeRound.name} • ${board.subSuffix}`;
+      document.getElementById('spCityName').textContent = team.name;
+      document.getElementById('spScoreValue').textContent = String(score);
+      document.getElementById('spCounter').textContent = `${teamIndex + 1} / ${displayTeams.length}`;
+
+      const rankBadge = document.getElementById('spRankBadge');
+      rankBadge.textContent = rank === 1 ? '1-ლი ადგილი' : `${rank}-ე ადგილი`;
+      rankBadge.className = rank === 1
+        ? 'inline-flex items-center px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-amber-400/20 border border-amber-400/55 text-[#f4c152]'
+        : rank === 2
+          ? 'inline-flex items-center px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-slate-300/15 border border-slate-300/45 text-slate-200'
+          : rank === 3
+            ? 'inline-flex items-center px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-orange-400/15 border border-orange-400/45 text-orange-300'
+            : 'inline-flex items-center px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-[#152238] border border-[#263b5e] text-[#8da2be]';
+
+      const breakdown = document.getElementById('spBreakdown');
+      breakdown.innerHTML = '';
+      if (isOverall) {
+        board.rounds.forEach((r) => {
+          const item = document.createElement('div');
+          item.className = 'px-3 py-1.5 rounded-lg bg-[#0a1526] border border-[#24385c] text-xs font-semibold text-slate-200';
+          item.innerHTML = `<span class="text-[#8da2be] mr-1.5">${r.name}:</span><span class="text-[#f4c152] font-bold">${getRoundScore(r, team.id)}</span>`;
+          breakdown.appendChild(item);
+        });
+      } else {
+        const arr = activeRound.scores?.[team.id] || [];
+        for (let i = 0; i < activeRound.questionCount; i++) {
+          const v = arr[i];
+          const pill = document.createElement('div');
+          const colorCls = v === 1
+            ? 'bg-[#14533c] border-[#227a59] text-[#4ade80]'
+            : v === 0
+              ? 'bg-[#4c2330] border-[#753448] text-[#f87171]'
+              : 'bg-[#132035] border-[#1f314d] text-[#64748b]';
+          pill.className = `flex flex-col items-center justify-center w-11 py-1.5 rounded-lg border ${colorCls}`;
+          pill.innerHTML = `<span class="text-[10px] opacity-75">კ${i + 1}</span><span class="text-sm font-bold">${v === 1 ? '1' : v === 0 ? '0' : '—'}</span>`;
+          breakdown.appendChild(pill);
+        }
+      }
+    }
+
+    function openSpotlight(teamId) {
+      appState.overlayState.spotlightTeamId = teamId;
+      appState.overlayState.showPodium = false;
+      appState.overlayState.showBreak = false;
+      persistState();
+    }
+
+    function closeSpotlight() {
+      if (!appState.overlayState.spotlightTeamId) return;
+      appState.overlayState.spotlightTeamId = null;
+      persistState();
+    }
+
+    function navigateSpotlight(step) {
+      const displayTeams = getDisplayTeams(getActiveBoard());
+      const idx = displayTeams.findIndex((t) => t.id === appState.overlayState.spotlightTeamId);
+      if (idx === -1) return;
+      appState.overlayState.spotlightTeamId = displayTeams[(idx + step + displayTeams.length) % displayTeams.length].id;
+      persistState();
+    }
+
+    let confettiAnimId = null;
+    let confettiRunning = false;
+
+    function renderPodium(board, activeRound, isOverall) {
+      const overlay = document.getElementById('podiumOverlay');
+      if (!appState.overlayState.showPodium) {
+        overlay.classList.add('hidden');
+        stopConfetti();
+        return;
+      }
+      overlay.classList.remove('hidden');
+      document.getElementById('podiumBrand').textContent = board.brandLabel;
+      document.getElementById('podiumTitle').textContent = board.mainTitle;
+      document.getElementById('podiumSubtitle').textContent = isOverall ? 'საერთო ჯამი' : activeRound.name;
+
+      const sorted = [...board.teams].sort((a, b) => getTeamCurrentScore(board, b.id) - getTeamCurrentScore(board, a.id));
+      const top3 = [sorted[1] || null, sorted[0] || null, sorted[2] || null];
+      const configs = [
+        { place: 2, medal: '🥈', label: 'მე-2 ადგილი', h: 'h-36 sm:h-44', border: 'border-slate-300/45', bg: 'from-slate-300/20 to-[#0a1526]', text: 'text-slate-200' },
+        { place: 1, medal: '🥇', label: '1-ლი ადგილი', h: 'h-48 sm:h-56', border: 'border-[#f4c152]/70', bg: 'from-amber-400/25 to-[#0a1526]', text: 'text-[#f4c152]' },
+        { place: 3, medal: '🥉', label: 'მე-3 ადგილი', h: 'h-28 sm:h-36', border: 'border-orange-400/45', bg: 'from-orange-400/20 to-[#0a1526]', text: 'text-orange-300' },
+      ];
+
+      const grid = document.getElementById('podiumGrid');
+      grid.innerHTML = '';
+      top3.forEach((team, idx) => {
+        const cfg = configs[idx];
+        const col = document.createElement('div');
+        col.className = 'flex flex-col items-center';
+        if (team) {
+          col.innerHTML = `
+            <div class="text-3xl sm:text-4xl mb-2">${cfg.medal}</div>
+            <div class="text-lg sm:text-2xl font-black text-white text-center mb-1 truncate max-w-full px-1">${team.name}</div>
+            <div class="text-2xl sm:text-4xl font-black ${cfg.text} tabular-nums mb-3">${getTeamCurrentScore(board, team.id)} <span class="text-xs font-semibold text-[#8da2be]">ქულა</span></div>
+            <div class="w-full ${cfg.h} rounded-t-2xl bg-gradient-to-b ${cfg.bg} border-t-2 border-x ${cfg.border} flex flex-col items-center justify-center shadow-2xl">
+              <span class="text-3xl sm:text-5xl font-black ${cfg.text} opacity-90">${cfg.place}</span>
+              <span class="text-[11px] sm:text-xs font-semibold text-[#8da2be] mt-1">${cfg.label}</span>
+            </div>
+          `;
+        }
+        grid.appendChild(col);
+      });
+      startConfetti();
+    }
+
+    function startConfetti() {
+      if (confettiRunning) return;
+      confettiRunning = true;
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#f4c152', '#fde68a', '#34d399', '#60a5fa', '#ffffff'];
+      const pieces = Array.from({ length: 85 }, () => ({
+        x: Math.random() * canvas.width, y: Math.random() * canvas.height - canvas.height,
+        w: 6 + Math.random() * 6, h: 10 + Math.random() * 8,
+        vy: 1.5 + Math.random() * 2.8, vx: (Math.random() - 0.5) * 1.4,
+        rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.1,
+        color: colors[Math.floor(Math.random() * colors.length)],
+      }));
+      const loop = () => {
+        if (!confettiRunning) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p) => {
+          p.y += p.vy; p.x += p.vx; p.rot += p.vrot;
+          if (p.y > canvas.height + 20) { p.y = -20; p.x = Math.random() * canvas.width; }
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = p.color; ctx.globalAlpha = 0.85;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+        });
+        confettiAnimId = requestAnimationFrame(loop);
+      };
+      loop();
+    }
+
+    function stopConfetti() {
+      confettiRunning = false;
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      confettiAnimId = null;
+    }
+
+    function renderBreakScreen(board) {
+      const overlay = document.getElementById('breakOverlay');
+      if (!appState.overlayState.showBreak) { overlay.classList.add('hidden'); return; }
+      overlay.classList.remove('hidden');
+      document.getElementById('breakBrand').textContent = board.brandLabel;
+      document.getElementById('breakMainTitle').textContent = board.mainTitle;
+      const msgEl = document.getElementById('breakMessageEl');
+      if (!msgEl.querySelector('input')) msgEl.textContent = appState.overlayState.breakMessage;
+    }
+
+    let warnedAt10 = false;
+    function getTimerRemaining(t) {
+      if (!t.running || !t.endAt) return Math.max(0, Math.ceil(t.remaining));
+      return Math.max(0, Math.ceil((t.endAt - Date.now()) / 1000));
+    }
+
+    function renderTimerUI(t) {
+      const bar = document.getElementById('broadcastTimerBar');
+      const digits = document.getElementById('timerDigits');
+      const progress = document.getElementById('timerProgress');
+      if (!t.visible && !t.running) { bar.classList.add('hidden'); return; }
+      bar.classList.remove('hidden');
+      const rem = getTimerRemaining(t);
+      digits.textContent = `${String(Math.floor(rem / 60)).padStart(2, '0')}:${String(rem % 60).padStart(2, '0')}`;
+      progress.style.width = `${t.duration > 0 ? Math.max(0, Math.min(100, (rem / t.duration) * 100)) : 0}%`;
+
+      bar.classList.remove('timer-urgent', 'border-rose-500/70', 'border-amber-400/60');
+      if (rem <= 5 && rem > 0) {
+        digits.className = 'text-2xl sm:text-3xl font-black tabular-nums text-rose-400';
+        progress.className = 'h-full rounded-full bg-rose-500 transition-all duration-300';
+        bar.classList.add('timer-urgent', 'border-rose-500/70');
+      } else if (rem <= 10 && rem > 0) {
+        digits.className = 'text-2xl sm:text-3xl font-black tabular-nums text-amber-400';
+        progress.className = 'h-full rounded-full bg-amber-400 transition-all duration-300';
+        bar.classList.add('border-amber-400/60');
+      } else {
+        digits.className = 'text-2xl sm:text-3xl font-black tabular-nums text-[#f4c152]';
+        progress.className = 'h-full rounded-full bg-[#f4c152] transition-all duration-300';
+      }
+    }
+
+    setInterval(() => {
+      const t = appState.overlayState.timer;
+      if (!t.running) return;
+      const rem = getTimerRemaining(t);
+      renderTimerUI(t);
+      if (currentMode === 'admin') {
+        if (rem === 10 && !warnedAt10) { warnedAt10 = true; playWarningChime(); }
+        if (rem <= 0) {
+          t.running = false;
+          t.remaining = 0;
+          t.endAt = null;
+          playGong(92);
+          persistState();
+        }
+      }
+    }, 250);
+
+    // ==================== EVENT LISTENERS ====================
+    document.getElementById('toggleManualPublish').addEventListener('change', (e) => {
+      appState.manualPublishMode = e.target.checked;
+      if (!appState.manualPublishMode) {
+        appState.liveState = deepClone(appState.draftState);
+        appState.overlayState.publishSeq += 1;
+        showToast('ავტო-გაშვება ჩართულია — ცვლილებები მყისიერად აისახება');
+      } else {
+        showToast('ხელით გამოქვეყნება ჩართულია');
+      }
+      persistState();
+    });
+
+    document.getElementById('btnPublishLive').addEventListener('click', publishDraftToLive);
+    document.getElementById('btnRevertDraft').addEventListener('click', revertDraftToLive);
+
+    document.getElementById('tableBody').addEventListener('click', (e) => {
+      const target = e.target.closest('button[data-action]');
+      if (!target) return;
+      const action = target.dataset.action;
+      const teamId = target.dataset.teamId;
+
+      if (action === 'spotlight') { openSpotlight(teamId); return; }
+      if (currentMode !== 'admin') return;
+
+      if (action === 'toggle-score') {
+        if (appState.draftState.activeRoundId === 'overall') return;
+        pushUndo();
+        const qIdx = Number(target.dataset.qIdx);
+        const round = appState.draftState.rounds.find((r) => r.id === appState.draftState.activeRoundId) || appState.draftState.rounds[0];
+        if (!round.scores[teamId]) round.scores[teamId] = Array(round.questionCount).fill(null);
+        const cur = round.scores[teamId][qIdx];
+        round.scores[teamId][qIdx] = (cur === null || cur === undefined) ? 1 : cur === 1 ? 0 : null;
+        commitDraftChange();
+      } else if (action === 'edit-city') {
+        const team = appState.draftState.teams.find((t) => t.id === teamId);
+        if (team) openCityModal('edit', team);
+      } else if (action === 'delete-city') {
+        const team = appState.draftState.teams.find((t) => t.id === teamId);
+        if (team) {
+          openConfirmModal('გუნდის წაშლა', `წავშალოთ „${team.name}“?`, () => {
+            pushUndo();
+            appState.draftState.teams = appState.draftState.teams.filter((t) => t.id !== teamId);
+            appState.draftState.rounds.forEach((r) => delete r.scores[teamId]);
+            if (appState.overlayState.spotlightTeamId === teamId) appState.overlayState.spotlightTeamId = null;
+            commitDraftChange();
+          });
+        }
+      }
+    });
+
+    document.getElementById('btnCloseSpotlight').addEventListener('click', closeSpotlight);
+    document.getElementById('btnSpotlightPrev').addEventListener('click', () => navigateSpotlight(-1));
+    document.getElementById('btnSpotlightNext').addEventListener('click', () => navigateSpotlight(1));
+    document.getElementById('btnClosePodium').addEventListener('click', () => { appState.overlayState.showPodium = false; persistState(); });
+    document.getElementById('btnCloseBreak').addEventListener('click', () => { appState.overlayState.showBreak = false; persistState(); });
+    document.getElementById('btnExitViewerMode').addEventListener('click', () => applyMode('admin'));
+
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+      // Ctrl+Enter -> Publish Draft to Live
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && currentMode === 'admin') {
+        e.preventDefault();
+        publishDraftToLive();
+        return;
+      }
+
+      // Ctrl+Z -> Undo
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'z' || e.key === 'Z') && currentMode === 'admin') {
+        if (undoStack.length > 0) {
+          e.preventDefault();
+          appState.draftState = normalizeBoardContent(undoStack.pop());
+          document.getElementById('btnUndo').disabled = undoStack.length === 0;
+          commitDraftChange();
+          showToast('ბოლო მოქმედება გაუქმდა');
+        }
+        return;
+      }
+
+      if (e.shiftKey && (e.key === 'A' || e.key === 'a') && currentMode === 'viewer') {
+        e.preventDefault(); applyMode('admin'); return;
+      }
+      if ((e.key === 'f' || e.key === 'F') && currentMode === 'viewer') {
+        e.preventDefault(); toggleFullscreen(); return;
+      }
+      if (appState.overlayState.spotlightTeamId) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); navigateSpotlight(-1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); navigateSpotlight(1); }
+        else if (e.key === 'Escape') { e.preventDefault(); closeSpotlight(); }
+      } else if (e.key === 'Escape' && currentMode === 'admin') {
+        if (appState.overlayState.showPodium) { appState.overlayState.showPodium = false; persistState(); }
+        if (appState.overlayState.showBreak) { appState.overlayState.showBreak = false; persistState(); }
+      }
+    });
+
+    // Admin Bar Buttons
+    document.getElementById('roomCodeInput').value = currentRoomId;
+    document.getElementById('btnJoinRoom').addEventListener('click', () => {
+      currentRoomId = sanitizeRoomId(document.getElementById('roomCodeInput').value);
+      document.getElementById('roomCodeInput').value = currentRoomId;
+      setupBroadcastChannel(currentRoomId);
+      subscribeToRoom(currentRoomId);
+      showToast(`ოთახი: ${currentRoomId}`);
+    });
+
+    document.getElementById('btnOpenAudienceWindow').addEventListener('click', openAudiencePopupWindow);
+    document.getElementById('btnSwitchToViewerHere').addEventListener('click', () => applyMode('viewer'));
+
+    document.getElementById('btnCopyLink').addEventListener('click', () => {
+      const url = new URL(window.location.href);
+      url.searchParams.set('room', currentRoomId);
+      url.searchParams.set('view', 'viewer');
+      const temp = document.createElement('textarea');
+      temp.value = url.toString();
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try { document.execCommand('copy'); showToast(`დაკოპირდა (ოთახი: ${currentRoomId})`); } catch (_) {}
+      document.body.removeChild(temp);
+    });
+
+    document.querySelectorAll('.timer-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sec = Number(btn.dataset.timerPreset);
+        appState.overlayState.timer = { duration: sec, remaining: sec, running: false, visible: true, endAt: null };
+        warnedAt10 = false;
+        persistState();
+      });
+    });
+
+    document.getElementById('btnTimerStartPause').addEventListener('click', () => {
+      const t = appState.overlayState.timer;
+      if (t.running) {
+        t.remaining = getTimerRemaining(t);
+        t.running = false;
+        t.endAt = null;
+      } else {
+        if (t.remaining <= 0) t.remaining = t.duration;
+        t.visible = true;
+        t.running = true;
+        t.endAt = Date.now() + t.remaining * 1000;
+        warnedAt10 = t.remaining <= 10;
+        playGong(118);
+      }
+      persistState();
+    });
+
+    document.getElementById('btnTimerReset').addEventListener('click', () => {
+      const t = appState.overlayState.timer;
+      t.remaining = t.duration;
+      t.running = false;
+      t.endAt = null;
+      warnedAt10 = false;
+      persistState();
+    });
+
+    document.getElementById('btnTimerToggleShow').addEventListener('click', () => {
+      const t = appState.overlayState.timer;
+      t.visible = !t.visible;
+      if (!t.visible) { t.running = false; t.endAt = null; }
+      persistState();
+    });
+
+    document.getElementById('btnSoundToggle').addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('btnSoundToggle');
+      btn.textContent = soundEnabled ? '🔊 ხმა' : '🔇 უხმო';
+      btn.className = soundEnabled
+        ? 'px-2 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-xs text-[#f4c152] transition'
+        : 'px-2 py-1 rounded-lg bg-[#152238] border border-[#263b5e] text-xs text-slate-400 transition';
+    });
+
+    document.getElementById('btnOpenPodium').addEventListener('click', () => {
+      appState.overlayState.showPodium = !appState.overlayState.showPodium;
+      appState.overlayState.showBreak = false;
+      appState.overlayState.spotlightTeamId = null;
+      if (appState.overlayState.showPodium) playVictoryFanfare();
+      persistState();
+    });
+
+    document.getElementById('btnToggleBreak').addEventListener('click', () => {
+      appState.overlayState.showBreak = !appState.overlayState.showBreak;
+      appState.overlayState.showPodium = false;
+      appState.overlayState.spotlightTeamId = null;
+      persistState();
+    });
+
+    document.getElementById('btnAddCity').addEventListener('click', () => openCityModal('add', null));
+
+    document.getElementById('btnAddQuestion').addEventListener('click', () => {
+      if (appState.draftState.activeRoundId === 'overall') return;
+      const round = appState.draftState.rounds.find((r) => r.id === appState.draftState.activeRoundId) || appState.draftState.rounds[0];
+      if (round.questionCount >= 24) return;
+      pushUndo();
+      round.questionCount += 1;
+      appState.draftState.teams.forEach((t) => {
+        if (!round.scores[t.id]) round.scores[t.id] = [];
+        while (round.scores[t.id].length < round.questionCount) round.scores[t.id].push(null);
+      });
+      commitDraftChange();
+    });
+
+    document.getElementById('btnRemoveQuestion').addEventListener('click', () => {
+      if (appState.draftState.activeRoundId === 'overall') return;
+      const round = appState.draftState.rounds.find((r) => r.id === appState.draftState.activeRoundId) || appState.draftState.rounds[0];
+      if (round.questionCount <= 1) return;
+      pushUndo();
+      round.questionCount -= 1;
+      appState.draftState.teams.forEach((t) => { if (round.scores[t.id]) round.scores[t.id].length = round.questionCount; });
+      if (appState.draftState.activeQuestionIdx >= round.questionCount) appState.draftState.activeQuestionIdx = null;
+      commitDraftChange();
+    });
+
+    document.getElementById('btnToggleAutoSort').addEventListener('click', () => {
+      appState.draftState.autoSort = !appState.draftState.autoSort;
+      commitDraftChange();
+    });
+
+    document.getElementById('btnUndo').addEventListener('click', () => {
+      if (undoStack.length === 0) return;
+      appState.draftState = normalizeBoardContent(undoStack.pop());
+      document.getElementById('btnUndo').disabled = undoStack.length === 0;
+      commitDraftChange();
+      showToast('ბოლო მოქმედება გაუქმდა');
+    });
+
+    document.getElementById('btnClearRound').addEventListener('click', () => {
+      if (appState.draftState.activeRoundId === 'overall') return;
+      const round = appState.draftState.rounds.find((r) => r.id === appState.draftState.activeRoundId) || appState.draftState.rounds[0];
+      openConfirmModal('ქულების გასუფთავება', `გავასუფთაოთ „${round.name}“-ის ყველა ქულა?`, () => {
+        pushUndo();
+        appState.draftState.teams.forEach((t) => { round.scores[t.id] = Array(round.questionCount).fill(null); });
+        commitDraftChange();
+      });
+    });
+
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      const board = appState.draftState;
+      const isOverall = board.activeRoundId === 'overall';
+      const displayTeams = getDisplayTeams(board);
+      const headers = [board.firstColHeader || 'ქალაქი'];
+      if (isOverall) board.rounds.forEach((r) => headers.push(r.name));
+      else {
+        const r = board.rounds.find((x) => x.id === board.activeRoundId) || board.rounds[0];
+        for (let i = 1; i <= r.questionCount; i++) headers.push(`კითხვა ${i}`);
+      }
+      headers.push('ჯამი');
+      const rows = [headers.join(',')];
+      displayTeams.forEach((t) => {
+        const line = [`"${t.name.replace(/"/g, '""')}"`];
+        if (isOverall) board.rounds.forEach((r) => line.push(String(getRoundScore(r, t.id))));
+        else {
+          const r = board.rounds.find((x) => x.id === board.activeRoundId) || board.rounds[0];
+          const arr = r.scores?.[t.id] || [];
+          for (let i = 0; i < r.questionCount; i++) line.push(arr[i] === 1 ? '1' : arr[i] === 0 ? '0' : '');
+        }
+        line.push(String(getTeamCurrentScore(board, t.id)));
+        rows.push(line.join(','));
+      });
+      const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `scoreboard-${currentRoomId}.csv`; a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV ფაილი ჩამოიტვირთა');
+    });
+
+    // Modals
+    let cityModalMode = 'add', editingTeamId = null;
+    function openCityModal(mode, team) {
+      cityModalMode = mode; editingTeamId = team ? team.id : null;
+      document.getElementById('cityModalTitle').textContent = mode === 'edit' ? 'სახელის შეცვლა' : 'გუნდის დამატება';
+      const input = document.getElementById('cityModalInput');
+      input.value = team ? team.name : '';
+      document.getElementById('cityModal').classList.remove('hidden');
+      setTimeout(() => input.focus(), 40);
+    }
+    function closeCityModal() { document.getElementById('cityModal').classList.add('hidden'); }
+    function saveCityModal() {
+      const name = document.getElementById('cityModalInput').value.trim();
+      if (!name) return;
+      pushUndo();
+      if (cityModalMode === 'edit' && editingTeamId) {
+        const team = appState.draftState.teams.find((t) => t.id === editingTeamId);
+        if (team) team.name = name;
+      } else {
+        const id = 't' + Date.now();
+        appState.draftState.teams.push({ id, name });
+        appState.draftState.rounds.forEach((r) => { r.scores[id] = Array(r.questionCount).fill(null); });
+      }
+      closeCityModal();
+      commitDraftChange();
+    }
+    document.getElementById('closeCityModal').addEventListener('click', closeCityModal);
+    document.getElementById('cancelCityModal').addEventListener('click', closeCityModal);
+    document.getElementById('saveCityModal').addEventListener('click', saveCityModal);
+    document.getElementById('cityModalInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') saveCityModal();
+      if (e.key === 'Escape') closeCityModal();
+    });
+
+    let confirmCallback = null;
+    function openConfirmModal(title, message, onOk) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = onOk;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+    function closeConfirmModal() { document.getElementById('confirmModal').classList.add('hidden'); confirmCallback = null; }
+    document.getElementById('cancelConfirm').addEventListener('click', closeConfirmModal);
+    document.getElementById('okConfirm').addEventListener('click', () => {
+      const cb = confirmCallback; closeConfirmModal(); if (cb) cb();
+    });
+
+    // Bootstrap
+    applyMode(currentMode);
+    setupBroadcastChannel(currentRoomId);
+    initFirebase();
+  </script>
+</body>
+</html>
