@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ka">
+<html lang="ka" data-theme="dark-studio">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>რა? სად? როდის? — ინტერაქტიული დაფა</title>
 
-  <!-- Georgian typography with clean system fallback for offline use -->
+  <!-- Georgian-friendly typography with crisp system fallback for offline use -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -14,34 +14,44 @@
   />
 
   <style>
-    /* ==================== DESIGN TOKENS (DARK STUDIO BROADCAST) ==================== */
-    :root {
+    /* ==================== 1. CURATED BROADCAST THEMES (3 DARK + 3 LIGHT) ==================== */
+    :root,
+    [data-theme="dark-studio"] {
+      color-scheme: dark;
       --bg-deep: #070D19;
       --bg-outer: #0B1220;
-      --bg-card: #0E1729;
-      --bg-panel: #0B1323;
+      --bg-card: #0E172A;
+      --bg-panel: #0B1324;
+      --bg-panel-accent: #0F1A30;
       --bg-input: #070D19;
-      --bg-btn: #152238;
-      --bg-btn-hover: #1D2E4B;
+      --bg-inline-edit: rgba(7, 13, 25, 0.92);
+      --bg-btn: #162238;
+      --bg-btn-hover: #1E2F4D;
+      --bg-row-hover: rgba(30, 47, 77, 0.38);
 
       --border-card: #1E293B;
-      --border-subtle: #172235;
-      --border-strong: #293852;
+      --border-row: #182338;
+      --border-subtle: #1A253B;
+      --border-strong: #2B3B58;
 
-      --gold: #F5B841;
-      --gold-soft: rgba(245, 184, 65, 0.15);
-      --gold-border: rgba(245, 184, 65, 0.5);
+      --accent: #F5B841;
+      --accent-hover: #FCD34D;
+      --accent-soft: rgba(245, 184, 65, 0.16);
+      --accent-border: rgba(245, 184, 65, 0.52);
+      --accent-glow: rgba(245, 184, 65, 0.36);
 
-      --slate-muted: #94A3B8;
-      --slate-dim: #64748B;
       --text-main: #F8FAFC;
+      --text-sub: #CBD5E1;
+      --text-muted: #94A3B8;
+      --text-dim: #64748B;
+      --text-btn: #E2E8F0;
 
       --live: #34D399;
       --live-bg: rgba(52, 211, 153, 0.14);
-      --live-border: rgba(52, 211, 153, 0.42);
+      --live-border: rgba(52, 211, 153, 0.44);
+      --live-text: #6EE7B7;
 
-      /* Score Pill Tokens */
-      --pill-1-bg: #144233;
+      --pill-1-bg: #134232;
       --pill-1-border: #1F6B50;
       --pill-1-text: #4ADE80;
 
@@ -49,26 +59,408 @@
       --pill-0-border: #7A2E39;
       --pill-0-text: #FCA5A5;
 
-      --pill-n-bg: #151E2E;
+      --pill-n-bg: #162033;
       --pill-n-border: #263349;
       --pill-n-text: #64748B;
 
-      --danger-bg: rgba(244, 63, 94, 0.12);
-      --danger-border: rgba(244, 63, 94, 0.38);
+      --pill-overall-bg: #162033;
+      --pill-overall-border: #293852;
+      --pill-overall-text: #E2E8F0;
+
+      --danger-bg: rgba(244, 63, 94, 0.14);
+      --danger-border: rgba(244, 63, 94, 0.42);
       --danger-text: #FDA4AF;
 
       --ice-bg: rgba(56, 189, 248, 0.14);
-      --ice-border: rgba(56, 189, 248, 0.45);
+      --ice-border: rgba(56, 189, 248, 0.46);
       --ice-text: #7DD3FC;
+
+      --saved-bg: rgba(15, 29, 53, 0.9);
+      --saved-text: #93C5FD;
+      --db-url-text: #BAE6FD;
+
+      --shadow-card: 0 28px 72px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.025) inset;
+      --shadow-panel: 0 10px 28px rgba(0, 0, 0, 0.34);
+      --overlay-bg: #070D19;
+      --overlay-radial: #111F3B;
+      --podium-base: #0E172A;
+      --float-bg: rgba(14, 23, 42, 0.92);
+      --float-border: rgba(255, 255, 255, 0.16);
+      --toast-bg: #162238;
+      --toast-border: #334A73;
+      --toast-text: #FFFFFF;
+      --body-glow-top: rgba(245, 184, 65, 0.085);
+      --body-glow-bottom: rgba(52, 211, 153, 0.045);
 
       /* Adaptive Grid Defaults */
       --q-count: 18;
-      --team-col: minmax(126px, 176px);
-      --total-col: 62px;
+      --team-col: minmax(126px, 178px);
+      --total-col: 64px;
       --q-gap: 4px;
       --pill-h: 36px;
       --pill-font: 13px;
       --pill-radius: 8px;
+    }
+
+    [data-theme="dark-emerald"] {
+      color-scheme: dark;
+      --bg-deep: #051312;
+      --bg-outer: #071918;
+      --bg-card: #0B1F1E;
+      --bg-panel: #081817;
+      --bg-panel-accent: #0D2422;
+      --bg-input: #051211;
+      --bg-inline-edit: rgba(5, 18, 17, 0.94);
+      --bg-btn: #112D2B;
+      --bg-btn-hover: #183E3B;
+      --bg-row-hover: rgba(24, 62, 59, 0.36);
+
+      --border-card: #163634;
+      --border-row: #132F2D;
+      --border-subtle: #143230;
+      --border-strong: #204A47;
+
+      --accent: #F2C96B;
+      --accent-hover: #FBE09B;
+      --accent-soft: rgba(242, 201, 107, 0.16);
+      --accent-border: rgba(242, 201, 107, 0.52);
+      --accent-glow: rgba(242, 201, 107, 0.34);
+
+      --text-main: #F0FDFA;
+      --text-sub: #CCFBF1;
+      --text-muted: #86B3AE;
+      --text-dim: #57827D;
+      --text-btn: #D5F5F0;
+
+      --live: #2DD4BF;
+      --live-bg: rgba(45, 212, 191, 0.14);
+      --live-border: rgba(45, 212, 191, 0.44);
+      --live-text: #5EEAD4;
+
+      --pill-1-bg: #0F4C3A;
+      --pill-1-border: #1C7D60;
+      --pill-1-text: #5EEAD4;
+
+      --pill-0-bg: #4C1B28;
+      --pill-0-border: #7F2940;
+      --pill-0-text: #FDA4AF;
+
+      --pill-n-bg: #112B29;
+      --pill-n-border: #1E423F;
+      --pill-n-text: #5E8A85;
+
+      --pill-overall-bg: #112B29;
+      --pill-overall-border: #204A47;
+      --pill-overall-text: #CCFBF1;
+
+      --saved-bg: rgba(13, 38, 36, 0.92);
+      --saved-text: #99F6E4;
+      --db-url-text: #A7F3D0;
+
+      --overlay-bg: #051312;
+      --overlay-radial: #0E2E2B;
+      --podium-base: #0B1F1E;
+      --float-bg: rgba(11, 31, 30, 0.92);
+      --toast-bg: #112D2B;
+      --toast-border: #255753;
+      --body-glow-top: rgba(242, 201, 107, 0.08);
+      --body-glow-bottom: rgba(45, 212, 191, 0.05);
+    }
+
+    [data-theme="dark-royal"] {
+      color-scheme: dark;
+      --bg-deep: #0C0A1D;
+      --bg-outer: #110E28;
+      --bg-card: #15122E;
+      --bg-panel: #110E26;
+      --bg-panel-accent: #191538;
+      --bg-input: #0B091A;
+      --bg-inline-edit: rgba(11, 9, 26, 0.94);
+      --bg-btn: #201C45;
+      --bg-btn-hover: #2C275C;
+      --bg-row-hover: rgba(44, 39, 92, 0.38);
+
+      --border-card: #282252;
+      --border-row: #211C45;
+      --border-subtle: #241F4A;
+      --border-strong: #37306E;
+
+      --accent: #FBBF24;
+      --accent-hover: #FDE047;
+      --accent-soft: rgba(251, 191, 36, 0.16);
+      --accent-border: rgba(251, 191, 36, 0.54);
+      --accent-glow: rgba(251, 191, 36, 0.36);
+
+      --text-main: #F5F3FF;
+      --text-sub: #DDD6FE;
+      --text-muted: #A5A1C9;
+      --text-dim: #7570A3;
+      --text-btn: #EDE9FE;
+
+      --live: #34D399;
+      --live-bg: rgba(52, 211, 153, 0.14);
+      --live-border: rgba(52, 211, 153, 0.44);
+      --live-text: #6EE7B7;
+
+      --pill-1-bg: #12453B;
+      --pill-1-border: #1E7362;
+      --pill-1-text: #34D399;
+
+      --pill-0-bg: #521B32;
+      --pill-0-border: #832B4F;
+      --pill-0-text: #FDA4AF;
+
+      --pill-n-bg: #1D193D;
+      --pill-n-border: #302A5E;
+      --pill-n-text: #7C76A8;
+
+      --pill-overall-bg: #1D193D;
+      --pill-overall-border: #37306E;
+      --pill-overall-text: #EDE9FE;
+
+      --saved-bg: rgba(28, 24, 61, 0.92);
+      --saved-text: #C4B5FD;
+      --db-url-text: #DDD6FE;
+
+      --overlay-bg: #0C0A1D;
+      --overlay-radial: #201A4A;
+      --podium-base: #15122E;
+      --float-bg: rgba(21, 18, 46, 0.92);
+      --toast-bg: #201C45;
+      --toast-border: #433B82;
+      --body-glow-top: rgba(251, 191, 36, 0.085);
+      --body-glow-bottom: rgba(139, 92, 246, 0.07);
+    }
+
+    [data-theme="light-classic"] {
+      color-scheme: light;
+      --bg-deep: #F1F5F9;
+      --bg-outer: #E8EEF5;
+      --bg-card: #FFFFFF;
+      --bg-panel: #FFFFFF;
+      --bg-panel-accent: #F8FAFC;
+      --bg-input: #F8FAFC;
+      --bg-inline-edit: #FFFFFF;
+      --bg-btn: #F1F5F9;
+      --bg-btn-hover: #E2E8F0;
+      --bg-row-hover: rgba(241, 245, 249, 0.85);
+
+      --border-card: #E2E8F0;
+      --border-row: #E2E8F0;
+      --border-subtle: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --accent: #B45309;
+      --accent-hover: #D97706;
+      --accent-soft: #FEF3C7;
+      --accent-border: #F59E0B;
+      --accent-glow: rgba(217, 119, 6, 0.24);
+
+      --text-main: #0F172A;
+      --text-sub: #334155;
+      --text-muted: #475569;
+      --text-dim: #64748B;
+      --text-btn: #1E293B;
+
+      --live: #059669;
+      --live-bg: #DCFCE7;
+      --live-border: #86EFAC;
+      --live-text: #15803D;
+
+      --pill-1-bg: #DCFCE7;
+      --pill-1-border: #86EFAC;
+      --pill-1-text: #15803D;
+
+      --pill-0-bg: #FEE2E2;
+      --pill-0-border: #FCA5A5;
+      --pill-0-text: #B91C1C;
+
+      --pill-n-bg: #F1F5F9;
+      --pill-n-border: #CBD5E1;
+      --pill-n-text: #94A3B8;
+
+      --pill-overall-bg: #F1F5F9;
+      --pill-overall-border: #CBD5E1;
+      --pill-overall-text: #0F172A;
+
+      --danger-bg: #FEE2E2;
+      --danger-border: #FCA5A5;
+      --danger-text: #B91C1C;
+
+      --ice-bg: #E0F2FE;
+      --ice-border: #7DD3FC;
+      --ice-text: #0369A1;
+
+      --saved-bg: #EFF6FF;
+      --saved-text: #1D4ED8;
+      --db-url-text: #0F172A;
+
+      --shadow-card: 0 20px 52px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
+      --shadow-panel: 0 6px 20px rgba(15, 23, 42, 0.05);
+      --overlay-bg: #F1F5F9;
+      --overlay-radial: #FFFFFF;
+      --podium-base: #FFFFFF;
+      --float-bg: rgba(255, 255, 255, 0.94);
+      --float-border: #CBD5E1;
+      --toast-bg: #0F172A;
+      --toast-border: #334155;
+      --toast-text: #FFFFFF;
+      --body-glow-top: rgba(217, 119, 6, 0.06);
+      --body-glow-bottom: rgba(5, 150, 105, 0.05);
+    }
+
+    [data-theme="light-ocean"] {
+      color-scheme: light;
+      --bg-deep: #EBF3FA;
+      --bg-outer: #DFECF8;
+      --bg-card: #FFFFFF;
+      --bg-panel: #FFFFFF;
+      --bg-panel-accent: #F4F9FE;
+      --bg-input: #F4F9FE;
+      --bg-inline-edit: #FFFFFF;
+      --bg-btn: #EDF5FC;
+      --bg-btn-hover: #DCEBFA;
+      --bg-row-hover: rgba(235, 243, 250, 0.78);
+
+      --border-card: #CBE0F5;
+      --border-row: #DCEBFA;
+      --border-subtle: #D6E7F7;
+      --border-strong: #B3D1EE;
+
+      --accent: #1D4ED8;
+      --accent-hover: #2563EB;
+      --accent-soft: #DBEAFE;
+      --accent-border: #60A5FA;
+      --accent-glow: rgba(29, 78, 216, 0.22);
+
+      --text-main: #0F172A;
+      --text-sub: #1E3A5F;
+      --text-muted: #475569;
+      --text-dim: #64748B;
+      --text-btn: #1E293B;
+
+      --live: #0D9488;
+      --live-bg: #CCFBF1;
+      --live-border: #5EEAD4;
+      --live-text: #0F766E;
+
+      --pill-1-bg: #CCFBF1;
+      --pill-1-border: #5EEAD4;
+      --pill-1-text: #0F766E;
+
+      --pill-0-bg: #FFE4E6;
+      --pill-0-border: #FDA4AF;
+      --pill-0-text: #BE123C;
+
+      --pill-n-bg: #F0F6FC;
+      --pill-n-border: #C5D9ED;
+      --pill-n-text: #7A94B0;
+
+      --pill-overall-bg: #EFF6FF;
+      --pill-overall-border: #BFDBFE;
+      --pill-overall-text: #1E3A8A;
+
+      --danger-bg: #FFE4E6;
+      --danger-border: #FDA4AF;
+      --danger-text: #BE123C;
+
+      --ice-bg: #E0F2FE;
+      --ice-border: #7DD3FC;
+      --ice-text: #0369A1;
+
+      --saved-bg: #DBEAFE;
+      --saved-text: #1D4ED8;
+      --db-url-text: #0F172A;
+
+      --shadow-card: 0 20px 52px rgba(29, 78, 216, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
+      --shadow-panel: 0 6px 20px rgba(29, 78, 216, 0.05);
+      --overlay-bg: #EBF3FA;
+      --overlay-radial: #FFFFFF;
+      --podium-base: #FFFFFF;
+      --float-bg: rgba(255, 255, 255, 0.94);
+      --float-border: #B3D1EE;
+      --toast-bg: #0F172A;
+      --toast-border: #1E3A8A;
+      --toast-text: #FFFFFF;
+      --body-glow-top: rgba(29, 78, 216, 0.07);
+      --body-glow-bottom: rgba(13, 148, 136, 0.06);
+    }
+
+    [data-theme="light-warm"] {
+      color-scheme: light;
+      --bg-deep: #FBF7F0;
+      --bg-outer: #F4EDE1;
+      --bg-card: #FFFDF9;
+      --bg-panel: #FFFDF9;
+      --bg-panel-accent: #F9F3E8;
+      --bg-input: #FAF5EC;
+      --bg-inline-edit: #FFFDF9;
+      --bg-btn: #F5EFE4;
+      --bg-btn-hover: #EAE0CE;
+      --bg-row-hover: rgba(245, 239, 228, 0.72);
+
+      --border-card: #E7DCC8;
+      --border-row: #EDE4D4;
+      --border-subtle: #EAE0CE;
+      --border-strong: #D6C6AA;
+
+      --accent: #A16207;
+      --accent-hover: #CA8A04;
+      --accent-soft: #FEF3C7;
+      --accent-border: #EAB308;
+      --accent-glow: rgba(161, 98, 7, 0.24);
+
+      --text-main: #1C1917;
+      --text-sub: #44403C;
+      --text-muted: #57534E;
+      --text-dim: #78716C;
+      --text-btn: #292524;
+
+      --live: #15803D;
+      --live-bg: #DCFCE7;
+      --live-border: #86EFAC;
+      --live-text: #166534;
+
+      --pill-1-bg: #DCFCE7;
+      --pill-1-border: #86EFAC;
+      --pill-1-text: #166534;
+
+      --pill-0-bg: #FEE2E2;
+      --pill-0-border: #FCA5A5;
+      --pill-0-text: #991B1B;
+
+      --pill-n-bg: #F5EFE6;
+      --pill-n-border: #DED2BE;
+      --pill-n-text: #8C7E6A;
+
+      --pill-overall-bg: #F5EFE6;
+      --pill-overall-border: #D6C6AA;
+      --pill-overall-text: #1C1917;
+
+      --danger-bg: #FEE2E2;
+      --danger-border: #FCA5A5;
+      --danger-text: #991B1B;
+
+      --ice-bg: #E0F2FE;
+      --ice-border: #7DD3FC;
+      --ice-text: #0369A1;
+
+      --saved-bg: #FEF3C7;
+      --saved-text: #92400E;
+      --db-url-text: #1C1917;
+
+      --shadow-card: 0 20px 52px rgba(68, 64, 60, 0.09), 0 4px 12px rgba(68, 64, 60, 0.04);
+      --shadow-panel: 0 6px 20px rgba(68, 64, 60, 0.06);
+      --overlay-bg: #FBF7F0;
+      --overlay-radial: #FFFDF9;
+      --podium-base: #FFFDF9;
+      --float-bg: rgba(255, 253, 249, 0.94);
+      --float-border: #D6C6AA;
+      --toast-bg: #1C1917;
+      --toast-border: #57534E;
+      --toast-text: #FFFDF9;
+      --body-glow-top: rgba(161, 98, 7, 0.08);
+      --body-glow-bottom: rgba(21, 128, 61, 0.05);
     }
 
     *, *::before, *::after {
@@ -81,14 +473,15 @@
       min-height: 100vh;
       background-color: var(--bg-deep);
       color: var(--text-main);
-      font-family: 'Noto Sans Georgian', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: 'Noto Sans Georgian', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     body {
       background:
-        radial-gradient(circle at 50% -15%, rgba(245, 184, 65, 0.08) 0%, transparent 50%),
-        radial-gradient(circle at 85% 110%, rgba(52, 211, 153, 0.04) 0%, transparent 45%),
+        radial-gradient(circle at 50% -15%, var(--body-glow-top) 0%, transparent 52%),
+        radial-gradient(circle at 85% 110%, var(--body-glow-bottom) 0%, transparent 45%),
         linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-outer) 100%);
     }
 
@@ -98,7 +491,7 @@
       justify-content: center;
     }
 
-    button, input {
+    button, input, select {
       font-family: inherit;
     }
 
@@ -106,7 +499,7 @@
       display: none !important;
     }
 
-    /* ==================== MAIN CONTAINER ==================== */
+    /* ==================== 2. MAIN CONTAINER ==================== */
     .app-wrapper {
       width: 100%;
       max-width: 1480px;
@@ -119,7 +512,7 @@
       padding: 20px 28px;
     }
 
-    /* ==================== ADMIN CONTROL PANEL (HIDDEN IN AUDIENCE MODE) ==================== */
+    /* ==================== 3. ADMIN CONTROL PANEL (100% HIDDEN IN AUDIENCE MODE) ==================== */
     .admin-panel {
       display: flex;
       flex-direction: column;
@@ -141,17 +534,24 @@
       border: 1px solid var(--border-card);
       border-radius: 14px;
       padding: 10px 14px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--shadow-panel);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .admin-bar.bar-cloud {
-      border-color: rgba(52, 211, 153, 0.25);
-      background: linear-gradient(180deg, #0D192B 0%, #0A1322 100%);
+      border-color: var(--live-border);
+      background: var(--bg-panel-accent);
     }
 
     .admin-bar.bar-publish {
-      border-color: rgba(245, 184, 65, 0.28);
-      background: linear-gradient(180deg, #101B30 0%, #0B1323 100%);
+      border-color: var(--accent-border);
+      background: var(--bg-panel-accent);
+    }
+
+    .admin-bar.bar-titles-drawer {
+      border-style: dashed;
+      border-color: var(--accent-border);
+      background: var(--bg-panel-accent);
     }
 
     .bar-group {
@@ -171,14 +571,14 @@
     .bar-label {
       font-size: 12px;
       font-weight: 700;
-      color: var(--slate-muted);
+      color: var(--text-muted);
       white-space: nowrap;
     }
 
     .cloud-title {
       font-size: 12.5px;
       font-weight: 800;
-      color: #E2E8F0;
+      color: var(--text-main);
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -195,7 +595,7 @@
       border-radius: 9px;
       border: 1px solid var(--border-strong);
       background: var(--bg-btn);
-      color: #E2E8F0;
+      color: var(--text-btn);
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -206,7 +606,7 @@
 
     .btn:hover:not(:disabled) {
       background: var(--bg-btn-hover);
-      color: #FFFFFF;
+      color: var(--text-main);
     }
 
     .btn:active:not(:disabled) {
@@ -214,7 +614,7 @@
     }
 
     .btn:disabled {
-      opacity: 0.42;
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
@@ -225,25 +625,25 @@
     }
 
     .btn-gold {
-      background: var(--gold-soft);
-      border-color: var(--gold-border);
-      color: var(--gold);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
     }
 
     .btn-gold:hover:not(:disabled) {
-      background: rgba(245, 184, 65, 0.25);
-      color: #FFE08A;
+      filter: brightness(1.08);
+      color: var(--accent);
     }
 
     .btn-live {
       background: var(--live-bg);
       border-color: var(--live-border);
-      color: #6EE7B7;
+      color: var(--live-text);
     }
 
     .btn-live:hover:not(:disabled) {
-      background: rgba(52, 211, 153, 0.24);
-      color: #A7F3D0;
+      filter: brightness(1.08);
+      color: var(--live-text);
     }
 
     .btn-danger {
@@ -253,8 +653,8 @@
     }
 
     .btn-danger:hover:not(:disabled) {
-      background: rgba(244, 63, 94, 0.24);
-      color: #FFE4E6;
+      filter: brightness(1.08);
+      color: var(--danger-text);
     }
 
     .btn-ice {
@@ -264,81 +664,115 @@
     }
 
     .btn-ice:hover:not(:disabled) {
-      background: rgba(56, 189, 248, 0.24);
-      color: #E0F2FE;
+      filter: brightness(1.08);
+      color: var(--ice-text);
     }
 
     .btn-publish-ready {
-      background: linear-gradient(135deg, #22C55E 0%, #F5B841 100%);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #070D19;
+      background: linear-gradient(135deg, #16A34A 0%, #F59E0B 100%);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
       font-weight: 800;
       padding: 8px 16px;
-      box-shadow: 0 0 22px rgba(245, 184, 65, 0.35);
+      box-shadow: 0 0 22px var(--accent-glow);
       animation: publishPulse 2s ease-in-out infinite;
     }
 
     .btn-publish-ready:hover:not(:disabled) {
-      background: linear-gradient(135deg, #4ADE80 0%, #FCD34D 100%);
-      color: #030712;
+      filter: brightness(1.1);
+      color: #FFFFFF;
     }
 
     @keyframes publishPulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(245, 184, 65, 0.5); }
-      50% { box-shadow: 0 0 22px 4px rgba(52, 211, 153, 0.42); }
+      50% { box-shadow: 0 0 20px 4px rgba(52, 211, 153, 0.42); }
     }
 
-    /* Inputs */
-    .field-input {
+    /* Inputs & Selects */
+    .field-input,
+    .field-select {
       background: var(--bg-input);
       border: 1px solid var(--border-strong);
       border-radius: 8px;
-      color: #FFFFFF;
+      color: var(--text-main);
       padding: 6px 10px;
       font-size: 12.5px;
       font-weight: 600;
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
     }
 
-    .field-input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(245, 184, 65, 0.2);
+    .field-input:focus,
+    .field-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .field-select {
+      cursor: pointer;
+      padding-right: 26px;
     }
 
     .field-db-url {
-      width: 340px;
+      width: 325px;
       max-width: 100%;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 11.5px;
-      color: #BAE6FD;
+      color: var(--db-url-text);
     }
 
     .field-room {
-      width: 115px;
+      width: 105px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 12px;
-      color: var(--gold);
+      color: var(--accent);
     }
 
     .field-round-name {
-      width: 175px;
-      color: var(--gold);
+      width: 168px;
+      color: var(--accent);
     }
 
     .field-qcount {
-      width: 52px;
+      width: 50px;
       text-align: center;
       padding: 5px 4px;
       font-size: 13px;
       font-weight: 800;
-      color: var(--gold);
+      color: var(--accent);
       -moz-appearance: textfield;
     }
     .field-qcount::-webkit-outer-spin-button,
     .field-qcount::-webkit-inner-spin-button {
       -webkit-appearance: none;
       margin: 0;
+    }
+
+    /* Quick Titles Drawer Grid */
+    .titles-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .title-field-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .title-field-col label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Theme Swatch Selector Pill Group */
+    .theme-switcher-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     /* Segmented Groups */
@@ -354,7 +788,7 @@
     .seg-btn {
       background: transparent;
       border: none;
-      color: var(--slate-muted);
+      color: var(--text-muted);
       padding: 6px 9px;
       font-size: 12px;
       font-weight: 700;
@@ -363,13 +797,13 @@
     }
 
     .seg-btn:hover {
-      background: #172640;
-      color: #FFFFFF;
+      background: var(--bg-btn-hover);
+      color: var(--text-main);
     }
 
     .seg-btn.active {
-      background: var(--gold-soft);
-      color: var(--gold);
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
     .seg-btn + .seg-btn {
@@ -397,7 +831,7 @@
       width: 40px;
       height: 22px;
       border-radius: 999px;
-      background: #172742;
+      background: var(--bg-btn);
       border: 1px solid var(--border-strong);
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
@@ -410,18 +844,18 @@
       width: 16px;
       height: 16px;
       border-radius: 50%;
-      background: #CBD5E1;
+      background: var(--text-muted);
       transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
     .switch-input:checked + .switch-track {
-      background: rgba(245, 184, 65, 0.24);
-      border-color: var(--gold);
+      background: var(--accent-soft);
+      border-color: var(--accent);
     }
 
     .switch-input:checked + .switch-track::after {
       transform: translateX(18px);
-      background: var(--gold);
+      background: var(--accent);
     }
 
     /* Status Badges */
@@ -438,21 +872,21 @@
     }
 
     .pill-local {
-      background: rgba(148, 163, 184, 0.12);
-      border-color: rgba(148, 163, 184, 0.3);
-      color: #CBD5E1;
+      background: var(--bg-btn);
+      border-color: var(--border-strong);
+      color: var(--text-muted);
     }
 
     .pill-synced {
       background: var(--live-bg);
       border-color: var(--live-border);
-      color: #6EE7B7;
+      color: var(--live-text);
     }
 
     .pill-pending {
-      background: var(--gold-soft);
-      border-color: var(--gold-border);
-      color: var(--gold);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
     }
 
     .pill-error {
@@ -462,16 +896,16 @@
     }
 
     .pill-saved {
-      background: rgba(15, 29, 53, 0.9);
+      background: var(--saved-bg);
       border-color: var(--border-strong);
-      color: #93C5FD;
+      color: var(--saved-text);
       transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
     }
 
     .pill-saved.flash {
-      background: rgba(52, 211, 153, 0.22);
-      border-color: rgba(52, 211, 153, 0.65);
-      color: #6EE7B7;
+      background: var(--live-bg);
+      border-color: var(--live-border);
+      color: var(--live-text);
     }
 
     .pill-frozen {
@@ -484,9 +918,9 @@
       font-size: 10px;
       padding: 1px 5px;
       border-radius: 4px;
-      background: rgba(0, 0, 0, 0.28);
+      background: rgba(0, 0, 0, 0.22);
       font-family: ui-monospace, monospace;
-      opacity: 0.85;
+      opacity: 0.9;
     }
 
     .round-tab-wrap {
@@ -498,7 +932,7 @@
     .round-del-btn {
       border: none;
       background: transparent;
-      color: var(--slate-dim);
+      color: var(--text-dim);
       font-size: 13px;
       font-weight: 700;
       padding: 4px 6px;
@@ -511,16 +945,15 @@
       color: var(--danger-text);
     }
 
-    /* ==================== BROADCAST SCOREBOARD CARD ==================== */
+    /* ==================== 4. BROADCAST SCOREBOARD CARD ==================== */
     .scoreboard-card {
       position: relative;
       background: var(--bg-card);
       border: 1px solid var(--border-card);
       border-radius: 18px;
-      box-shadow:
-        0 28px 72px rgba(0, 0, 0, 0.72),
-        0 0 0 1px rgba(255, 255, 255, 0.025) inset;
+      box-shadow: var(--shadow-card);
       overflow: visible;
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .card-top-shimmer {
@@ -528,8 +961,9 @@
       top: 0;
       left: 24px;
       right: 24px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent 0%, rgba(245, 184, 65, 0.5) 50%, transparent 100%);
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent 0%, var(--accent-border) 50%, transparent 100%);
       pointer-events: none;
     }
 
@@ -547,10 +981,10 @@
 
     .brand-eyebrow {
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--slate-muted);
+      color: var(--text-muted);
       user-select: none;
     }
 
@@ -574,7 +1008,7 @@
     }
 
     @keyframes livePulse {
-      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.72); }
+      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.68); }
       50% { opacity: 0.85; transform: scale(1.15); box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
     }
 
@@ -590,7 +1024,7 @@
       margin: 0;
       font-size: clamp(1.9rem, 3.6vw, 2.75rem);
       font-weight: 800;
-      color: var(--gold);
+      color: var(--accent);
       letter-spacing: -0.015em;
       line-height: 1.15;
     }
@@ -601,64 +1035,74 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+      font-size: clamp(0.92rem, 1.4vw, 1.08rem);
       font-weight: 500;
-      color: var(--slate-muted);
+      color: var(--text-muted);
     }
 
     .sub-round-name {
-      color: #E2E8F0;
+      color: var(--text-main);
       font-weight: 700;
     }
 
     .sub-sep {
-      color: #475569;
+      color: var(--text-dim);
       user-select: none;
     }
 
-    /* Inline editable click affordance (Admin only) */
+    /* Inline editable hover affordance (Admin ONLY) */
     body.mode-admin .editable-trigger {
       cursor: pointer;
-      padding: 2px 7px;
-      margin: -2px -7px;
-      border-radius: 7px;
+      padding: 2px 8px;
+      margin: -2px -8px;
+      border-radius: 8px;
       border: 1px solid transparent;
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
     body.mode-admin .editable-trigger:hover {
-      background: rgba(245, 184, 65, 0.1);
-      border-color: rgba(245, 184, 65, 0.35);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
     }
 
+    /* Rock-solid inline <input> that inherits exact parent color, size, weight & alignment */
     .inline-edit-input {
-      background: var(--bg-input);
-      color: #FFFFFF;
-      border: 1.5px solid var(--gold);
-      border-radius: 8px;
-      padding: 3px 10px;
+      background: var(--bg-inline-edit);
+      color: inherit;
+      font-family: inherit;
       font-size: inherit;
       font-weight: inherit;
       letter-spacing: inherit;
+      line-height: inherit;
+      text-transform: inherit;
       text-align: center;
+      border: 1.5px solid var(--accent);
+      border-radius: 8px;
+      padding: 2px 10px;
       outline: none;
-      box-shadow: 0 0 0 3px rgba(245, 184, 65, 0.18);
+      box-shadow: 0 0 0 3px var(--accent-soft);
       max-width: 90vw;
+      min-width: 110px;
+    }
+
+    .brand-eyebrow .inline-edit-input,
+    .head-team-col .inline-edit-input {
+      text-align: left;
     }
 
     /* Broadcast Timer Pill in Header */
     .broadcast-timer {
       margin: 16px auto 0;
       max-width: 420px;
-      background: rgba(7, 13, 25, 0.92);
+      background: var(--bg-input);
       border: 1px solid var(--border-strong);
       border-radius: 14px;
       padding: 10px 18px;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, background-color 0.25s ease;
     }
 
     .broadcast-timer.urgent {
-      border-color: rgba(244, 63, 94, 0.78);
+      border-color: rgba(244, 63, 94, 0.8);
       animation: urgentPulse 0.9s infinite;
     }
 
@@ -679,14 +1123,14 @@
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--slate-muted);
+      color: var(--text-muted);
     }
 
     .timer-digits {
       font-size: 28px;
       font-weight: 900;
       font-variant-numeric: tabular-nums;
-      color: var(--gold);
+      color: var(--accent);
       line-height: 1;
     }
 
@@ -694,14 +1138,14 @@
       width: 100%;
       height: 7px;
       border-radius: 999px;
-      background: #151E2E;
+      background: var(--pill-n-bg);
       overflow: hidden;
     }
 
     .timer-fill {
       height: 100%;
       border-radius: 999px;
-      background: var(--gold);
+      background: var(--accent);
       transition: width 0.25s linear, background-color 0.2s ease;
     }
 
@@ -710,7 +1154,7 @@
       border-top: 1px solid var(--border-card);
     }
 
-    /* ==================== ADAPTIVE CSS GRID SCOREBOARD ==================== */
+    /* ==================== 5. ADAPTIVE CSS GRID SCOREBOARD ==================== */
     .board-area {
       padding: 18px 32px 28px;
     }
@@ -724,7 +1168,7 @@
       width: 100%;
     }
 
-    /* Density Scales for 1..30 Questions so NO column ever clips */
+    /* Density Scales for 1..30 Questions */
     .board-grid-wrap.density-spacious {
       --team-col: minmax(150px, 215px);
       --total-col: 72px;
@@ -744,7 +1188,7 @@
     }
 
     .board-grid-wrap.density-compact {
-      --team-col: minmax(124px, 172px);
+      --team-col: minmax(124px, 174px);
       --total-col: 62px;
       --q-gap: 4px;
       --pill-h: 36px;
@@ -769,7 +1213,7 @@
       align-items: center;
     }
 
-    /* 2-Row Split Grid Layout (e.g. 9+9 for large projector legibility) */
+    /* 2-Row Split Layout (e.g. 9+9) */
     .grid-row-2line {
       display: grid;
       grid-template-columns: minmax(145px, 200px) minmax(0, 1fr) 74px;
@@ -793,9 +1237,9 @@
     /* Header Row */
     .grid-header-row {
       padding: 0 0 12px;
-      color: var(--slate-muted);
+      color: var(--text-muted);
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .q-head-btn {
@@ -805,7 +1249,7 @@
       border: none;
       border-radius: 7px 7px 0 0;
       background: transparent;
-      color: var(--slate-muted);
+      color: var(--text-muted);
       font-size: 12.5px;
       font-weight: 700;
       text-align: center;
@@ -818,18 +1262,18 @@
     }
 
     body.mode-admin .q-head-btn:hover {
-      color: var(--gold);
-      background: rgba(245, 184, 65, 0.08);
+      color: var(--accent);
+      background: var(--accent-soft);
     }
 
     .q-head-btn.active-q {
-      color: var(--gold);
-      background: linear-gradient(180deg, rgba(245, 184, 65, 0.22) 0%, rgba(245, 184, 65, 0.04) 100%);
+      color: var(--accent);
+      background: var(--accent-soft);
     }
 
     .total-head-cell {
       text-align: center;
-      color: var(--gold);
+      color: var(--accent);
       font-weight: 800;
       font-size: 13px;
     }
@@ -837,12 +1281,12 @@
     /* Team Data Row */
     .grid-team-row {
       padding: 11px 0;
-      border-top: 1px solid #172338;
+      border-top: 1px solid var(--border-row);
       transition: background-color 0.15s ease;
     }
 
     body.mode-admin .grid-team-row:hover {
-      background: rgba(21, 34, 56, 0.45);
+      background: var(--bg-row-hover);
     }
 
     .col-team {
@@ -865,10 +1309,10 @@
       font-weight: 800;
     }
 
-    .rank-1 { background: rgba(245, 184, 65, 0.2); border: 1px solid rgba(245, 184, 65, 0.65); color: var(--gold); }
-    .rank-2 { background: rgba(203, 213, 225, 0.16); border: 1px solid rgba(203, 213, 225, 0.45); color: #E2E8F0; }
-    .rank-3 { background: rgba(251, 146, 60, 0.16); border: 1px solid rgba(251, 146, 60, 0.45); color: #FDBA74; }
-    .rank-n { background: #151E2E; border: 1px solid #263349; color: var(--slate-muted); }
+    .rank-1 { background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent); }
+    .rank-2 { background: var(--bg-btn); border: 1px solid var(--border-strong); color: var(--text-sub); }
+    .rank-3 { background: rgba(234, 88, 12, 0.14); border: 1px solid rgba(234, 88, 12, 0.45); color: #EA580C; }
+    .rank-n { background: var(--pill-n-bg); border: 1px solid var(--pill-n-border); color: var(--text-muted); }
 
     .team-name-btn {
       border: none;
@@ -887,20 +1331,21 @@
     }
 
     .team-name-btn:hover {
-      color: var(--gold);
+      color: var(--accent);
     }
 
     .team-inline-input {
       width: 100%;
       min-width: 80px;
-      background: var(--bg-input);
-      border: 1.5px solid var(--gold);
+      background: var(--bg-inline-edit);
+      border: 1.5px solid var(--accent);
       border-radius: 7px;
-      color: #FFFFFF;
+      color: var(--text-main);
       font-size: 14px;
       font-weight: 700;
       padding: 4px 8px;
       outline: none;
+      box-shadow: 0 0 0 2px var(--accent-soft);
     }
 
     .team-actions {
@@ -924,7 +1369,7 @@
     .icon-action-btn {
       border: none;
       background: transparent;
-      color: var(--slate-dim);
+      color: var(--text-dim);
       font-size: 12px;
       width: 24px;
       height: 24px;
@@ -936,8 +1381,8 @@
     }
 
     .icon-action-btn:hover {
-      background: #1D2E4B;
-      color: var(--gold);
+      background: var(--bg-btn-hover);
+      color: var(--accent);
     }
 
     .icon-action-btn.del:hover {
@@ -956,8 +1401,7 @@
     }
 
     .q-cell-wrap.active-q {
-      background: rgba(245, 184, 65, 0.08);
-      box-shadow: inset 0 0 12px rgba(245, 184, 65, 0.09);
+      background: var(--accent-soft);
     }
 
     .score-pill {
@@ -995,9 +1439,9 @@
     }
 
     .score-pill-overall {
-      background: #151E2E;
-      border: 1px solid #263349;
-      color: #E2E8F0;
+      background: var(--pill-overall-bg);
+      border: 1px solid var(--pill-overall-border);
+      color: var(--pill-overall-text);
       cursor: default !important;
     }
 
@@ -1013,14 +1457,14 @@
     .pill-2row-num {
       font-size: 10px;
       font-weight: 700;
-      opacity: 0.72;
+      opacity: 0.78;
       padding: 1px 4px;
       border-radius: 4px;
-      background: rgba(0, 0, 0, 0.28);
+      background: rgba(128, 128, 128, 0.18);
     }
 
     .pill-2row.active-q {
-      box-shadow: 0 0 0 2px rgba(245, 184, 65, 0.65);
+      box-shadow: 0 0 0 2px var(--accent-border);
     }
 
     body.mode-admin .score-pill:not(.score-pill-overall) {
@@ -1029,7 +1473,7 @@
 
     body.mode-admin .score-pill:not(.score-pill-overall):hover {
       transform: translateY(-1px);
-      filter: brightness(1.18);
+      filter: brightness(1.08);
     }
 
     body.mode-admin .score-pill:not(.score-pill-overall):active {
@@ -1043,8 +1487,8 @@
 
     /* Dirty (Unpublished Draft) Cell Indicator in Admin */
     body.mode-admin .score-pill-dirty {
-      border: 1.5px dashed var(--gold) !important;
-      box-shadow: 0 0 10px rgba(245, 184, 65, 0.3);
+      border: 1.5px dashed var(--accent) !important;
+      box-shadow: 0 0 10px var(--accent-glow);
     }
 
     body.mode-admin .score-pill-dirty::after {
@@ -1055,15 +1499,15 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 7px rgba(245, 184, 65, 0.95);
+      background: var(--accent);
+      box-shadow: 0 0 7px var(--accent-glow);
     }
 
     /* Audience Publish Highlight Flash */
     @keyframes revealFlash {
-      0% { transform: scale(0.84); box-shadow: 0 0 0 0 rgba(245, 184, 65, 0.8); }
-      50% { transform: scale(1.12); box-shadow: 0 0 18px 3px rgba(245, 184, 65, 0.5); }
-      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 184, 65, 0); }
+      0% { transform: scale(0.84); box-shadow: 0 0 0 0 var(--accent-glow); }
+      50% { transform: scale(1.12); box-shadow: 0 0 18px 3px var(--accent-glow); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 transparent; }
     }
 
     .reveal-flash {
@@ -1080,7 +1524,7 @@
     .total-score-btn {
       border: none;
       background: transparent;
-      color: var(--gold);
+      color: var(--accent);
       font-size: clamp(20px, 2.1vw, 26px);
       font-weight: 800;
       font-variant-numeric: tabular-nums;
@@ -1091,11 +1535,11 @@
     }
 
     .total-score-btn:hover {
-      background: rgba(245, 184, 65, 0.14);
+      background: var(--accent-soft);
       transform: scale(1.08);
     }
 
-    /* ==================== RESPONSIVE MOBILE (< 820px) ==================== */
+    /* ==================== 6. RESPONSIVE MOBILE (< 820px) ==================== */
     @media (max-width: 820px) {
       .app-wrapper {
         padding: 10px 10px 24px;
@@ -1133,7 +1577,7 @@
         left: 0;
         z-index: 4;
         background: var(--bg-card);
-        box-shadow: 4px 0 10px rgba(7, 13, 25, 0.65);
+        box-shadow: 4px 0 10px rgba(0, 0, 0, 0.14);
       }
 
       .grid-row-2line {
@@ -1145,19 +1589,20 @@
       }
     }
 
-    /* ==================== 100% OPAQUE CINEMATIC OVERLAYS (#070D19 SOLID) ==================== */
+    /* ==================== 7. 100% OPAQUE THEMED CINEMATIC OVERLAYS ==================== */
     .studio-overlay {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background-color: #070D19;
-      background-image: radial-gradient(circle at 50% 0%, #101D36 0%, #070D19 72%);
+      background-color: var(--overlay-bg);
+      background-image: radial-gradient(circle at 50% 0%, var(--overlay-radial) 0%, var(--overlay-bg) 72%);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       padding: 28px 38px;
       user-select: none;
       overflow-y: auto;
+      transition: background-color 0.25s ease;
     }
 
     .studio-overlay-beams {
@@ -1165,8 +1610,8 @@
       inset: 0;
       pointer-events: none;
       background:
-        conic-gradient(from 165deg at 50% -15%, transparent 0deg, rgba(245, 184, 65, 0.08) 14deg, transparent 28deg, rgba(245, 184, 65, 0.04) 42deg, transparent 58deg),
-        radial-gradient(circle at 50% 42%, rgba(245, 184, 65, 0.06) 0%, transparent 56%);
+        conic-gradient(from 165deg at 50% -15%, transparent 0deg, var(--body-glow-top) 14deg, transparent 28deg, var(--body-glow-top) 42deg, transparent 58deg),
+        radial-gradient(circle at 50% 42%, var(--body-glow-top) 0%, transparent 56%);
     }
 
     .overlay-topbar {
@@ -1207,7 +1652,7 @@
       display: none !important;
     }
 
-    /* City Spotlight Elements */
+    /* City Spotlight */
     .spotlight-stage {
       position: relative;
       width: 100%;
@@ -1224,22 +1669,22 @@
       height: 58px;
       border-radius: 16px;
       border: 1px solid var(--border-strong);
-      background: #0E1729;
-      color: #E2E8F0;
+      background: var(--bg-card);
+      color: var(--text-main);
       font-size: 26px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      box-shadow: var(--shadow-panel);
       transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
       z-index: 5;
     }
 
     .spotlight-nav-btn:hover {
-      background: #172540;
-      border-color: var(--gold);
-      color: var(--gold);
+      background: var(--bg-btn-hover);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .spotlight-nav-prev { left: 0; }
@@ -1261,9 +1706,8 @@
       margin: 0 0 16px;
       font-size: clamp(2.8rem, 7.5vw, 6.2rem);
       font-weight: 900;
-      color: #FFFFFF;
+      color: var(--text-main);
       line-height: 1.05;
-      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
     }
 
     .sp-rank-pill {
@@ -1279,10 +1723,10 @@
     .sp-score-big {
       font-size: clamp(4.6rem, 12vw, 9rem);
       font-weight: 900;
-      color: var(--gold);
+      color: var(--accent);
       line-height: 1;
       font-variant-numeric: tabular-nums;
-      text-shadow: 0 0 46px rgba(245, 184, 65, 0.42), 0 10px 26px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 0 40px var(--accent-glow);
     }
 
     .sp-score-caption {
@@ -1291,7 +1735,7 @@
       font-weight: 700;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--slate-muted);
+      color: var(--text-muted);
     }
 
     .sp-breakdown-grid {
@@ -1324,7 +1768,7 @@
     .sp-q-tile small {
       font-size: 10px;
       font-weight: 700;
-      opacity: 0.72;
+      opacity: 0.74;
       margin-bottom: 2px;
     }
 
@@ -1366,7 +1810,7 @@
     .podium-name {
       font-size: clamp(16px, 2.3vw, 24px);
       font-weight: 900;
-      color: #FFFFFF;
+      color: var(--text-main);
       margin-bottom: 4px;
       max-width: 100%;
       overflow: hidden;
@@ -1388,7 +1832,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      box-shadow: var(--shadow-panel);
     }
 
     #confettiCanvas {
@@ -1405,8 +1849,8 @@
       width: 74px;
       height: 74px;
       border-radius: 20px;
-      background: rgba(245, 184, 65, 0.14);
-      border: 1px solid rgba(245, 184, 65, 0.36);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1418,18 +1862,18 @@
       margin: 0 0 18px;
       font-size: clamp(2.4rem, 5.8vw, 4.4rem);
       font-weight: 900;
-      color: var(--gold);
-      text-shadow: 0 0 42px rgba(245, 184, 65, 0.38);
+      color: var(--accent);
+      text-shadow: 0 0 38px var(--accent-glow);
     }
 
     .break-msg {
       margin: 0;
       font-size: clamp(1.2rem, 2.5vw, 1.9rem);
       font-weight: 600;
-      color: #E2E8F0;
+      color: var(--text-sub);
     }
 
-    /* ==================== AUDIENCE AUTO-HIDING FLOATING CONTROLS ==================== */
+    /* ==================== 8. AUDIENCE AUTO-HIDING FLOATING CONTROLS ==================== */
     .audience-floating {
       position: fixed;
       right: 18px;
@@ -1451,32 +1895,31 @@
     .audience-float-btn {
       padding: 9px 14px;
       border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(14, 23, 41, 0.9);
-      color: #E2E8F0;
+      border: 1px solid var(--float-border);
+      background: var(--float-bg);
+      color: var(--text-main);
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       backdrop-filter: blur(8px);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      box-shadow: var(--shadow-panel);
     }
 
     .audience-float-btn:hover {
-      background: #172540;
-      color: #FFFFFF;
+      background: var(--bg-btn-hover);
     }
 
     .audience-float-btn.gold {
-      border-color: rgba(245, 184, 65, 0.45);
-      color: var(--gold);
+      border-color: var(--accent-border);
+      color: var(--accent);
     }
 
-    /* ==================== IN-APP MODALS & TOAST ==================== */
+    /* ==================== 9. IN-APP MODALS & TOAST ==================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(3, 7, 16, 0.84);
+      background: rgba(7, 13, 25, 0.72);
       backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
@@ -1491,20 +1934,20 @@
       border: 1px solid var(--border-strong);
       border-radius: 16px;
       padding: 22px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
     }
 
     .modal-title {
       margin: 0 0 10px;
       font-size: 16px;
       font-weight: 800;
-      color: #FFFFFF;
+      color: var(--text-main);
     }
 
     .modal-body {
       margin: 0 0 18px;
       font-size: 13.5px;
-      color: var(--slate-muted);
+      color: var(--text-muted);
       line-height: 1.5;
     }
 
@@ -1522,12 +1965,12 @@
       z-index: 250;
       padding: 10px 18px;
       border-radius: 12px;
-      background: #152238;
-      border: 1px solid #30476E;
-      color: #FFFFFF;
+      background: var(--toast-bg);
+      border: 1px solid var(--toast-border);
+      color: var(--toast-text);
       font-size: 12.5px;
       font-weight: 700;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
@@ -1545,15 +1988,15 @@
     <!-- ==================== ADMIN CONTROL PANEL (100% HIDDEN IN AUDIENCE MODE) ==================== -->
     <section id="adminPanel" class="admin-panel" aria-label="ადმინისტრატორის მართვის პანელი">
 
-      <!-- BAR 1: CLOUD REAL-TIME SYNC (FIREBASE RTDB REST + SSE) -->
+      <!-- BAR 1: CLOUD REAL-TIME SYNC & SHARE LINKS -->
       <div class="admin-bar bar-cloud">
         <div class="bar-group">
-          <span class="cloud-title">☁️ ონლაინ სინქრონიზაცია (სხვა მოწყობილობებთან)</span>
+          <span class="cloud-title">☁️ ონლაინ სინქრონიზაცია</span>
           <input
             id="dbUrlInput"
             type="url"
             class="field-input field-db-url"
-            placeholder="https://your-project-default-rtdb.europe-west1.firebasedatabase.app"
+            placeholder="https://rasadrodis-bc430-default-rtdb.europe-west1.firebasedatabase.app"
             autocomplete="off"
             spellcheck="false"
             aria-label="Firebase Realtime Database URL"
@@ -1581,13 +2024,13 @@
         </div>
       </div>
 
-      <!-- BAR 2: DRAFT -> LIVE PUBLISH WORKFLOW + SAVE STATUS -->
+      <!-- BAR 2: DRAFT -> LIVE PUBLISH WORKFLOW + THEME SELECTOR -->
       <div class="admin-bar bar-publish">
         <div class="bar-group">
           <label class="switch-label" title="ჩართვისას ცვლილებები მაყურებლის ეკრანზე გავა მხოლოდ გაშვების ღილაკზე დაჭერით">
             <input id="toggleManualPublish" type="checkbox" class="switch-input" checked />
             <span class="switch-track"></span>
-            <span id="publishModeLabel" style="font-size:12.5px;font-weight:800;color:var(--gold);">ხელით გამოქვეყნება</span>
+            <span id="publishModeLabel" style="font-size:12.5px;font-weight:800;color:var(--accent);">ხელით გამოქვეყნება</span>
           </label>
 
           <div class="bar-divider"></div>
@@ -1598,6 +2041,27 @@
         </div>
 
         <div class="bar-group">
+          <!-- Curated Dark / Light Theme Switcher (Synced to Audience!) -->
+          <div class="theme-switcher-wrap" title="დიზაინის თემა (ავტომატურად სინქრონდება მაყურებლის ეკრანზეც)">
+            <button id="btnQuickDarkLight" type="button" class="btn btn-sm btn-gold" title="სწრაფი გადართვა Dark / Light რეჟიმზე">
+              🌙 / ☀️
+            </button>
+            <select id="themeSelect" class="field-select" aria-label="დიზაინის თემა">
+              <optgroup label="მუქი თემები (Dark)">
+                <option value="dark-studio">🌙 ღამის სტუდია</option>
+                <option value="dark-emerald">🌌 ზურმუხტი</option>
+                <option value="dark-royal">👑 სამეფო ინდიგო</option>
+              </optgroup>
+              <optgroup label="ნათელი თემები (Light)">
+                <option value="light-classic">☀️ ნათელი კლასიკა</option>
+                <option value="light-ocean">🌤️ ცისფერი კრისტალი</option>
+                <option value="light-warm">🏛️ თბილი ოქრო</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="bar-divider"></div>
+
           <button id="btnRevertDraft" type="button" class="btn btn-danger hidden" title="შეუნახავი ცვლილებების დაბრუნება ეკრანის მდგომარეობაზე">
             ↩ გაუქმება
           </button>
@@ -1607,7 +2071,7 @@
         </div>
       </div>
 
-      <!-- BAR 3: ROUND NAME, QUESTION COUNT (1..30 + PRESETS), LAYOUT TOGGLE & AUDIENCE LAUNCH -->
+      <!-- BAR 3: ROUND NAME, TITLES EDITOR TOGGLE, QUESTION COUNT, LAYOUT & AUDIENCE LAUNCH -->
       <div class="admin-bar">
         <div class="bar-group">
           <label for="adminRoundNameInput" class="bar-label">ტურის სახელი:</label>
@@ -1615,9 +2079,13 @@
             id="adminRoundNameInput"
             type="text"
             class="field-input field-round-name"
-            placeholder="მაგ: ნახევარფინალი"
+            placeholder="მაგ: ფინალი"
             autocomplete="off"
           />
+
+          <button id="btnToggleTitlesDrawer" type="button" class="btn btn-sm" title="ყველა სათაურის სწრაფი რედაქტირება">
+            ✏️ სათაურები
+          </button>
 
           <div class="bar-divider"></div>
 
@@ -1646,13 +2114,35 @@
             📺 მაყურებლის ეკრანი (ახალ ფანჯარაში)
           </button>
           <button id="btnSwitchAudienceHere" type="button" class="btn btn-gold">
-            🖥 ამ ეკრანზე მაყურებლის რეჟიმი
+            👁️ ამ ეკრანზე მაყურებლის რეჟიმი
           </button>
           <span id="localPopupBadge" class="status-pill pill-synced hidden">● ლოკალური ფანჯარა</span>
         </div>
       </div>
 
-      <!-- BAR 4: STUDIO EXTRAS (TIMER, GONG, FREEZE, PODIUM, BREAK, BACKUP, CSV) -->
+      <!-- COLLAPSIBLE QUICK TITLES EDITOR DRAWER (100% ROCK-SOLID REAL INPUTS) -->
+      <div id="titlesDrawer" class="admin-bar bar-titles-drawer hidden">
+        <div class="titles-grid">
+          <div class="title-field-col">
+            <label for="quickBrandInput">ზედა წარწერა</label>
+            <input id="quickBrandInput" type="text" class="field-input" autocomplete="off" />
+          </div>
+          <div class="title-field-col">
+            <label for="quickMainTitleInput">მთავარი სათაური</label>
+            <input id="quickMainTitleInput" type="text" class="field-input" autocomplete="off" />
+          </div>
+          <div class="title-field-col">
+            <label for="quickSubSuffixInput">ქვესათაური</label>
+            <input id="quickSubSuffixInput" type="text" class="field-input" autocomplete="off" />
+          </div>
+          <div class="title-field-col">
+            <label for="quickFirstColInput">პირველი სვეტის სათაური</label>
+            <input id="quickFirstColInput" type="text" class="field-input" autocomplete="off" />
+          </div>
+        </div>
+      </div>
+
+      <!-- BAR 4: STUDIO TOOLS (TIMER, GONG, FREEZE, PODIUM, BREAK, BACKUP, CSV) -->
       <div class="admin-bar">
         <div class="bar-group">
           <span class="bar-label">⏱ ტაიმერი:</span>
@@ -1678,7 +2168,7 @@
           <button id="btnBackupJson" type="button" class="btn btn-sm" title="სრული ტურნირის შენახვა JSON ფაილად">💾 ბექაპი</button>
           <button id="btnImportJson" type="button" class="btn btn-sm" title="ბექაპის ჩატვირთვა JSON ფაილიდან">📂 ჩატვირთვა</button>
           <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
-          <button id="btnExportCsv" type="button" class="btn btn-sm" title="მიმდინარე ცხრილის ექსპორტი CSV-ში">⬇ CSV</button>
+          <button id="btnExportCsv" type="button" class="btn btn-sm" title="მიმდინარე ცხრილის ექსპორტი CSV-ში">⬇ CSV ექსპორტი</button>
         </div>
       </div>
 
@@ -1717,7 +2207,7 @@
 
           <div class="sub-title-row">
             <span id="boardRoundNameEl" class="sub-round-name editable-trigger" data-inline-field="roundName">
-              ნახევარფინალი
+              ფინალი
             </span>
             <span class="sub-sep">•</span>
             <span id="subSuffixEl" class="editable-trigger" data-inline-field="subSuffix">
@@ -1758,9 +2248,9 @@
 
     <div class="overlay-topbar">
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px;">
-        <span id="spHeaderTitle" style="font-weight:800;color:var(--gold);">რა? სად? როდის?</span>
-        <span style="color:#475569;">•</span>
-        <span id="spHeaderSub" style="color:var(--slate-muted);font-weight:600;">ნახევარფინალი</span>
+        <span id="spHeaderTitle" style="font-weight:800;color:var(--accent);">რა? სად? როდის?</span>
+        <span style="color:var(--text-dim);">•</span>
+        <span id="spHeaderSub" style="color:var(--text-muted);font-weight:600;">ფინალი</span>
       </div>
       <div style="display:flex;align-items:center;gap:14px;">
         <div class="live-indicator"><span class="live-dot"></span><span>LIVE</span></div>
@@ -1803,11 +2293,11 @@
     </div>
 
     <div class="overlay-center">
-      <div style="font-size:13px;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">
+      <div style="font-size:13px;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">
         გამარჯვებულთა სამეული
       </div>
-      <h2 id="podiumTitleEl" style="margin:0;font-size:clamp(2rem,4.5vw,3.3rem);font-weight:900;color:#FFFFFF;">რა? სად? როდის?</h2>
-      <div id="podiumSubEl" style="margin-top:6px;font-size:15px;color:var(--slate-muted);font-weight:600;">ნახევარფინალი</div>
+      <h2 id="podiumTitleEl" style="margin:0;font-size:clamp(2rem,4.5vw,3.3rem);font-weight:900;color:var(--text-main);">რა? სად? როდის?</h2>
+      <div id="podiumSubEl" style="margin-top:6px;font-size:15px;color:var(--text-muted);font-weight:600;">ფინალი</div>
       <div id="podiumGridEl" class="podium-grid"></div>
     </div>
 
@@ -1839,11 +2329,11 @@
 
   <!-- ==================== AUDIENCE AUTO-HIDING FLOATING CONTROLS (2.5s) ==================== -->
   <div id="audienceFloatingBar" class="audience-floating hidden">
-    <button id="btnAudienceFullscreen" type="button" class="audience-float-btn">⛶ მთელ ეკრანზე (F / F11)</button>
+    <button id="btnAudienceFullscreen" type="button" class="audience-float-btn">⛶ მთელ ეკრანზე (F)</button>
     <button id="btnAudienceExit" type="button" class="audience-float-btn gold">ადმინ პანელი (Shift+A)</button>
   </div>
 
-  <!-- ==================== IN-APP MODALS (ZERO ALERT / CONFIRM) ==================== -->
+  <!-- ==================== IN-APP MODALS (ZERO BROWSER ALERT / CONFIRM) ==================== -->
   <div id="teamModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <h3 class="modal-title">ახალი გუნდის / ქალაქის დამატება</h3>
@@ -1872,17 +2362,28 @@
   <div id="toastEl" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // Optional: paste your Firebase Realtime Database URL here to make cloud sync automatic for all visitors
+    // Hardcoded Firebase Realtime Database URL for automatic multi-device sync
     const DEFAULT_FIREBASE_DB_URL = "https://rasadrodis-bc430-default-rtdb.europe-west1.firebasedatabase.app";
 
     (function () {
       'use strict';
 
-      // Unique identifier for this browser tab so cloud echoes never clobber local drafts
+      // Unique identifier for this browser tab so cloud echoes never overwrite active local drafts
       const CLIENT_ID = 'cli_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
-      const LS_LAST_ROOM_KEY = 'rsr_v6_last_room';
-      const LS_DB_URL_KEY = 'rsr_v6_firebase_db_url';
+      const LS_LAST_ROOM_KEY = 'rsr_v7_last_room';
+      const LS_DB_URL_KEY = 'rsr_v7_firebase_db_url';
       const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+
+      const VALID_THEMES = [
+        'dark-studio',
+        'dark-emerald',
+        'dark-royal',
+        'light-classic',
+        'light-ocean',
+        'light-warm',
+      ];
+      let lastDarkTheme = 'dark-studio';
+      let lastLightTheme = 'light-classic';
 
       // ==================== 1. URL PARAMS, ROOM & DB URL NORMALIZATION ====================
       function sanitizeRoomId(raw) {
@@ -1910,6 +2411,24 @@
           return parsed.hostname.includes('.');
         } catch (_) {
           return false;
+        }
+      }
+
+      function normalizeThemeId(theme) {
+        return VALID_THEMES.includes(theme) ? theme : 'dark-studio';
+      }
+
+      function isLightTheme(theme) {
+        return String(theme || '').startsWith('light-');
+      }
+
+      function applyThemeToDocument(themeId) {
+        const safe = normalizeThemeId(themeId);
+        document.documentElement.setAttribute('data-theme', safe);
+        if (isLightTheme(safe)) {
+          lastLightTheme = safe;
+        } else {
+          lastDarkTheme = safe;
         }
       }
 
@@ -1960,10 +2479,10 @@
       let currentDbUrl = boot.dbUrl;
 
       function storageKey(roomId) {
-        return 'rsr_v6_store_' + sanitizeRoomId(roomId);
+        return 'rsr_v7_store_' + sanitizeRoomId(roomId);
       }
 
-      // ==================== 2. STATE MODELS & FIREBASE-SAFE SERIALIZATION ====================
+      // ==================== 2. STATE MODELS & FIREBASE-SAFE NORMALIZATION ====================
       function deepClone(obj) {
         return JSON.parse(JSON.stringify(obj));
       }
@@ -1987,6 +2506,7 @@
           scores[t.id] = Array(18).fill(null);
         });
         return {
+          theme: 'dark-studio',
           brandLabel: 'INTELLECTUAL CHAMPIONSHIP',
           mainTitle: 'რა? სად? როდის?',
           subSuffix: 'მიმდინარე შედეგები',
@@ -2000,7 +2520,7 @@
           rounds: [
             {
               id: 'r1',
-              name: 'ნახევარფინალი',
+              name: 'ფინალი',
               questionCount: 18,
               scores,
             },
@@ -2028,13 +2548,13 @@
 
       /**
        * Firebase RTDB strips `null` values and turns sparse arrays into objects.
-       * This normalizer cleanly handles both dense arrays, sparse Firebase objects,
-       * and `-1` sentinel values used during cloud serialization.
+       * This normalizer cleanly handles dense arrays, sparse objects, and `-1` sentinels.
        */
       function normalizeBoardState(raw) {
         const def = createDefaultBoardState();
         const b = Object.assign({}, def, raw && typeof raw === 'object' ? raw : {});
 
+        b.theme = normalizeThemeId(b.theme);
         b.brandLabel = typeof b.brandLabel === 'string' && b.brandLabel.trim() ? b.brandLabel : def.brandLabel;
         b.mainTitle = typeof b.mainTitle === 'string' && b.mainTitle.trim() ? b.mainTitle : def.mainTitle;
         b.subSuffix = typeof b.subSuffix === 'string' && b.subSuffix.trim() ? b.subSuffix : def.subSuffix;
@@ -2079,7 +2599,7 @@
 
           return {
             id: (r && r.id) ? String(r.id) : 'r' + (idx + 1),
-            name: (r && typeof r.name === 'string' && r.name.trim()) ? r.name : (ROMAN[idx] || (idx + 1)) + ' ტური',
+            name: (r && typeof r.name === 'string' && r.name.trim()) ? r.name : (idx === 0 ? 'ფინალი' : (ROMAN[idx] || (idx + 1)) + ' ტური'),
             questionCount: qCount,
             scores: normScores,
           };
@@ -2127,7 +2647,8 @@
         const defBoard = createDefaultBoardState();
         if (!raw || typeof raw !== 'object') {
           return {
-            version: 6,
+            version: 7,
+            syncVersion: 1,
             updatedAt: Date.now(),
             manualPublish: true,
             soundEnabled: true,
@@ -2142,7 +2663,8 @@
         const fr = (raw.freezeState && typeof raw.freezeState === 'object') ? raw.freezeState : {};
 
         return {
-          version: 6,
+          version: 7,
+          syncVersion: typeof raw.syncVersion === 'number' ? raw.syncVersion : 1,
           updatedAt: typeof raw.updatedAt === 'number' ? raw.updatedAt : Date.now(),
           manualPublish: raw.manualPublish !== undefined ? Boolean(raw.manualPublish) : true,
           soundEnabled: raw.soundEnabled !== undefined ? Boolean(raw.soundEnabled) : true,
@@ -2173,10 +2695,12 @@
         if (!ov.spotlightTeamId) ov.spotlightTeamId = '';
         if (!ov.lastPublishedDiffs || ov.lastPublishedDiffs.length === 0) ov.lastPublishedDiffs = ['__none__'];
         return {
-          version: 6,
+          version: 7,
+          syncVersion: st.syncVersion || 1,
           updatedAt: st.updatedAt,
           senderId: CLIENT_ID,
           soundEnabled: st.soundEnabled,
+          theme: st.liveState.theme || 'dark-studio',
           liveState: encodeBoardForCloud(st.liveState),
           freezeState: {
             frozen: Boolean(st.freezeState && st.freezeState.frozen),
@@ -2196,6 +2720,9 @@
       let saveFlashTimer = null;
       const undoStack = [];
 
+      // Active inline editing guard
+      let activeInlineField = null;
+
       // Cloud Sync Runtime State
       let cloudEventSource = null;
       let cloudPollTimer = null;
@@ -2203,6 +2730,7 @@
       let cloudConnectedState = 'local'; // 'local' | 'connecting' | 'online' | 'polling' | 'error'
       let cloudErrorMessage = '';
       let lastCloudUpdatedAt = 0;
+      let lastCloudSyncVersion = 0;
       let cloudDataCache = null;
 
       function loadFromStorage(roomId) {
@@ -2213,6 +2741,15 @@
           console.warn('localStorage load failed:', err);
         }
         return normalizeStore(null);
+      }
+
+      function isAdminEditingInput() {
+        if (currentMode !== 'admin') return false;
+        if (activeInlineField) return true;
+        const active = document.activeElement;
+        if (!active) return false;
+        const tag = active.tagName;
+        return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
       }
 
       function getCloudEndpoint() {
@@ -2233,12 +2770,9 @@
         if (!hasValidUrl) {
           badge.className = 'status-pill pill-local';
           badge.textContent = '⚪ ლოკალური რეჟიმი';
-        } else if (cloudConnectedState === 'online') {
+        } else if (cloudConnectedState === 'online' || cloudConnectedState === 'polling') {
           badge.className = 'status-pill pill-synced';
-          badge.textContent = '🟢 ონლაინ სინქრონიზაცია აქტიურია';
-        } else if (cloudConnectedState === 'polling') {
-          badge.className = 'status-pill pill-synced';
-          badge.textContent = '🟢 ონლაინ სინქრონიზაცია აქტიურია';
+          badge.textContent = '● ონლაინ სინქრონიზაცია';
         } else if (cloudConnectedState === 'connecting') {
           badge.className = 'status-pill pill-pending';
           badge.textContent = '🟡 დაკავშირება ღრუბელთან...';
@@ -2264,16 +2798,24 @@
       function applyIncomingCloudData(remote) {
         if (!remote || typeof remote !== 'object' || !remote.liveState) return;
         const remoteTs = typeof remote.updatedAt === 'number' ? remote.updatedAt : 0;
+        const remoteVer = typeof remote.syncVersion === 'number' ? remote.syncVersion : 0;
 
-        // Ignore our own echo so Admin never overwrites its own un-published draft
-        if (remote.senderId === CLIENT_ID && remoteTs <= lastCloudUpdatedAt) {
+        // Ignore our own echoes completely so local drafts are never disrupted
+        if (remote.senderId === CLIENT_ID) {
+          lastCloudUpdatedAt = Math.max(lastCloudUpdatedAt, remoteTs);
+          lastCloudSyncVersion = Math.max(lastCloudSyncVersion, remoteVer);
           return;
         }
-        if (remoteTs > 0 && remoteTs < lastCloudUpdatedAt) {
+
+        // Ignore stale snapshots
+        if (remoteTs > 0 && remoteTs < lastCloudUpdatedAt && remoteVer <= lastCloudSyncVersion) {
           return;
         }
 
         const incomingLive = normalizeBoardState(remote.liveState);
+        if (remote.theme && VALID_THEMES.includes(remote.theme)) {
+          incomingLive.theme = remote.theme;
+        }
         const incomingOverlay = normalizeOverlayState(remote.overlayState);
         const incomingFreeze = (remote.freezeState && typeof remote.freezeState === 'object')
           ? {
@@ -2283,39 +2825,53 @@
           : { frozen: false, snapshot: null };
 
         const prevSeq = store.overlayState.publishSeq || 0;
-        const adminHadUnpublishedChanges = currentMode === 'admin' && countPendingChanges() > 0;
+        const adminHasPending = currentMode === 'admin' && countPendingChanges() > 0;
+        const adminIsTyping = isAdminEditingInput();
 
         lastCloudUpdatedAt = Math.max(lastCloudUpdatedAt, remoteTs || Date.now());
+        lastCloudSyncVersion = Math.max(lastCloudSyncVersion, remoteVer);
+        store.syncVersion = Math.max(store.syncVersion || 1, lastCloudSyncVersion);
         store.updatedAt = Math.max(store.updatedAt, lastCloudUpdatedAt);
         if (remote.soundEnabled !== undefined) store.soundEnabled = Boolean(remote.soundEnabled);
+
         store.liveState = incomingLive;
         store.freezeState = incomingFreeze;
         store.overlayState = incomingOverlay;
 
-        // If Admin has no local unsaved draft, sync draft to latest published state too
-        if (currentMode === 'admin' && !adminHadUnpublishedChanges) {
-          store.draftState = deepClone(incomingLive);
-        } else if (currentMode === 'admin' && adminHadUnpublishedChanges && remote.senderId !== CLIENT_ID) {
-          showToast('☁️ სხვა ადმინმა განაახლა ეკრანი (თქვენი დრაფტი შენარჩუნებულია)');
+        // CRITICAL: Never overwrite Admin's active unsaved draft or focused input!
+        if (currentMode === 'admin') {
+          if (!adminHasPending && !adminIsTyping) {
+            store.draftState = deepClone(incomingLive);
+          } else if (adminHasPending) {
+            showToast('☁️ სხვა ადმინმა განაახლა ეკრანი (თქვენი დრაფტი შენარჩუნებულია)');
+          }
         }
 
         if (currentMode === 'audience' && incomingOverlay.publishSeq > prevSeq) {
           playRevealChime();
         }
 
-        // Persist updated live state locally and push to any open local popup
         try {
           localStorage.setItem(storageKey(currentRoomId), JSON.stringify(store));
         } catch (_) {}
+
         pushToAudiencePopup();
-        renderAll();
+
+        // Avoid nuking an active inline editor in Admin while typing
+        if (currentMode === 'admin' && adminIsTyping) {
+          renderPublishBar();
+        } else {
+          renderAll();
+        }
       }
 
       async function pushStateToCloudNow() {
         const endpoint = getCloudEndpoint();
         if (!endpoint) return;
+        store.syncVersion = Math.max(store.syncVersion || 1, lastCloudSyncVersion) + 1;
         const payload = buildCloudPayload(store);
         lastCloudUpdatedAt = Math.max(lastCloudUpdatedAt, payload.updatedAt);
+        lastCloudSyncVersion = Math.max(lastCloudSyncVersion, payload.syncVersion);
 
         try {
           const res = await fetch(endpoint, {
@@ -2336,7 +2892,7 @@
             updateCloudStatusUI();
           }
           flashSaveIndicator(store.updatedAt, true);
-        } catch (err) {
+        } catch (_) {
           cloudConnectedState = 'error';
           cloudErrorMessage = 'ინტერნეტის ან CORS კავშირის შეცდომა';
           updateCloudStatusUI();
@@ -2349,7 +2905,7 @@
         if (immediate) {
           pushStateToCloudNow();
         } else {
-          cloudPushDebounceTimer = setTimeout(pushStateToCloudNow, 300);
+          cloudPushDebounceTimer = setTimeout(pushStateToCloudNow, 260);
         }
       }
 
@@ -2396,7 +2952,6 @@
           if (data && typeof data === 'object' && data.liveState) {
             applyIncomingCloudData(data);
           } else if (initializeIfEmpty && currentMode === 'admin') {
-            // Room is brand new in Firebase — initialize with current live board and verify write permissions
             await pushStateToCloudNow();
           }
           if (cloudConnectedState !== 'online') {
@@ -2405,7 +2960,7 @@
             updateCloudStatusUI();
           }
           return true;
-        } catch (err) {
+        } catch (_) {
           cloudConnectedState = 'error';
           cloudErrorMessage = 'სერვერთან დაკავშირება ვერ მოხერხდა';
           updateCloudStatusUI();
@@ -2435,12 +2990,12 @@
         cloudErrorMessage = '';
         updateCloudStatusUI();
 
-        // 1. Immediate GET so newly opened devices show the latest scores instantly
+        // 1. Immediate GET so newly opened devices show the latest state instantly
         const ok = await fetchCloudOnce(isManualConnect || currentMode === 'admin');
         const endpoint = getCloudEndpoint();
         if (!endpoint) return;
 
-        // 2. Open real-time SSE stream via EventSource (Firebase RTDB REST native streaming)
+        // 2. Real-time SSE stream via EventSource
         if (typeof EventSource !== 'undefined') {
           try {
             const es = new EventSource(endpoint);
@@ -2479,8 +3034,7 @@
                 if (msg.path === '/') {
                   cloudDataCache = Object.assign({}, cloudDataCache || {}, msg.data);
                 } else {
-                  const base = applyNestedPathPatch(cloudDataCache, msg.path, msg.data);
-                  cloudDataCache = base;
+                  cloudDataCache = applyNestedPathPatch(cloudDataCache, msg.path, msg.data);
                 }
                 if (cloudDataCache) applyIncomingCloudData(cloudDataCache);
               } catch (_) {}
@@ -2502,19 +3056,16 @@
             });
 
             es.onerror = () => {
-              // Silent fallback: automatic 2.5s polling keeps sync working behind strict firewalls
               if (cloudEventSource !== es) return;
               if (cloudConnectedState === 'online') {
                 cloudConnectedState = 'polling';
                 updateCloudStatusUI();
               }
             };
-          } catch (_) {
-            // Fallback polling handles everything if EventSource constructor throws
-          }
+          } catch (_) {}
         }
 
-        // 3. Automatic 2.5s fallback polling whenever SSE is not OPEN
+        // 3. Automatic 2.5s fetch polling fallback if SSE drops or is blocked
         cloudPollTimer = setInterval(() => {
           const sseHealthy = cloudEventSource && cloudEventSource.readyState === EventSource.OPEN;
           if (!sseHealthy) {
@@ -2592,10 +3143,10 @@
           console.warn('localStorage write failed:', err);
         }
 
-        // 2. Local popup sync (0ms)
+        // 2. Local popup window sync (0ms)
         pushToAudiencePopup();
 
-        // 3. Local same-browser tabs via BroadcastChannel
+        // 3. Same-browser multi-tab BroadcastChannel sync
         if (broadcastChannel) {
           try {
             broadcastChannel.postMessage({
@@ -2608,7 +3159,7 @@
           } catch (_) {}
         }
 
-        // 4. Multi-device Cloud Sync (push whenever liveState/overlayState/freezeState changed)
+        // 4. Multi-device Cloud Sync
         if (opts.pushCloud && currentMode === 'admin') {
           scheduleCloudPush(Boolean(opts.immediateCloud));
         }
@@ -2616,6 +3167,7 @@
         if (!opts.skipFullRender) {
           renderAll();
         } else {
+          applyThemeToDocument(getBoardForCurrentMode().theme);
           renderPublishBar();
         }
       }
@@ -2641,7 +3193,7 @@
           broadcastChannel = null;
         }
         if (typeof BroadcastChannel !== 'undefined') {
-          broadcastChannel = new BroadcastChannel('rsr_v6_ch_' + roomId);
+          broadcastChannel = new BroadcastChannel('rsr_v7_ch_' + roomId);
           broadcastChannel.onmessage = (event) => {
             const msg = event.data;
             if (!msg || msg.roomId !== currentRoomId || msg.senderId === CLIENT_ID) return;
@@ -2656,7 +3208,7 @@
             } else if (msg.type === 'RSR_STORE_SYNC') {
               if (currentMode === 'audience' && msg.audiencePayload) {
                 applyIncomingLocalAudiencePayload(msg.audiencePayload);
-              } else if (currentMode === 'admin' && msg.store && msg.store.updatedAt > store.updatedAt) {
+              } else if (currentMode === 'admin' && msg.store && msg.store.updatedAt > store.updatedAt && !isAdminEditingInput()) {
                 store = normalizeStore(msg.store);
                 renderAll();
               }
@@ -2699,6 +3251,7 @@
         try {
           const incoming = normalizeStore(JSON.parse(event.newValue));
           if (incoming.updatedAt > store.updatedAt) {
+            if (currentMode === 'admin' && isAdminEditingInput()) return;
             const prevSeq = store.overlayState.publishSeq || 0;
             store = incoming;
             if (currentMode === 'audience' && store.overlayState.publishSeq > prevSeq) {
@@ -2883,7 +3436,18 @@
         if (JSON.stringify(d) === JSON.stringify(l)) return 0;
 
         let count = 0;
-        ['brandLabel', 'mainTitle', 'subSuffix', 'firstColHeader', 'autoSort', 'activeRoundId', 'viewTab', 'activeQuestion', 'layoutMode'].forEach((k) => {
+        [
+          'theme',
+          'brandLabel',
+          'mainTitle',
+          'subSuffix',
+          'firstColHeader',
+          'autoSort',
+          'activeRoundId',
+          'viewTab',
+          'activeQuestion',
+          'layoutMode',
+        ].forEach((k) => {
           if (d[k] !== l[k]) count++;
         });
         if (d.teams.length !== l.teams.length) count += Math.abs(d.teams.length - l.teams.length);
@@ -3038,7 +3602,7 @@
 
         toggle.checked = store.manualPublish;
         label.textContent = store.manualPublish ? 'ხელით გამოქვეყნება' : 'ავტო-გაშვება';
-        label.style.color = store.manualPublish ? 'var(--gold)' : '#6EE7B7';
+        label.style.color = store.manualPublish ? 'var(--accent)' : 'var(--live-text)';
 
         const isFrozen = Boolean(store.freezeState && store.freezeState.frozen);
         freezeBadge.classList.toggle('hidden', !isFrozen);
@@ -3055,7 +3619,7 @@
           btnPublish.innerHTML = '🚀 ეკრანზე გაშვება <span class="kbd-hint">Ctrl+↵</span>';
         } else {
           statusPill.className = 'status-pill pill-pending';
-          statusPill.textContent = '● ' + pending + ' ცვლილება ელოდება გაშვებას';
+          statusPill.textContent = '● გამოუქვეყნებელი ცვლილებები (' + pending + ')';
           btnRevert.classList.remove('hidden');
           btnPublish.disabled = false;
           btnPublish.className = 'btn btn-publish-ready';
@@ -3068,6 +3632,14 @@
         const board = store.draftState;
         const activeRound = getActiveRound(board);
         const isOverall = board.viewTab === 'overall';
+
+        // Theme selector & quick dark/light button
+        const themeSel = document.getElementById('themeSelect');
+        if (document.activeElement !== themeSel) {
+          themeSel.value = normalizeThemeId(board.theme);
+        }
+        const quickBtn = document.getElementById('btnQuickDarkLight');
+        quickBtn.textContent = isLightTheme(board.theme) ? '🌙 Dark' : '☀️ Light';
 
         const dbInput = document.getElementById('dbUrlInput');
         if (document.activeElement !== dbInput) {
@@ -3084,6 +3656,18 @@
           roundNameInput.value = activeRound.name;
         }
         roundNameInput.disabled = isOverall;
+
+        // Sync Quick Titles Drawer inputs (without disturbing active typing)
+        const quickMap = [
+          ['quickBrandInput', board.brandLabel],
+          ['quickMainTitleInput', board.mainTitle],
+          ['quickSubSuffixInput', board.subSuffix],
+          ['quickFirstColInput', board.firstColHeader],
+        ];
+        quickMap.forEach(([id, val]) => {
+          const inp = document.getElementById(id);
+          if (inp && document.activeElement !== inp) inp.value = val;
+        });
 
         const qInput = document.getElementById('questionCountInput');
         if (document.activeElement !== qInput) {
@@ -3208,12 +3792,12 @@
         const roundEl = document.getElementById('boardRoundNameEl');
         const subEl = document.getElementById('subSuffixEl');
 
-        if (!brandEl.querySelector('input')) brandEl.textContent = board.brandLabel;
-        if (!titleEl.querySelector('input')) titleEl.textContent = board.mainTitle;
-        if (!roundEl.querySelector('input')) {
+        if (activeInlineField !== 'brandLabel') brandEl.textContent = board.brandLabel;
+        if (activeInlineField !== 'mainTitle') titleEl.textContent = board.mainTitle;
+        if (activeInlineField !== 'roundName') {
           roundEl.textContent = isOverall ? '🏆 საერთო ჯამი' : activeRound.name;
         }
-        if (!subEl.querySelector('input')) subEl.textContent = board.subSuffix;
+        if (activeInlineField !== 'subSuffix') subEl.textContent = board.subSuffix;
       }
 
       function renderBoardGrid(board, justPublishedAudience, diffSet) {
@@ -3255,16 +3839,10 @@
           });
         } else if (useTwoRows) {
           const midHead = document.createElement('div');
-          midHead.style.display = 'flex';
-          midHead.style.flexWrap = 'wrap';
-          midHead.style.alignItems = 'center';
-          midHead.style.justifyContent = 'center';
-          midHead.style.gap = '4px';
-          const labelSpan = document.createElement('span');
-          labelSpan.style.fontSize = '12px';
-          labelSpan.style.color = 'var(--slate-muted)';
-          labelSpan.textContent = 'კითხვები (1 – ' + activeRound.questionCount + ')';
-          midHead.appendChild(labelSpan);
+          midHead.style.textAlign = 'center';
+          midHead.style.fontSize = '12px';
+          midHead.style.color = 'var(--text-muted)';
+          midHead.textContent = 'კითხვები (1 – ' + activeRound.questionCount + ')';
           headRow.appendChild(midHead);
         } else {
           for (let q = 0; q < activeRound.questionCount; q++) {
@@ -3491,7 +4069,7 @@
             badge.className = 'status-pill pill-saved';
             badge.style.fontSize = '13px';
             badge.style.padding = '7px 14px';
-            badge.innerHTML = '<span style="color:var(--slate-muted);">' + escapeHtml(r.name) + ':</span> <strong style="color:var(--gold);margin-left:4px;">' + getRoundScore(r, team.id) + '</strong>';
+            badge.innerHTML = '<span style="color:var(--text-muted);">' + escapeHtml(r.name) + ':</span> <strong style="color:var(--accent);margin-left:4px;">' + getRoundScore(r, team.id) + '</strong>';
             wrap.appendChild(badge);
           });
           container.appendChild(wrap);
@@ -3528,7 +4106,7 @@
         };
         resize();
         window.addEventListener('resize', resize);
-        const colors = ['#F5B841', '#FDE68A', '#34D399', '#60A5FA', '#FFFFFF'];
+        const colors = ['#F5B841', '#10B981', '#3B82F6', '#F43F5E', '#A855F7'];
         const pieces = Array.from({ length: 95 }, () => ({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height - canvas.height,
@@ -3581,15 +4159,32 @@
 
         const isOverall = board.viewTab === 'overall';
         const activeRound = getActiveRound(board);
+        const light = isLightTheme(board.theme);
+
         document.getElementById('podiumBrandEl').textContent = board.brandLabel;
         document.getElementById('podiumTitleEl').textContent = board.mainTitle;
         document.getElementById('podiumSubEl').textContent = isOverall ? 'საერთო ჯამი' : activeRound.name;
 
         const sorted = board.teams.slice().sort((a, b) => getTeamDisplayScore(board, b.id) - getTeamDisplayScore(board, a.id));
         const slots = [
-          { team: sorted[1], place: 2, medal: '🥈', label: 'მე-2 ადგილი', h: '155px', color: '#E2E8F0', border: 'rgba(203,213,225,0.45)', grad: 'rgba(203,213,225,0.18)' },
-          { team: sorted[0], place: 1, medal: '🥇', label: '1-ლი ადგილი', h: '215px', color: '#F5B841', border: 'rgba(245,184,65,0.72)', grad: 'rgba(245,184,65,0.24)' },
-          { team: sorted[2], place: 3, medal: '🥉', label: 'მე-3 ადგილი', h: '120px', color: '#FDBA74', border: 'rgba(251,146,60,0.45)', grad: 'rgba(251,146,60,0.18)' },
+          {
+            team: sorted[1], place: 2, medal: '🥈', label: 'მე-2 ადგილი', h: '155px',
+            color: light ? '#475569' : '#E2E8F0',
+            border: light ? '#94A3B8' : 'rgba(203,213,225,0.45)',
+            grad: light ? 'rgba(148,163,184,0.2)' : 'rgba(203,213,225,0.18)',
+          },
+          {
+            team: sorted[0], place: 1, medal: '🥇', label: '1-ლი ადგილი', h: '215px',
+            color: 'var(--accent)',
+            border: 'var(--accent-border)',
+            grad: 'var(--accent-soft)',
+          },
+          {
+            team: sorted[2], place: 3, medal: '🥉', label: 'მე-3 ადგილი', h: '120px',
+            color: light ? '#C2410C' : '#FDBA74',
+            border: light ? '#FB923C' : 'rgba(251,146,60,0.45)',
+            grad: light ? 'rgba(251,146,60,0.2)' : 'rgba(251,146,60,0.18)',
+          },
         ];
 
         const grid = document.getElementById('podiumGridEl');
@@ -3601,10 +4196,10 @@
             col.innerHTML =
               '<div class="podium-medal">' + s.medal + '</div>' +
               '<div class="podium-name">' + escapeHtml(s.team.name) + '</div>' +
-              '<div class="podium-score" style="color:' + s.color + ';">' + getTeamDisplayScore(board, s.team.id) + ' <span style="font-size:12px;color:var(--slate-muted);">ქულა</span></div>' +
-              '<div class="podium-block" style="height:' + s.h + ';background:linear-gradient(180deg,' + s.grad + ',#0E1729);border-top:2px solid ' + s.border + ';border-left:1px solid ' + s.border + ';border-right:1px solid ' + s.border + ';">' +
+              '<div class="podium-score" style="color:' + s.color + ';">' + getTeamDisplayScore(board, s.team.id) + ' <span style="font-size:12px;color:var(--text-muted);">ქულა</span></div>' +
+              '<div class="podium-block" style="height:' + s.h + ';background:linear-gradient(180deg,' + s.grad + ',var(--podium-base));border-top:2px solid ' + s.border + ';border-left:1px solid ' + s.border + ';border-right:1px solid ' + s.border + ';">' +
               '<div style="font-size:44px;font-weight:900;color:' + s.color + ';line-height:1;">' + s.place + '</div>' +
-              '<div style="font-size:12px;font-weight:700;color:var(--slate-muted);margin-top:6px;">' + s.label + '</div></div>';
+              '<div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-top:6px;">' + s.label + '</div></div>';
           }
           grid.appendChild(col);
         });
@@ -3621,7 +4216,7 @@
         document.getElementById('breakBrandEl').textContent = board.brandLabel;
         document.getElementById('breakTitleEl').textContent = board.mainTitle;
         const msgEl = document.getElementById('breakMsgEl');
-        if (!msgEl.querySelector('input')) {
+        if (activeInlineField !== 'breakMessage') {
           msgEl.textContent = store.overlayState.breakMessage;
         }
       }
@@ -3652,15 +4247,15 @@
 
         box.classList.remove('urgent');
         if (rem <= 5 && rem > 0) {
-          digits.style.color = '#FB7185';
-          fill.style.backgroundColor = '#F43F5E';
+          digits.style.color = '#E11D48';
+          fill.style.backgroundColor = '#E11D48';
           box.classList.add('urgent');
         } else if (rem <= 10 && rem > 0) {
-          digits.style.color = '#FBBF24';
-          fill.style.backgroundColor = '#F59E0B';
+          digits.style.color = '#D97706';
+          fill.style.backgroundColor = '#D97706';
         } else {
-          digits.style.color = 'var(--gold)';
-          fill.style.backgroundColor = 'var(--gold)';
+          digits.style.color = 'var(--accent)';
+          fill.style.backgroundColor = 'var(--accent)';
         }
       }
 
@@ -3692,6 +4287,8 @@
 
       function renderAll() {
         const board = getBoardForCurrentMode();
+        applyThemeToDocument(board.theme);
+
         const justPublishedAudience = currentMode === 'audience' && store.overlayState.publishSeq > lastRenderedPublishSeq;
         if (currentMode === 'audience') {
           lastRenderedPublishSeq = store.overlayState.publishSeq;
@@ -3708,7 +4305,7 @@
         renderBreakScreen(board);
       }
 
-      // ==================== 10. INLINE EDITING (REAL <INPUT> ELEMENTS) ====================
+      // ==================== 10. ROCK-SOLID INLINE <INPUT> EDITING (NEVER STUCK, COLOR-PRESERVED) ====================
       function openInlineFieldEditor(targetEl, field) {
         if (currentMode !== 'admin' || targetEl.querySelector('input')) return;
         if (field === 'roundName' && store.draftState.viewTab === 'overall') return;
@@ -3719,11 +4316,14 @@
         else if (field === 'roundName') initialVal = activeRound.name;
         else initialVal = store.draftState[field] || '';
 
+        const measuredWidth = Math.max(150, targetEl.offsetWidth + 36);
+        activeInlineField = field;
+
         const input = document.createElement('input');
         input.type = 'text';
         input.className = 'inline-edit-input';
         input.value = initialVal;
-        input.style.width = Math.max(155, targetEl.offsetWidth + 36) + 'px';
+        input.style.width = measuredWidth + 'px';
 
         targetEl.textContent = '';
         targetEl.appendChild(input);
@@ -3733,50 +4333,90 @@
         let pushedUndo = false;
         let closed = false;
 
-        const applyValue = (rawVal, immediateCloud) => {
-          const val = rawVal.trim();
-          if (!val) return;
-          if (!pushedUndo) {
+        const syncValueToState = (rawVal) => {
+          const trimmed = rawVal.trim();
+          if (!trimmed) return false;
+          if (!pushedUndo && trimmed !== initialVal) {
             if (field !== 'breakMessage') pushUndo();
             pushedUndo = true;
           }
           if (field === 'breakMessage') {
-            store.overlayState.breakMessage = val;
-            persistAll({ skipFullRender: true, pushCloud: true, immediateCloud: Boolean(immediateCloud) });
+            store.overlayState.breakMessage = trimmed;
           } else if (field === 'roundName') {
-            activeRound.name = val;
+            activeRound.name = trimmed;
             const adminInput = document.getElementById('adminRoundNameInput');
-            if (adminInput) adminInput.value = val;
+            if (adminInput) adminInput.value = trimmed;
             const tabBtn = document.querySelector('[data-round-tab-id="' + activeRound.id + '"]');
-            if (tabBtn) tabBtn.textContent = val;
-            commitDraftChange({ skipFullRender: true });
+            if (tabBtn) tabBtn.textContent = trimmed;
           } else {
-            store.draftState[field] = val;
-            commitDraftChange({ skipFullRender: true });
+            store.draftState[field] = trimmed;
+            const quickIdMap = {
+              brandLabel: 'quickBrandInput',
+              mainTitle: 'quickMainTitleInput',
+              subSuffix: 'quickSubSuffixInput',
+              firstColHeader: 'quickFirstColInput',
+            };
+            const qInp = document.getElementById(quickIdMap[field]);
+            if (qInp) qInp.value = trimmed;
           }
+          return true;
         };
 
-        input.addEventListener('input', () => applyValue(input.value, false));
+        input.addEventListener('input', () => {
+          if (syncValueToState(input.value)) {
+            if (field === 'breakMessage') {
+              persistAll({ skipFullRender: true, pushCloud: true, immediateCloud: false });
+            } else {
+              commitDraftChange({ skipFullRender: true });
+            }
+          }
+        });
 
         const finish = (save) => {
           if (closed) return;
           closed = true;
+          activeInlineField = null;
+
+          let finalDisplay = initialVal;
           if (save) {
-            applyValue(input.value, true);
-          } else if (pushedUndo && field !== 'breakMessage') {
-            store.draftState = normalizeBoardState(undoStack.pop());
-            document.getElementById('btnUndo').disabled = undoStack.length === 0;
-            commitDraftChange();
-            return;
+            const trimmed = input.value.trim();
+            if (trimmed) {
+              syncValueToState(trimmed);
+              finalDisplay = trimmed;
+            }
+          } else {
+            // Cancel & restore cleanly
+            if (pushedUndo && field !== 'breakMessage') {
+              store.draftState = normalizeBoardState(undoStack.pop());
+              document.getElementById('btnUndo').disabled = undoStack.length === 0;
+            } else if (field === 'breakMessage') {
+              store.overlayState.breakMessage = initialVal;
+            }
           }
-          renderAll();
+
+          // CRITICAL: Always remove the <input> immediately and restore plain text before re-rendering!
+          targetEl.textContent = finalDisplay;
+
+          if (field === 'breakMessage') {
+            persistAll({ pushCloud: true, immediateCloud: true });
+          } else {
+            commitDraftChange();
+          }
         };
 
         input.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') { e.preventDefault(); finish(true); }
-          else if (e.key === 'Escape') { e.preventDefault(); finish(false); }
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            finish(true);
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            finish(false);
+          }
         });
-        input.addEventListener('blur', () => finish(true));
+
+        input.addEventListener('blur', () => {
+          finish(true);
+        });
       }
 
       function openInlineTeamEditor(teamId, rowTeamCol) {
@@ -3786,6 +4426,7 @@
         const nameBtn = rowTeamCol.querySelector('.team-name-btn');
         if (!nameBtn) return;
 
+        activeInlineField = 'team:' + teamId;
         const input = document.createElement('input');
         input.type = 'text';
         input.className = 'team-inline-input';
@@ -3798,6 +4439,7 @@
         const finish = (save) => {
           if (closed) return;
           closed = true;
+          activeInlineField = null;
           const val = input.value.trim();
           if (save && val && val !== team.name) {
             pushUndo();
@@ -3876,7 +4518,6 @@
           updateLocalPopupBadge();
           showToast('📺 მაყურებლის ეკრანი გაიხსნა');
         } else {
-          // Sandboxed iframe preview fallback
           audiencePopup = window.open('', 'rsr_audience_' + currentRoomId, 'width=1366,height=768,menubar=no,toolbar=no,location=no,status=no');
           if (!audiencePopup) {
             showToast('ბრაუზერმა დაბლოკა ახალი ფანჯარა — დაუშვით Pop-up');
@@ -3917,6 +4558,7 @@
           undoStack.length = 0;
           document.getElementById('btnUndo').disabled = true;
           lastCloudUpdatedAt = 0;
+          lastCloudSyncVersion = 0;
           setupBroadcastChannel(currentRoomId);
         }
 
@@ -3959,6 +4601,31 @@
         }
       });
 
+      // Theme Selector & Quick Dark / Light Switcher (Synced to Audience!)
+      function selectTheme(nextTheme) {
+        const safe = normalizeThemeId(nextTheme);
+        if (store.draftState.theme === safe) return;
+        pushUndo();
+        store.draftState.theme = safe;
+        applyThemeToDocument(safe);
+        commitDraftChange();
+        if (store.manualPublish) {
+          showToast('🎨 თემა არჩეულია — დააჭირეთ „ეკრანზე გაშვება“ მაყურებელზე ასასახად');
+        } else {
+          showToast('🎨 თემა შეიცვალა ყველა ეკრანზე');
+        }
+      }
+
+      document.getElementById('themeSelect').addEventListener('change', (e) => {
+        selectTheme(e.target.value);
+      });
+
+      document.getElementById('btnQuickDarkLight').addEventListener('click', () => {
+        const current = normalizeThemeId(store.draftState.theme);
+        const next = isLightTheme(current) ? lastDarkTheme : lastLightTheme;
+        selectTheme(next);
+      });
+
       // Manual Publish Toggle, Publish Live, Revert Draft
       document.getElementById('toggleManualPublish').addEventListener('change', (e) => {
         store.manualPublish = e.target.checked;
@@ -3998,19 +4665,48 @@
         showToast('↩ შეუნახავი ცვლილებები გაუქმდა');
       });
 
-      // Dedicated Admin Round Name Input (never loses focus)
+      // Dedicated Admin Round Name Input (never loses focus, updates board + tab live)
       document.getElementById('adminRoundNameInput').addEventListener('input', (e) => {
         if (store.draftState.viewTab === 'overall') return;
         const activeRound = getActiveRound(store.draftState);
         const val = e.target.value;
-        activeRound.name = val.trim() ? val : 'ტური';
+        activeRound.name = val.trim() ? val.trim() : 'ტური';
 
         const tabBtn = document.querySelector('[data-round-tab-id="' + activeRound.id + '"]');
         if (tabBtn) tabBtn.textContent = activeRound.name;
         const boardSub = document.getElementById('boardRoundNameEl');
-        if (boardSub && !boardSub.querySelector('input')) boardSub.textContent = activeRound.name;
+        if (boardSub && activeInlineField !== 'roundName') boardSub.textContent = activeRound.name;
 
         commitDraftChange({ skipFullRender: true });
+      });
+
+      // Quick Titles Drawer Toggle & Inputs
+      document.getElementById('btnToggleTitlesDrawer').addEventListener('click', () => {
+        const drawer = document.getElementById('titlesDrawer');
+        const btn = document.getElementById('btnToggleTitlesDrawer');
+        const open = drawer.classList.toggle('hidden');
+        btn.className = open ? 'btn btn-sm' : 'btn btn-sm btn-gold';
+      });
+
+      [
+        ['quickBrandInput', 'brandLabel', 'brandLabelEl'],
+        ['quickMainTitleInput', 'mainTitle', 'mainTitleEl'],
+        ['quickSubSuffixInput', 'subSuffix', 'subSuffixEl'],
+        ['quickFirstColInput', 'firstColHeader', null],
+      ].forEach(([inputId, fieldKey, displayId]) => {
+        document.getElementById(inputId).addEventListener('input', (e) => {
+          const val = e.target.value.trim();
+          if (!val) return;
+          store.draftState[fieldKey] = val;
+          if (displayId && activeInlineField !== fieldKey) {
+            const el = document.getElementById(displayId);
+            if (el) el.textContent = val;
+          } else if (fieldKey === 'firstColHeader') {
+            const colTrigger = document.querySelector('[data-inline-field="firstColHeader"]');
+            if (colTrigger && activeInlineField !== 'firstColHeader') colTrigger.textContent = val;
+          }
+          commitDraftChange({ skipFullRender: true });
+        });
       });
 
       // Question Count controls
@@ -4057,12 +4753,29 @@
       document.addEventListener('click', (e) => {
         if (currentMode !== 'admin') return;
         const trigger = e.target.closest('[data-inline-field]');
-        if (trigger) {
+        if (trigger && !trigger.querySelector('input')) {
           openInlineFieldEditor(trigger, trigger.dataset.inlineField);
         }
       });
 
-      // Board Body Click Delegation (Cycle Score, Spotlight, Edit Team, Delete Team)
+      // Score Cell Cycling Helper (forward: — -> 1 -> 0 -> — | reverse: — -> 0 -> 1 -> —)
+      function cycleScoreCell(teamId, qIdx, reverse) {
+        if (currentMode !== 'admin' || store.draftState.viewTab === 'overall') return;
+        pushUndo();
+        const round = getActiveRound(store.draftState);
+        if (!Array.isArray(round.scores[teamId])) {
+          round.scores[teamId] = Array(round.questionCount).fill(null);
+        }
+        const cur = round.scores[teamId][qIdx];
+        if (reverse) {
+          round.scores[teamId][qIdx] = (cur === null || cur === undefined) ? 0 : cur === 0 ? 1 : null;
+        } else {
+          round.scores[teamId][qIdx] = (cur === null || cur === undefined) ? 1 : cur === 1 ? 0 : null;
+        }
+        commitDraftChange();
+      }
+
+      // Board Body Left-Click Delegation
       document.getElementById('boardBodyRows').addEventListener('click', (e) => {
         const btn = e.target.closest('button[data-action]');
         if (!btn) return;
@@ -4080,17 +4793,7 @@
         if (currentMode !== 'admin') return;
 
         if (action === 'cycle-score') {
-          if (store.draftState.viewTab === 'overall') return;
-          pushUndo();
-          const qIdx = Number(btn.dataset.qIdx);
-          const round = getActiveRound(store.draftState);
-          if (!Array.isArray(round.scores[teamId])) {
-            round.scores[teamId] = Array(round.questionCount).fill(null);
-          }
-          const cur = round.scores[teamId][qIdx];
-          // Cycle: — -> 1 -> 0 -> —
-          round.scores[teamId][qIdx] = (cur === null || cur === undefined) ? 1 : cur === 1 ? 0 : null;
-          commitDraftChange();
+          cycleScoreCell(teamId, Number(btn.dataset.qIdx), false);
         } else if (action === 'edit-team') {
           const teamCol = btn.closest('.col-team');
           if (teamCol) openInlineTeamEditor(teamId, teamCol);
@@ -4110,7 +4813,16 @@
         }
       });
 
-      // Spotlight Navigation (syncs live to all connected Audience devices)
+      // Right-click on score cell cycles backwards (— -> 0 -> 1 -> —)
+      document.getElementById('boardBodyRows').addEventListener('contextmenu', (e) => {
+        if (currentMode !== 'admin') return;
+        const btn = e.target.closest('button[data-action="cycle-score"]');
+        if (!btn) return;
+        e.preventDefault();
+        cycleScoreCell(btn.dataset.teamId, Number(btn.dataset.qIdx), true);
+      });
+
+      // Spotlight Navigation
       function navigateSpotlight(step) {
         const teams = getOrderedTeams(getBoardForCurrentMode());
         const idx = teams.findIndex((t) => t.id === store.overlayState.spotlightTeamId);
@@ -4126,7 +4838,7 @@
         persistAll({ pushCloud: true, immediateCloud: true });
       });
 
-      // Studio Timer, Sound, Freeze, Podium, Break (all synced live to Cloud + Local Audience)
+      // Studio Timer, Sound, Freeze, Podium, Break
       document.querySelectorAll('.timer-preset-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const sec = Number(btn.dataset.timer);
@@ -4357,7 +5069,7 @@
         showToast('⬇ CSV ფაილი ჩამოიტვირთა');
       });
 
-      // Double-click in Audience mode: INTELLECTUAL CHAMPIONSHIP exits to Admin, empty background toggles Fullscreen
+      // Double-click in Audience mode: brandLabel exits to Admin, empty background toggles Fullscreen
       document.addEventListener('dblclick', (e) => {
         if (currentMode !== 'audience') return;
         if (e.target && e.target.id === 'brandLabelEl') {
@@ -4367,35 +5079,38 @@
         }
       });
 
-      // ==================== 13. KEYBOARD SHORTCUTS (ENGLISH & GEORGIAN LAYOUT SAFE) ====================
+      // ==================== 13. KEYBOARD SHORTCUTS (EN & KA LAYOUT SAFE) ====================
       document.addEventListener('keydown', (e) => {
         const tag = document.activeElement && document.activeElement.tagName;
-        const isTyping = tag === 'INPUT' || tag === 'TEXTAREA';
+        const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
 
         // Ctrl+Enter -> Publish Draft to Live (works even while editing an input)
         if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && currentMode === 'admin') {
           e.preventDefault();
+          if (document.activeElement && document.activeElement.classList.contains('inline-edit-input')) {
+            document.activeElement.blur();
+          }
           publishDraftToLive();
           return;
         }
 
         if (isTyping) return;
 
-        // Physical KeyF -> Fullscreen (works on both English F and Georgian ფ)
+        // Physical KeyF -> Fullscreen (works on both EN f and KA ფ)
         if (e.code === 'KeyF' && !e.ctrlKey && !e.metaKey && !e.altKey) {
           e.preventDefault();
           toggleFullscreen();
           return;
         }
 
-        // Shift + Physical KeyA -> Return to Admin (works on both English A and Georgian ა)
+        // Shift + Physical KeyA -> Return to Admin (works on both EN A and KA ა)
         if (e.shiftKey && e.code === 'KeyA' && currentMode === 'audience') {
           e.preventDefault();
           applyMode('admin');
           return;
         }
 
-        // Ctrl + Physical KeyZ -> Undo (works on both English Z and Georgian ზ)
+        // Ctrl + Physical KeyZ -> Undo (works on both EN Z and KA ზ)
         if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ' && currentMode === 'admin') {
           e.preventDefault();
           performUndo();
