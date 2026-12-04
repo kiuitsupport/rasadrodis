@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>რა? სად? როდის? — ინტერაქტიული დაფა</title>
 
-  <!-- Georgian font with safe system fallback (works offline too) -->
+  <!-- Georgian typography with clean system fallback for offline use -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -14,57 +14,61 @@
   />
 
   <style>
-    /* ==================== DESIGN TOKENS ==================== */
+    /* ==================== DESIGN TOKENS (DARK STUDIO BROADCAST) ==================== */
     :root {
-      --bg-outer: #050a14;
-      --bg-card: #091324;
-      --bg-panel: #0a1528;
-      --bg-input: #060d1a;
-      --bg-btn: #132138;
-      --bg-btn-hover: #1b2f4f;
-      --border-card: #1b2a44;
-      --border-subtle: #16243d;
-      --border-strong: #263c61;
+      --bg-deep: #070D19;
+      --bg-outer: #0B1220;
+      --bg-card: #0E1729;
+      --bg-panel: #0B1323;
+      --bg-input: #070D19;
+      --bg-btn: #152238;
+      --bg-btn-hover: #1D2E4B;
 
-      --gold: #f5c451;
-      --gold-soft: rgba(245, 196, 81, 0.16);
-      --gold-border: rgba(245, 196, 81, 0.5);
-      --steel: #8499b8;
-      --slate-soft: #a5b6d0;
-      --text-main: #f4f7fb;
+      --border-card: #1E293B;
+      --border-subtle: #172235;
+      --border-strong: #293852;
 
-      --live: #34d399;
+      --gold: #F5B841;
+      --gold-soft: rgba(245, 184, 65, 0.15);
+      --gold-border: rgba(245, 184, 65, 0.5);
+
+      --slate-muted: #94A3B8;
+      --slate-dim: #64748B;
+      --text-main: #F8FAFC;
+
+      --live: #34D399;
       --live-bg: rgba(52, 211, 153, 0.14);
       --live-border: rgba(52, 211, 153, 0.42);
 
-      --pill-1-bg: #154c39;
-      --pill-1-border: #1e6b50;
-      --pill-1-text: #78f0bc;
+      /* Score Pill Tokens */
+      --pill-1-bg: #144233;
+      --pill-1-border: #1F6B50;
+      --pill-1-text: #4ADE80;
 
-      --pill-0-bg: #45212c;
-      --pill-0-border: #663041;
-      --pill-0-text: #f49cae;
+      --pill-0-bg: #4A1D24;
+      --pill-0-border: #7A2E39;
+      --pill-0-text: #FCA5A5;
 
-      --pill-n-bg: #111d33;
-      --pill-n-border: #1e2f4d;
-      --pill-n-text: #5a6e8c;
+      --pill-n-bg: #151E2E;
+      --pill-n-border: #263349;
+      --pill-n-text: #64748B;
 
       --danger-bg: rgba(244, 63, 94, 0.12);
       --danger-border: rgba(244, 63, 94, 0.38);
-      --danger-text: #fda4af;
+      --danger-text: #FDA4AF;
 
       --ice-bg: rgba(56, 189, 248, 0.14);
       --ice-border: rgba(56, 189, 248, 0.45);
-      --ice-text: #7dd3fc;
+      --ice-text: #7DD3FC;
 
-      /* Adaptive Grid Defaults (overridden by density classes) */
+      /* Adaptive Grid Defaults */
       --q-count: 18;
-      --team-col: minmax(126px, 170px);
-      --total-col: 58px;
+      --team-col: minmax(126px, 176px);
+      --total-col: 62px;
       --q-gap: 4px;
-      --pill-h: 34px;
+      --pill-h: 36px;
       --pill-font: 13px;
-      --pill-radius: 7px;
+      --pill-radius: 8px;
     }
 
     *, *::before, *::after {
@@ -75,19 +79,20 @@
       margin: 0;
       padding: 0;
       min-height: 100vh;
-      background-color: var(--bg-outer);
+      background-color: var(--bg-deep);
       color: var(--text-main);
       font-family: 'Noto Sans Georgian', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
     body {
-      background-image:
-        radial-gradient(circle at 50% -12%, rgba(245, 196, 81, 0.09) 0%, transparent 52%),
-        radial-gradient(circle at 85% 110%, rgba(52, 211, 153, 0.04) 0%, transparent 45%);
+      background:
+        radial-gradient(circle at 50% -15%, rgba(245, 184, 65, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 85% 110%, rgba(52, 211, 153, 0.04) 0%, transparent 45%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-outer) 100%);
     }
 
-    body.mode-viewer {
+    body.mode-audience {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -109,12 +114,12 @@
       padding: 16px 20px 28px;
     }
 
-    body.mode-viewer .app-wrapper {
-      max-width: 1520px;
-      padding: 20px 26px;
+    body.mode-audience .app-wrapper {
+      max-width: 1540px;
+      padding: 20px 28px;
     }
 
-    /* ==================== ADMIN TOOLBAR ==================== */
+    /* ==================== ADMIN CONTROL PANEL (HIDDEN IN AUDIENCE MODE) ==================== */
     .admin-panel {
       display: flex;
       flex-direction: column;
@@ -122,7 +127,7 @@
       margin-bottom: 18px;
     }
 
-    body.mode-viewer .admin-panel {
+    body.mode-audience .admin-panel {
       display: none !important;
     }
 
@@ -134,14 +139,19 @@
       gap: 10px;
       background: var(--bg-panel);
       border: 1px solid var(--border-card);
-      border-radius: 13px;
+      border-radius: 14px;
       padding: 10px 14px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
 
+    .admin-bar.bar-cloud {
+      border-color: rgba(52, 211, 153, 0.25);
+      background: linear-gradient(180deg, #0D192B 0%, #0A1322 100%);
+    }
+
     .admin-bar.bar-publish {
-      border-color: rgba(245, 196, 81, 0.24);
-      background: linear-gradient(180deg, #0d1a31 0%, #091324 100%);
+      border-color: rgba(245, 184, 65, 0.28);
+      background: linear-gradient(180deg, #101B30 0%, #0B1323 100%);
     }
 
     .bar-group {
@@ -160,8 +170,18 @@
 
     .bar-label {
       font-size: 12px;
-      font-weight: 600;
-      color: var(--steel);
+      font-weight: 700;
+      color: var(--slate-muted);
+      white-space: nowrap;
+    }
+
+    .cloud-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #E2E8F0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       white-space: nowrap;
     }
 
@@ -175,7 +195,7 @@
       border-radius: 9px;
       border: 1px solid var(--border-strong);
       background: var(--bg-btn);
-      color: #dbe5f3;
+      color: #E2E8F0;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -186,7 +206,7 @@
 
     .btn:hover:not(:disabled) {
       background: var(--bg-btn-hover);
-      color: #ffffff;
+      color: #FFFFFF;
     }
 
     .btn:active:not(:disabled) {
@@ -211,19 +231,19 @@
     }
 
     .btn-gold:hover:not(:disabled) {
-      background: rgba(245, 196, 81, 0.26);
-      color: #ffe294;
+      background: rgba(245, 184, 65, 0.25);
+      color: #FFE08A;
     }
 
     .btn-live {
       background: var(--live-bg);
       border-color: var(--live-border);
-      color: #6ee7b7;
+      color: #6EE7B7;
     }
 
     .btn-live:hover:not(:disabled) {
       background: rgba(52, 211, 153, 0.24);
-      color: #a7f3d0;
+      color: #A7F3D0;
     }
 
     .btn-danger {
@@ -234,7 +254,7 @@
 
     .btn-danger:hover:not(:disabled) {
       background: rgba(244, 63, 94, 0.24);
-      color: #ffe4e6;
+      color: #FFE4E6;
     }
 
     .btn-ice {
@@ -244,27 +264,27 @@
     }
 
     .btn-ice:hover:not(:disabled) {
-      background: rgba(56, 189, 248, 0.25);
-      color: #e0f2fe;
+      background: rgba(56, 189, 248, 0.24);
+      color: #E0F2FE;
     }
 
     .btn-publish-ready {
-      background: linear-gradient(135deg, #22c55e 0%, #f5c451 100%);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #06101e;
+      background: linear-gradient(135deg, #22C55E 0%, #F5B841 100%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #070D19;
       font-weight: 800;
       padding: 8px 16px;
-      box-shadow: 0 0 20px rgba(245, 196, 81, 0.35);
+      box-shadow: 0 0 22px rgba(245, 184, 65, 0.35);
       animation: publishPulse 2s ease-in-out infinite;
     }
 
     .btn-publish-ready:hover:not(:disabled) {
-      background: linear-gradient(135deg, #4ade80 0%, #fcd34d 100%);
+      background: linear-gradient(135deg, #4ADE80 0%, #FCD34D 100%);
       color: #030712;
     }
 
     @keyframes publishPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 196, 81, 0.5); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 184, 65, 0.5); }
       50% { box-shadow: 0 0 22px 4px rgba(52, 211, 153, 0.42); }
     }
 
@@ -273,7 +293,7 @@
       background: var(--bg-input);
       border: 1px solid var(--border-strong);
       border-radius: 8px;
-      color: #ffffff;
+      color: #FFFFFF;
       padding: 6px 10px;
       font-size: 12.5px;
       font-weight: 600;
@@ -283,7 +303,22 @@
 
     .field-input:focus {
       border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(245, 196, 81, 0.2);
+      box-shadow: 0 0 0 2px rgba(245, 184, 65, 0.2);
+    }
+
+    .field-db-url {
+      width: 340px;
+      max-width: 100%;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      color: #BAE6FD;
+    }
+
+    .field-room {
+      width: 115px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--gold);
     }
 
     .field-round-name {
@@ -291,15 +326,8 @@
       color: var(--gold);
     }
 
-    .field-room {
-      width: 148px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12px;
-      color: var(--gold);
-    }
-
     .field-qcount {
-      width: 54px;
+      width: 52px;
       text-align: center;
       padding: 5px 4px;
       font-size: 13px;
@@ -313,7 +341,7 @@
       margin: 0;
     }
 
-    /* Segmented Group & Presets */
+    /* Segmented Groups */
     .seg-group {
       display: inline-flex;
       align-items: center;
@@ -326,7 +354,7 @@
     .seg-btn {
       background: transparent;
       border: none;
-      color: var(--slate-soft);
+      color: var(--slate-muted);
       padding: 6px 9px;
       font-size: 12px;
       font-weight: 700;
@@ -335,8 +363,8 @@
     }
 
     .seg-btn:hover {
-      background: #15243e;
-      color: #ffffff;
+      background: #172640;
+      color: #FFFFFF;
     }
 
     .seg-btn.active {
@@ -382,12 +410,12 @@
       width: 16px;
       height: 16px;
       border-radius: 50%;
-      background: #cbd5e1;
+      background: #CBD5E1;
       transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
     .switch-input:checked + .switch-track {
-      background: rgba(245, 196, 81, 0.24);
+      background: rgba(245, 184, 65, 0.24);
       border-color: var(--gold);
     }
 
@@ -409,10 +437,16 @@
       white-space: nowrap;
     }
 
+    .pill-local {
+      background: rgba(148, 163, 184, 0.12);
+      border-color: rgba(148, 163, 184, 0.3);
+      color: #CBD5E1;
+    }
+
     .pill-synced {
       background: var(--live-bg);
       border-color: var(--live-border);
-      color: #6ee7b7;
+      color: #6EE7B7;
     }
 
     .pill-pending {
@@ -421,17 +455,23 @@
       color: var(--gold);
     }
 
+    .pill-error {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
     .pill-saved {
       background: rgba(15, 29, 53, 0.9);
       border-color: var(--border-strong);
-      color: #93c5fd;
+      color: #93C5FD;
       transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
     }
 
     .pill-saved.flash {
       background: rgba(52, 211, 153, 0.22);
       border-color: rgba(52, 211, 153, 0.65);
-      color: #6ee7b7;
+      color: #6EE7B7;
     }
 
     .pill-frozen {
@@ -449,7 +489,6 @@
       opacity: 0.85;
     }
 
-    /* Round Tabs */
     .round-tab-wrap {
       display: inline-flex;
       align-items: center;
@@ -459,7 +498,7 @@
     .round-del-btn {
       border: none;
       background: transparent;
-      color: #7c90ad;
+      color: var(--slate-dim);
       font-size: 13px;
       font-weight: 700;
       padding: 4px 6px;
@@ -478,7 +517,9 @@
       background: var(--bg-card);
       border: 1px solid var(--border-card);
       border-radius: 18px;
-      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+      box-shadow:
+        0 28px 72px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.025) inset;
       overflow: visible;
     }
 
@@ -488,7 +529,7 @@
       left: 24px;
       right: 24px;
       height: 1px;
-      background: linear-gradient(90deg, transparent 0%, rgba(245, 196, 81, 0.52) 50%, transparent 100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(245, 184, 65, 0.5) 50%, transparent 100%);
       pointer-events: none;
     }
 
@@ -509,7 +550,7 @@
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--steel);
+      color: var(--slate-muted);
       user-select: none;
     }
 
@@ -562,20 +603,20 @@
       gap: 8px;
       font-size: clamp(0.9rem, 1.4vw, 1.05rem);
       font-weight: 500;
-      color: var(--slate-soft);
+      color: var(--slate-muted);
     }
 
     .sub-round-name {
-      color: #e2e8f0;
+      color: #E2E8F0;
       font-weight: 700;
     }
 
     .sub-sep {
-      color: #465b7d;
+      color: #475569;
       user-select: none;
     }
 
-    /* Inline editable click affordance (Admin only, real <input> on click) */
+    /* Inline editable click affordance (Admin only) */
     body.mode-admin .editable-trigger {
       cursor: pointer;
       padding: 2px 7px;
@@ -586,13 +627,13 @@
     }
 
     body.mode-admin .editable-trigger:hover {
-      background: rgba(245, 196, 81, 0.1);
-      border-color: rgba(245, 196, 81, 0.35);
+      background: rgba(245, 184, 65, 0.1);
+      border-color: rgba(245, 184, 65, 0.35);
     }
 
     .inline-edit-input {
       background: var(--bg-input);
-      color: #ffffff;
+      color: #FFFFFF;
       border: 1.5px solid var(--gold);
       border-radius: 8px;
       padding: 3px 10px;
@@ -601,7 +642,7 @@
       letter-spacing: inherit;
       text-align: center;
       outline: none;
-      box-shadow: 0 0 0 3px rgba(245, 196, 81, 0.18);
+      box-shadow: 0 0 0 3px rgba(245, 184, 65, 0.18);
       max-width: 90vw;
     }
 
@@ -609,7 +650,7 @@
     .broadcast-timer {
       margin: 16px auto 0;
       max-width: 420px;
-      background: rgba(5, 10, 20, 0.9);
+      background: rgba(7, 13, 25, 0.92);
       border: 1px solid var(--border-strong);
       border-radius: 14px;
       padding: 10px 18px;
@@ -617,7 +658,7 @@
     }
 
     .broadcast-timer.urgent {
-      border-color: rgba(244, 63, 94, 0.75);
+      border-color: rgba(244, 63, 94, 0.78);
       animation: urgentPulse 0.9s infinite;
     }
 
@@ -638,7 +679,7 @@
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--steel);
+      color: var(--slate-muted);
     }
 
     .timer-digits {
@@ -653,7 +694,7 @@
       width: 100%;
       height: 7px;
       border-radius: 999px;
-      background: #122038;
+      background: #151E2E;
       overflow: hidden;
     }
 
@@ -666,7 +707,7 @@
 
     .card-divider {
       margin: 0 32px;
-      border-top: 1px solid #182742;
+      border-top: 1px solid var(--border-card);
     }
 
     /* ==================== ADAPTIVE CSS GRID SCOREBOARD ==================== */
@@ -683,7 +724,7 @@
       width: 100%;
     }
 
-    /* Density Scales for 1..30 Questions */
+    /* Density Scales for 1..30 Questions so NO column ever clips */
     .board-grid-wrap.density-spacious {
       --team-col: minmax(150px, 215px);
       --total-col: 72px;
@@ -695,7 +736,7 @@
 
     .board-grid-wrap.density-medium {
       --team-col: minmax(136px, 190px);
-      --total-col: 64px;
+      --total-col: 66px;
       --q-gap: 5px;
       --pill-h: 38px;
       --pill-font: 14px;
@@ -703,24 +744,24 @@
     }
 
     .board-grid-wrap.density-compact {
-      --team-col: minmax(124px, 168px);
-      --total-col: 58px;
+      --team-col: minmax(124px, 172px);
+      --total-col: 62px;
       --q-gap: 4px;
-      --pill-h: 34px;
+      --pill-h: 36px;
       --pill-font: 13px;
       --pill-radius: 7px;
     }
 
     .board-grid-wrap.density-ultra {
       --team-col: minmax(112px, 148px);
-      --total-col: 52px;
+      --total-col: 54px;
       --q-gap: 3px;
       --pill-h: 30px;
       --pill-font: 11px;
       --pill-radius: 6px;
     }
 
-    /* 1-Row Grid Layout (fits all 18 / 24 / 30 questions cleanly) */
+    /* 1-Row Grid Layout */
     .grid-row-1line {
       display: grid;
       grid-template-columns: var(--team-col) repeat(var(--q-count), minmax(0, 1fr)) var(--total-col);
@@ -728,10 +769,10 @@
       align-items: center;
     }
 
-    /* 2-Row Split Layout for large projectors (e.g. 1..9 top, 10..18 bottom) */
+    /* 2-Row Split Grid Layout (e.g. 9+9 for large projector legibility) */
     .grid-row-2line {
       display: grid;
-      grid-template-columns: minmax(145px, 200px) minmax(0, 1fr) 72px;
+      grid-template-columns: minmax(145px, 200px) minmax(0, 1fr) 74px;
       column-gap: 14px;
       align-items: center;
     }
@@ -752,7 +793,7 @@
     /* Header Row */
     .grid-header-row {
       padding: 0 0 12px;
-      color: var(--steel);
+      color: var(--slate-muted);
       font-size: 12.5px;
       font-weight: 600;
     }
@@ -764,7 +805,7 @@
       border: none;
       border-radius: 7px 7px 0 0;
       background: transparent;
-      color: var(--steel);
+      color: var(--slate-muted);
       font-size: 12.5px;
       font-weight: 700;
       text-align: center;
@@ -778,30 +819,30 @@
 
     body.mode-admin .q-head-btn:hover {
       color: var(--gold);
-      background: rgba(245, 196, 81, 0.08);
+      background: rgba(245, 184, 65, 0.08);
     }
 
     .q-head-btn.active-q {
       color: var(--gold);
-      background: linear-gradient(180deg, rgba(245, 196, 81, 0.22) 0%, rgba(245, 196, 81, 0.04) 100%);
+      background: linear-gradient(180deg, rgba(245, 184, 65, 0.22) 0%, rgba(245, 184, 65, 0.04) 100%);
     }
 
     .total-head-cell {
       text-align: center;
       color: var(--gold);
-      font-weight: 700;
+      font-weight: 800;
       font-size: 13px;
     }
 
     /* Team Data Row */
     .grid-team-row {
       padding: 11px 0;
-      border-top: 1px solid #142239;
+      border-top: 1px solid #172338;
       transition: background-color 0.15s ease;
     }
 
     body.mode-admin .grid-team-row:hover {
-      background: rgba(18, 33, 58, 0.55);
+      background: rgba(21, 34, 56, 0.45);
     }
 
     .col-team {
@@ -824,15 +865,15 @@
       font-weight: 800;
     }
 
-    .rank-1 { background: rgba(245, 196, 81, 0.2); border: 1px solid rgba(245, 196, 81, 0.65); color: var(--gold); }
-    .rank-2 { background: rgba(203, 213, 225, 0.16); border: 1px solid rgba(203, 213, 225, 0.45); color: #e2e8f0; }
-    .rank-3 { background: rgba(251, 146, 60, 0.16); border: 1px solid rgba(251, 146, 60, 0.45); color: #fdba74; }
-    .rank-n { background: #14223a; border: 1px solid #223659; color: var(--steel); }
+    .rank-1 { background: rgba(245, 184, 65, 0.2); border: 1px solid rgba(245, 184, 65, 0.65); color: var(--gold); }
+    .rank-2 { background: rgba(203, 213, 225, 0.16); border: 1px solid rgba(203, 213, 225, 0.45); color: #E2E8F0; }
+    .rank-3 { background: rgba(251, 146, 60, 0.16); border: 1px solid rgba(251, 146, 60, 0.45); color: #FDBA74; }
+    .rank-n { background: #151E2E; border: 1px solid #263349; color: var(--slate-muted); }
 
     .team-name-btn {
       border: none;
       background: transparent;
-      color: #f4f7fb;
+      color: var(--text-main);
       font-size: clamp(14px, 1.35vw, 17px);
       font-weight: 700;
       text-align: left;
@@ -855,7 +896,7 @@
       background: var(--bg-input);
       border: 1.5px solid var(--gold);
       border-radius: 7px;
-      color: #ffffff;
+      color: #FFFFFF;
       font-size: 14px;
       font-weight: 700;
       padding: 4px 8px;
@@ -876,14 +917,14 @@
       opacity: 1;
     }
 
-    body.mode-viewer .team-actions {
+    body.mode-audience .team-actions {
       display: none !important;
     }
 
     .icon-action-btn {
       border: none;
       background: transparent;
-      color: #7c90ad;
+      color: var(--slate-dim);
       font-size: 12px;
       width: 24px;
       height: 24px;
@@ -895,7 +936,7 @@
     }
 
     .icon-action-btn:hover {
-      background: #1b2f4f;
+      background: #1D2E4B;
       color: var(--gold);
     }
 
@@ -915,8 +956,8 @@
     }
 
     .q-cell-wrap.active-q {
-      background: rgba(245, 196, 81, 0.08);
-      box-shadow: inset 0 0 12px rgba(245, 196, 81, 0.08);
+      background: rgba(245, 184, 65, 0.08);
+      box-shadow: inset 0 0 12px rgba(245, 184, 65, 0.09);
     }
 
     .score-pill {
@@ -954,32 +995,32 @@
     }
 
     .score-pill-overall {
-      background: #132138;
-      border: 1px solid #24385c;
-      color: #e2e8f0;
+      background: #151E2E;
+      border: 1px solid #263349;
+      color: #E2E8F0;
       cursor: default !important;
     }
 
-    /* 2-Row numbered mini-pill */
+    /* 2-Row Split Pill */
     .pill-2row {
-      height: 36px;
+      height: 38px;
       border-radius: 8px;
-      padding: 0 6px;
+      padding: 0 7px;
       justify-content: space-between;
-      font-size: 13.5px;
+      font-size: 14px;
     }
 
     .pill-2row-num {
       font-size: 10px;
       font-weight: 700;
-      opacity: 0.68;
+      opacity: 0.72;
       padding: 1px 4px;
       border-radius: 4px;
-      background: rgba(0, 0, 0, 0.25);
+      background: rgba(0, 0, 0, 0.28);
     }
 
     .pill-2row.active-q {
-      box-shadow: 0 0 0 2px rgba(245, 196, 81, 0.65);
+      box-shadow: 0 0 0 2px rgba(245, 184, 65, 0.65);
     }
 
     body.mode-admin .score-pill:not(.score-pill-overall) {
@@ -995,7 +1036,7 @@
       transform: scale(0.94);
     }
 
-    body.mode-viewer .score-pill {
+    body.mode-audience .score-pill {
       cursor: default;
       pointer-events: none;
     }
@@ -1003,7 +1044,7 @@
     /* Dirty (Unpublished Draft) Cell Indicator in Admin */
     body.mode-admin .score-pill-dirty {
       border: 1.5px dashed var(--gold) !important;
-      box-shadow: 0 0 10px rgba(245, 196, 81, 0.3);
+      box-shadow: 0 0 10px rgba(245, 184, 65, 0.3);
     }
 
     body.mode-admin .score-pill-dirty::after {
@@ -1015,18 +1056,18 @@
       height: 7px;
       border-radius: 50%;
       background: var(--gold);
-      box-shadow: 0 0 7px rgba(245, 196, 81, 0.95);
+      box-shadow: 0 0 7px rgba(245, 184, 65, 0.95);
     }
 
-    /* Viewer Publish Flash Animation */
+    /* Audience Publish Highlight Flash */
     @keyframes revealFlash {
-      0% { transform: scale(0.82); box-shadow: 0 0 0 0 rgba(245, 196, 81, 0.78); }
-      50% { transform: scale(1.12); box-shadow: 0 0 18px 3px rgba(245, 196, 81, 0.5); }
-      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 196, 81, 0); }
+      0% { transform: scale(0.84); box-shadow: 0 0 0 0 rgba(245, 184, 65, 0.8); }
+      50% { transform: scale(1.12); box-shadow: 0 0 18px 3px rgba(245, 184, 65, 0.5); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 184, 65, 0); }
     }
 
     .reveal-flash {
-      animation: revealFlash 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: revealFlash 0.65s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     /* Total Column */
@@ -1040,7 +1081,7 @@
       border: none;
       background: transparent;
       color: var(--gold);
-      font-size: clamp(19px, 2vw, 24px);
+      font-size: clamp(20px, 2.1vw, 26px);
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       padding: 3px 10px;
@@ -1050,7 +1091,7 @@
     }
 
     .total-score-btn:hover {
-      background: rgba(245, 196, 81, 0.14);
+      background: rgba(245, 184, 65, 0.14);
       transform: scale(1.08);
     }
 
@@ -1058,6 +1099,10 @@
     @media (max-width: 820px) {
       .app-wrapper {
         padding: 10px 10px 24px;
+      }
+
+      .field-db-url {
+        width: 100%;
       }
 
       .card-header {
@@ -1079,7 +1124,7 @@
       }
 
       .board-grid-wrap.needs-mobile-scroll {
-        min-width: calc(138px + var(--q-count) * 38px + 58px);
+        min-width: calc(138px + var(--q-count) * 38px + 60px);
       }
 
       .board-grid-wrap.needs-mobile-scroll .col-team,
@@ -1088,7 +1133,7 @@
         left: 0;
         z-index: 4;
         background: var(--bg-card);
-        box-shadow: 4px 0 10px rgba(5, 10, 20, 0.6);
+        box-shadow: 4px 0 10px rgba(7, 13, 25, 0.65);
       }
 
       .grid-row-2line {
@@ -1100,12 +1145,13 @@
       }
     }
 
-    /* ==================== 100% OPAQUE CINEMATIC OVERLAYS ==================== */
+    /* ==================== 100% OPAQUE CINEMATIC OVERLAYS (#070D19 SOLID) ==================== */
     .studio-overlay {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: radial-gradient(circle at top, #0d1d38 0%, #050a14 75%);
+      background-color: #070D19;
+      background-image: radial-gradient(circle at 50% 0%, #101D36 0%, #070D19 72%);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1119,15 +1165,15 @@
       inset: 0;
       pointer-events: none;
       background:
-        conic-gradient(from 165deg at 50% -15%, transparent 0deg, rgba(245, 196, 81, 0.08) 14deg, transparent 28deg, rgba(245, 196, 81, 0.05) 42deg, transparent 58deg),
-        radial-gradient(circle at 50% 42%, rgba(245, 196, 81, 0.07) 0%, transparent 56%);
+        conic-gradient(from 165deg at 50% -15%, transparent 0deg, rgba(245, 184, 65, 0.08) 14deg, transparent 28deg, rgba(245, 184, 65, 0.04) 42deg, transparent 58deg),
+        radial-gradient(circle at 50% 42%, rgba(245, 184, 65, 0.06) 0%, transparent 56%);
     }
 
     .overlay-topbar {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -1157,7 +1203,7 @@
       min-height: 24px;
     }
 
-    body.mode-viewer .admin-only-overlay-ctrl {
+    body.mode-audience .admin-only-overlay-ctrl {
       display: none !important;
     }
 
@@ -1178,8 +1224,8 @@
       height: 58px;
       border-radius: 16px;
       border: 1px solid var(--border-strong);
-      background: #0a162b;
-      color: #dbe5f3;
+      background: #0E1729;
+      color: #E2E8F0;
       font-size: 26px;
       display: inline-flex;
       align-items: center;
@@ -1191,7 +1237,7 @@
     }
 
     .spotlight-nav-btn:hover {
-      background: #142544;
+      background: #172540;
       border-color: var(--gold);
       color: var(--gold);
     }
@@ -1215,7 +1261,7 @@
       margin: 0 0 16px;
       font-size: clamp(2.8rem, 7.5vw, 6.2rem);
       font-weight: 900;
-      color: #ffffff;
+      color: #FFFFFF;
       line-height: 1.05;
       text-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
     }
@@ -1236,7 +1282,7 @@
       color: var(--gold);
       line-height: 1;
       font-variant-numeric: tabular-nums;
-      text-shadow: 0 0 46px rgba(245, 196, 81, 0.42), 0 10px 26px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 0 46px rgba(245, 184, 65, 0.42), 0 10px 26px rgba(0, 0, 0, 0.65);
     }
 
     .sp-score-caption {
@@ -1245,16 +1291,15 @@
       font-weight: 700;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--steel);
+      color: var(--slate-muted);
     }
 
-    /* Spotlight Question Breakdown Grid (neatly wraps 18 questions into 2 rows of 9!) */
     .sp-breakdown-grid {
       margin: 26px auto 0;
       display: grid;
       grid-template-columns: repeat(var(--sp-cols, 9), minmax(0, 1fr));
       gap: 8px;
-      max-width: 680px;
+      max-width: 700px;
       width: 100%;
     }
 
@@ -1321,7 +1366,7 @@
     .podium-name {
       font-size: clamp(16px, 2.3vw, 24px);
       font-weight: 900;
-      color: #ffffff;
+      color: #FFFFFF;
       margin-bottom: 4px;
       max-width: 100%;
       overflow: hidden;
@@ -1357,11 +1402,11 @@
 
     /* Break Screen */
     .break-icon {
-      width: 72px;
-      height: 72px;
+      width: 74px;
+      height: 74px;
       border-radius: 20px;
-      background: rgba(245, 196, 81, 0.14);
-      border: 1px solid rgba(245, 196, 81, 0.36);
+      background: rgba(245, 184, 65, 0.14);
+      border: 1px solid rgba(245, 184, 65, 0.36);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1374,18 +1419,18 @@
       font-size: clamp(2.4rem, 5.8vw, 4.4rem);
       font-weight: 900;
       color: var(--gold);
-      text-shadow: 0 0 42px rgba(245, 196, 81, 0.38);
+      text-shadow: 0 0 42px rgba(245, 184, 65, 0.38);
     }
 
     .break-msg {
       margin: 0;
       font-size: clamp(1.2rem, 2.5vw, 1.9rem);
       font-weight: 600;
-      color: #e2e8f0;
+      color: #E2E8F0;
     }
 
-    /* ==================== FLOATING VIEWER CONTROLS ==================== */
-    .viewer-floating {
+    /* ==================== AUDIENCE AUTO-HIDING FLOATING CONTROLS ==================== */
+    .audience-floating {
       position: fixed;
       right: 18px;
       bottom: 18px;
@@ -1398,31 +1443,31 @@
       transition: opacity 0.25s ease;
     }
 
-    .viewer-floating.visible {
+    .audience-floating.visible {
       opacity: 1;
       pointer-events: auto;
     }
 
-    .viewer-float-btn {
+    .audience-float-btn {
       padding: 9px 14px;
       border-radius: 11px;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(9, 19, 36, 0.88);
-      color: #e2e8f0;
+      background: rgba(14, 23, 41, 0.9);
+      color: #E2E8F0;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       backdrop-filter: blur(8px);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
     }
 
-    .viewer-float-btn:hover {
-      background: #142542;
-      color: #ffffff;
+    .audience-float-btn:hover {
+      background: #172540;
+      color: #FFFFFF;
     }
 
-    .viewer-float-btn.gold {
-      border-color: rgba(245, 196, 81, 0.45);
+    .audience-float-btn.gold {
+      border-color: rgba(245, 184, 65, 0.45);
       color: var(--gold);
     }
 
@@ -1431,7 +1476,7 @@
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(3, 7, 16, 0.82);
+      background: rgba(3, 7, 16, 0.84);
       backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
@@ -1441,7 +1486,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 400px;
+      max-width: 410px;
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
       border-radius: 16px;
@@ -1453,13 +1498,13 @@
       margin: 0 0 10px;
       font-size: 16px;
       font-weight: 800;
-      color: #ffffff;
+      color: #FFFFFF;
     }
 
     .modal-body {
       margin: 0 0 18px;
       font-size: 13.5px;
-      color: var(--slate-soft);
+      color: var(--slate-muted);
       line-height: 1.5;
     }
 
@@ -1477,9 +1522,9 @@
       z-index: 250;
       padding: 10px 18px;
       border-radius: 12px;
-      background: #13233e;
-      border: 1px solid #2b4570;
-      color: #ffffff;
+      background: #152238;
+      border: 1px solid #30476E;
+      color: #FFFFFF;
       font-size: 12.5px;
       font-weight: 700;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
@@ -1497,10 +1542,46 @@
 
 <body class="mode-admin">
   <div class="app-wrapper">
-    <!-- ==================== ADMIN CONTROL PANEL (100% HIDDEN IN VIEWER MODE) ==================== -->
+    <!-- ==================== ADMIN CONTROL PANEL (100% HIDDEN IN AUDIENCE MODE) ==================== -->
     <section id="adminPanel" class="admin-panel" aria-label="ადმინისტრატორის მართვის პანელი">
 
-      <!-- BAR 1: DRAFT -> LIVE PUBLISH WORKFLOW + SAVE STATUS -->
+      <!-- BAR 1: CLOUD REAL-TIME SYNC (FIREBASE RTDB REST + SSE) -->
+      <div class="admin-bar bar-cloud">
+        <div class="bar-group">
+          <span class="cloud-title">☁️ ონლაინ სინქრონიზაცია (სხვა მოწყობილობებთან)</span>
+          <input
+            id="dbUrlInput"
+            type="url"
+            class="field-input field-db-url"
+            placeholder="https://your-project-default-rtdb.europe-west1.firebasedatabase.app"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Firebase Realtime Database URL"
+          />
+          <input
+            id="roomCodeInput"
+            type="text"
+            class="field-input field-room"
+            value="main"
+            placeholder="ოთახი"
+            autocomplete="off"
+            aria-label="ოთახის კოდი"
+          />
+          <button id="btnConnectCloud" type="button" class="btn btn-live">🔗 დაკავშირება</button>
+          <span id="cloudStatusBadge" class="status-pill pill-local">⚪ ლოკალური რეჟიმი</span>
+        </div>
+
+        <div class="bar-group">
+          <button id="btnCopyAudienceLink" type="button" class="btn btn-sm btn-gold" disabled title="დააკოპირეთ ბმული სხვა მოწყობილობაზე მაყურებლის ეკრანის გასახსნელად">
+            📺 მაყურებლის ონლაინ ბმული
+          </button>
+          <button id="btnCopyAdminLink" type="button" class="btn btn-sm" disabled title="დააკოპირეთ ბმული სხვა ჟიურის წევრისთვის">
+            🛠️ ადმინის ონლაინ ბმული
+          </button>
+        </div>
+      </div>
+
+      <!-- BAR 2: DRAFT -> LIVE PUBLISH WORKFLOW + SAVE STATUS -->
       <div class="admin-bar bar-publish">
         <div class="bar-group">
           <label class="switch-label" title="ჩართვისას ცვლილებები მაყურებლის ეკრანზე გავა მხოლოდ გაშვების ღილაკზე დაჭერით">
@@ -1526,7 +1607,7 @@
         </div>
       </div>
 
-      <!-- BAR 2: ROUND NAME, QUESTION COUNT (1..30 + PRESETS), LAYOUT MODE, ROOM & VIEWER -->
+      <!-- BAR 3: ROUND NAME, QUESTION COUNT (1..30 + PRESETS), LAYOUT TOGGLE & AUDIENCE LAUNCH -->
       <div class="admin-bar">
         <div class="bar-group">
           <label for="adminRoundNameInput" class="bar-label">ტურის სახელი:</label>
@@ -1561,17 +1642,17 @@
         </div>
 
         <div class="bar-group">
-          <button id="btnOpenViewerWindow" type="button" class="btn btn-live">
+          <button id="btnOpenAudienceWindow" type="button" class="btn btn-live">
             📺 მაყურებლის ეკრანი (ახალ ფანჯარაში)
           </button>
-          <button id="btnSwitchViewerHere" type="button" class="btn btn-gold">
+          <button id="btnSwitchAudienceHere" type="button" class="btn btn-gold">
             🖥 ამ ეკრანზე მაყურებლის რეჟიმი
           </button>
-          <span id="viewerConnectedBadge" class="status-pill pill-synced hidden">● ეკრანი დაკავშირებულია</span>
+          <span id="localPopupBadge" class="status-pill pill-synced hidden">● ლოკალური ფანჯარა</span>
         </div>
       </div>
 
-      <!-- BAR 3: STUDIO TOOLS (TIMER, GONG, FREEZE, PODIUM, BREAK, ROOM & BACKUP) -->
+      <!-- BAR 4: STUDIO EXTRAS (TIMER, GONG, FREEZE, PODIUM, BREAK, BACKUP, CSV) -->
       <div class="admin-bar">
         <div class="bar-group">
           <span class="bar-label">⏱ ტაიმერი:</span>
@@ -1594,12 +1675,6 @@
         </div>
 
         <div class="bar-group">
-          <span class="bar-label">ოთახი:</span>
-          <input id="roomCodeInput" type="text" class="field-input field-room" value="main" aria-label="ოთახის კოდი" />
-          <button id="btnSwitchRoom" type="button" class="btn btn-sm">გადასვლა</button>
-
-          <div class="bar-divider"></div>
-
           <button id="btnBackupJson" type="button" class="btn btn-sm" title="სრული ტურნირის შენახვა JSON ფაილად">💾 ბექაპი</button>
           <button id="btnImportJson" type="button" class="btn btn-sm" title="ბექაპის ჩატვირთვა JSON ფაილიდან">📂 ჩატვირთვა</button>
           <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
@@ -1607,7 +1682,7 @@
         </div>
       </div>
 
-      <!-- BAR 4: ROUNDS TABS + TEAMS + SORT + UNDO + CLEAR -->
+      <!-- BAR 5: ROUNDS TABS + TEAMS + AUTO-SORT + UNDO + CLEAR -->
       <div class="admin-bar">
         <div id="roundsTabBar" class="bar-group"></div>
 
@@ -1684,8 +1759,8 @@
     <div class="overlay-topbar">
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px;">
         <span id="spHeaderTitle" style="font-weight:800;color:var(--gold);">რა? სად? როდის?</span>
-        <span style="color:#364b6e;">•</span>
-        <span id="spHeaderSub" style="color:var(--slate-soft);font-weight:600;">ნახევარფინალი</span>
+        <span style="color:#475569;">•</span>
+        <span id="spHeaderSub" style="color:var(--slate-muted);font-weight:600;">ნახევარფინალი</span>
       </div>
       <div style="display:flex;align-items:center;gap:14px;">
         <div class="live-indicator"><span class="live-dot"></span><span>LIVE</span></div>
@@ -1731,15 +1806,15 @@
       <div style="font-size:13px;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">
         გამარჯვებულთა სამეული
       </div>
-      <h2 id="podiumTitleEl" style="margin:0;font-size:clamp(2rem,4.5vw,3.3rem);font-weight:900;color:#fff;">რა? სად? როდის?</h2>
-      <div id="podiumSubEl" style="margin-top:6px;font-size:15px;color:var(--slate-soft);font-weight:600;">ნახევარფინალი</div>
+      <h2 id="podiumTitleEl" style="margin:0;font-size:clamp(2rem,4.5vw,3.3rem);font-weight:900;color:#FFFFFF;">რა? სად? როდის?</h2>
+      <div id="podiumSubEl" style="margin-top:6px;font-size:15px;color:var(--slate-muted);font-weight:600;">ნახევარფინალი</div>
       <div id="podiumGridEl" class="podium-grid"></div>
     </div>
 
     <div class="overlay-footer"></div>
   </div>
 
-  <!-- ==================== 3. 100% OPAQUE BREAK SCREEN OVERLAY ==================== -->
+  <!-- ==================== 3. 100% OPAQUE PAUSE / BREAK SCREEN OVERLAY ==================== -->
   <div id="breakOverlay" class="studio-overlay hidden" role="dialog" aria-modal="true">
     <div class="studio-overlay-beams"></div>
 
@@ -1762,13 +1837,13 @@
     <div class="overlay-footer"></div>
   </div>
 
-  <!-- ==================== VIEWER FLOATING CONTROLS (AUTO-HIDES IN 2.5s) ==================== -->
-  <div id="viewerFloatingBar" class="viewer-floating hidden">
-    <button id="btnViewerFullscreen" type="button" class="viewer-float-btn">⛶ მთელ ეკრანზე (F / F11)</button>
-    <button id="btnViewerExit" type="button" class="viewer-float-btn gold">ადმინ პანელი (Shift+A)</button>
+  <!-- ==================== AUDIENCE AUTO-HIDING FLOATING CONTROLS (2.5s) ==================== -->
+  <div id="audienceFloatingBar" class="audience-floating hidden">
+    <button id="btnAudienceFullscreen" type="button" class="audience-float-btn">⛶ მთელ ეკრანზე (F / F11)</button>
+    <button id="btnAudienceExit" type="button" class="audience-float-btn gold">ადმინ პანელი (Shift+A)</button>
   </div>
 
-  <!-- ==================== IN-APP MODALS (NO BROWSER ALERT / CONFIRM) ==================== -->
+  <!-- ==================== IN-APP MODALS (ZERO ALERT / CONFIRM) ==================== -->
   <div id="teamModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <h3 class="modal-title">ახალი გუნდის / ქალაქის დამატება</h3>
@@ -1797,53 +1872,98 @@
   <div id="toastEl" class="toast" role="status" aria-live="polite"></div>
 
   <script>
+    // Optional: paste your Firebase Realtime Database URL here to make cloud sync automatic for all visitors
+    const DEFAULT_FIREBASE_DB_URL = "https://rasadrodis-bc430-default-rtdb.europe-west1.firebasedatabase.app";
+
     (function () {
       'use strict';
 
-      // ==================== 1. MODE & ROOM PARSING (HASH + QUERY + FALLBACK) ====================
+      // Unique identifier for this browser tab so cloud echoes never clobber local drafts
+      const CLIENT_ID = 'cli_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+      const LS_LAST_ROOM_KEY = 'rsr_v6_last_room';
+      const LS_DB_URL_KEY = 'rsr_v6_firebase_db_url';
+      const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+
+      // ==================== 1. URL PARAMS, ROOM & DB URL NORMALIZATION ====================
       function sanitizeRoomId(raw) {
         const cleaned = String(raw || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
         return cleaned || 'main';
       }
 
-      function parseBootParams() {
+      function normalizeFirebaseDbUrl(raw) {
+        let s = String(raw || '').trim();
+        if (!s) return '';
+        if (!/^https?:\/\//i.test(s)) {
+          s = 'https://' + s;
+        }
+        // Strip query, hash, trailing slashes, and accidental .json suffix
+        s = s.split('?')[0].split('#')[0].replace(/\/+$/, '');
+        s = s.replace(/\.json$/i, '').replace(/\/+$/, '');
+        return s;
+      }
+
+      function isValidFirebaseDbUrl(url) {
+        if (!url) return false;
+        try {
+          const parsed = new URL(url);
+          if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
+          return parsed.hostname.includes('.');
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function parseBootConfig() {
+        const params = new URLSearchParams(window.location.search);
         const hash = (window.location.hash || '').replace(/^#/, '');
         const hashParts = hash.split('&').filter(Boolean);
-        const searchParams = new URLSearchParams(window.location.search);
 
-        let isViewer = Boolean(window.__FORCE_VIEWER_MODE__);
-        let room = window.__FORCE_ROOM_ID__ || '';
-
-        if (hashParts.includes('viewer') || searchParams.get('view') === 'viewer' || searchParams.get('mode') === 'viewer') {
-          isViewer = true;
+        let isAudience = Boolean(window.__FORCE_AUDIENCE_MODE__);
+        const viewParam = (params.get('view') || params.get('mode') || '').toLowerCase();
+        if (viewParam === 'audience' || viewParam === 'viewer' || hashParts.includes('audience') || hashParts.includes('viewer')) {
+          isAudience = true;
         }
-        hashParts.forEach((part) => {
-          if (part.startsWith('room=')) room = decodeURIComponent(part.slice(5));
-        });
-        if (!room && searchParams.get('room')) {
-          room = searchParams.get('room');
+
+        let room = window.__FORCE_ROOM_ID__ || params.get('room') || '';
+        if (!room) {
+          hashParts.forEach((p) => {
+            if (p.startsWith('room=')) room = decodeURIComponent(p.slice(5));
+          });
         }
         if (!room) {
-          try {
-            room = localStorage.getItem('rsr_last_room_v5') || 'main';
-          } catch (_) {
-            room = 'main';
-          }
+          try { room = localStorage.getItem(LS_LAST_ROOM_KEY) || 'main'; } catch (_) { room = 'main'; }
         }
-        return { mode: isViewer ? 'viewer' : 'admin', roomId: sanitizeRoomId(room) };
+
+        let dbUrl = window.__FORCE_DB_URL__ || params.get('db') || '';
+        if (!dbUrl) {
+          hashParts.forEach((p) => {
+            if (p.startsWith('db=')) dbUrl = decodeURIComponent(p.slice(3));
+          });
+        }
+        if (!dbUrl) {
+          try { dbUrl = localStorage.getItem(LS_DB_URL_KEY) || ''; } catch (_) { dbUrl = ''; }
+        }
+        if (!dbUrl && DEFAULT_FIREBASE_DB_URL) {
+          dbUrl = DEFAULT_FIREBASE_DB_URL;
+        }
+
+        return {
+          mode: isAudience ? 'audience' : 'admin',
+          roomId: sanitizeRoomId(room),
+          dbUrl: normalizeFirebaseDbUrl(dbUrl),
+        };
       }
 
-      const boot = parseBootParams();
-      let currentMode = boot.mode;
+      const boot = parseBootConfig();
+      let currentMode = boot.mode; // 'admin' | 'audience'
       let currentRoomId = boot.roomId;
+      let currentDbUrl = boot.dbUrl;
 
       function storageKey(roomId) {
-        return 'rsr_scoreboard_v5_' + sanitizeRoomId(roomId);
+        return 'rsr_v6_store_' + sanitizeRoomId(roomId);
       }
 
-      // ==================== 2. STATE CREATION & STRICT NORMALIZATION ====================
-      const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
-
+      // ==================== 2. STATE MODELS & FIREBASE-SAFE SERIALIZATION ====================
       function deepClone(obj) {
         return JSON.parse(JSON.stringify(obj));
       }
@@ -1906,6 +2026,11 @@
         };
       }
 
+      /**
+       * Firebase RTDB strips `null` values and turns sparse arrays into objects.
+       * This normalizer cleanly handles both dense arrays, sparse Firebase objects,
+       * and `-1` sentinel values used during cloud serialization.
+       */
       function normalizeBoardState(raw) {
         const def = createDefaultBoardState();
         const b = Object.assign({}, def, raw && typeof raw === 'object' ? raw : {});
@@ -1918,32 +2043,40 @@
         b.viewTab = b.viewTab === 'overall' ? 'overall' : 'round';
         b.layoutMode = b.layoutMode === '2row' ? '2row' : '1row';
 
-        if (!Array.isArray(b.teams) || b.teams.length === 0) {
+        const rawTeams = Array.isArray(b.teams)
+          ? b.teams
+          : (b.teams && typeof b.teams === 'object' ? Object.values(b.teams) : null);
+
+        if (!rawTeams || rawTeams.length === 0) {
           b.teams = def.teams;
         } else {
-          b.teams = b.teams.map((t, idx) => ({
-            id: (t && t.id) ? String(t.id) : 't_' + idx + '_' + Date.now(),
-            name: (t && typeof t.name === 'string' && t.name.trim()) ? t.name : 'გუნდი ' + (idx + 1),
+          b.teams = rawTeams.filter(Boolean).map((t, idx) => ({
+            id: t.id ? String(t.id) : 't_' + idx + '_' + Date.now(),
+            name: (typeof t.name === 'string' && t.name.trim()) ? t.name : 'გუნდი ' + (idx + 1),
           }));
         }
 
-        if (!Array.isArray(b.rounds) || b.rounds.length === 0) {
-          b.rounds = def.rounds;
-        }
+        const rawRounds = Array.isArray(b.rounds)
+          ? b.rounds
+          : (b.rounds && typeof b.rounds === 'object' ? Object.values(b.rounds) : null);
 
-        b.rounds = b.rounds.map((r, idx) => {
+        const roundsList = (rawRounds && rawRounds.length > 0) ? rawRounds.filter(Boolean) : def.rounds;
+
+        b.rounds = roundsList.map((r, idx) => {
           const qCount = clampQCount(r && r.questionCount !== undefined ? r.questionCount : 18);
           const normScores = {};
           const rawScores = (r && r.scores && typeof r.scores === 'object') ? r.scores : {};
+
           b.teams.forEach((team) => {
-            const existing = Array.isArray(rawScores[team.id]) ? rawScores[team.id] : [];
+            const rawTeamArr = rawScores[team.id];
             const arr = new Array(qCount);
             for (let i = 0; i < qCount; i++) {
-              const v = existing[i];
-              arr[i] = (v === 1 || v === 0) ? v : null;
+              const v = (rawTeamArr && typeof rawTeamArr === 'object') ? rawTeamArr[i] : null;
+              arr[i] = (v === 1 || v === '1') ? 1 : (v === 0 || v === '0') ? 0 : null;
             }
             normScores[team.id] = arr;
           });
+
           return {
             id: (r && r.id) ? String(r.id) : 'r' + (idx + 1),
             name: (r && typeof r.name === 'string' && r.name.trim()) ? r.name : (ROMAN[idx] || (idx + 1)) + ' ტური',
@@ -1964,78 +2097,437 @@
         return b;
       }
 
+      function normalizeOverlayState(raw) {
+        const def = createDefaultOverlayState();
+        const ov = (raw && typeof raw === 'object') ? raw : {};
+        const t = (ov.timer && typeof ov.timer === 'object') ? ov.timer : {};
+        const diffsRaw = ov.lastPublishedDiffs;
+        const diffs = Array.isArray(diffsRaw)
+          ? diffsRaw
+          : (diffsRaw && typeof diffsRaw === 'object' ? Object.values(diffsRaw) : []);
+
+        return {
+          spotlightTeamId: ov.spotlightTeamId ? String(ov.spotlightTeamId) : null,
+          showPodium: Boolean(ov.showPodium),
+          showBreak: Boolean(ov.showBreak),
+          breakMessage: (typeof ov.breakMessage === 'string' && ov.breakMessage.trim()) ? ov.breakMessage : def.breakMessage,
+          publishSeq: typeof ov.publishSeq === 'number' ? ov.publishSeq : 0,
+          lastPublishedDiffs: diffs,
+          timer: {
+            duration: typeof t.duration === 'number' && t.duration > 0 ? t.duration : 60,
+            remaining: typeof t.remaining === 'number' && t.remaining >= 0 ? t.remaining : 60,
+            running: Boolean(t.running),
+            visible: Boolean(t.visible),
+            endAt: typeof t.endAt === 'number' ? t.endAt : null,
+          },
+        };
+      }
+
       function normalizeStore(raw) {
         const defBoard = createDefaultBoardState();
-        const defOverlay = createDefaultOverlayState();
         if (!raw || typeof raw !== 'object') {
           return {
-            version: 5,
+            version: 6,
             updatedAt: Date.now(),
             manualPublish: true,
             soundEnabled: true,
             draftState: deepClone(defBoard),
             liveState: deepClone(defBoard),
             freezeState: { frozen: false, snapshot: null },
-            overlayState: deepClone(defOverlay),
+            overlayState: createDefaultOverlayState(),
           };
         }
-        const draft = normalizeBoardState(raw.draftState);
+        const draft = normalizeBoardState(raw.draftState || raw.liveState);
         const live = normalizeBoardState(raw.liveState || raw.draftState);
-        const ovRaw = (raw.overlayState && typeof raw.overlayState === 'object') ? raw.overlayState : {};
-        const tRaw = (ovRaw.timer && typeof ovRaw.timer === 'object') ? ovRaw.timer : {};
-        const frRaw = (raw.freezeState && typeof raw.freezeState === 'object') ? raw.freezeState : {};
+        const fr = (raw.freezeState && typeof raw.freezeState === 'object') ? raw.freezeState : {};
 
         return {
-          version: 5,
+          version: 6,
           updatedAt: typeof raw.updatedAt === 'number' ? raw.updatedAt : Date.now(),
           manualPublish: raw.manualPublish !== undefined ? Boolean(raw.manualPublish) : true,
           soundEnabled: raw.soundEnabled !== undefined ? Boolean(raw.soundEnabled) : true,
           draftState: draft,
           liveState: live,
           freezeState: {
-            frozen: Boolean(frRaw.frozen),
-            snapshot: frRaw.snapshot ? normalizeBoardState(frRaw.snapshot) : null,
+            frozen: Boolean(fr.frozen),
+            snapshot: fr.snapshot ? normalizeBoardState(fr.snapshot) : null,
           },
-          overlayState: {
-            spotlightTeamId: ovRaw.spotlightTeamId || null,
-            showPodium: Boolean(ovRaw.showPodium),
-            showBreak: Boolean(ovRaw.showBreak),
-            breakMessage: (typeof ovRaw.breakMessage === 'string' && ovRaw.breakMessage.trim())
-              ? ovRaw.breakMessage
-              : defOverlay.breakMessage,
-            publishSeq: typeof ovRaw.publishSeq === 'number' ? ovRaw.publishSeq : 0,
-            lastPublishedDiffs: Array.isArray(ovRaw.lastPublishedDiffs) ? ovRaw.lastPublishedDiffs : [],
-            timer: {
-              duration: typeof tRaw.duration === 'number' && tRaw.duration > 0 ? tRaw.duration : 60,
-              remaining: typeof tRaw.remaining === 'number' && tRaw.remaining >= 0 ? tRaw.remaining : 60,
-              running: Boolean(tRaw.running),
-              visible: Boolean(tRaw.visible),
-              endAt: typeof tRaw.endAt === 'number' ? tRaw.endAt : null,
-            },
-          },
+          overlayState: normalizeOverlayState(raw.overlayState),
         };
       }
 
-      // ==================== 3. LOCALSTORAGE PERSISTENCE & TRIPLE INSTANT SYNC ====================
+      // Encode board scores with `-1` instead of `null` before PUT to Firebase RTDB so arrays stay dense
+      function encodeBoardForCloud(board) {
+        const copy = deepClone(board);
+        copy.activeQuestion = copy.activeQuestion === null ? -1 : copy.activeQuestion;
+        copy.rounds.forEach((r) => {
+          Object.keys(r.scores).forEach((tid) => {
+            r.scores[tid] = r.scores[tid].map((v) => (v === 1 || v === 0 ? v : -1));
+          });
+        });
+        return copy;
+      }
+
+      function buildCloudPayload(st) {
+        const ov = deepClone(st.overlayState);
+        if (!ov.spotlightTeamId) ov.spotlightTeamId = '';
+        if (!ov.lastPublishedDiffs || ov.lastPublishedDiffs.length === 0) ov.lastPublishedDiffs = ['__none__'];
+        return {
+          version: 6,
+          updatedAt: st.updatedAt,
+          senderId: CLIENT_ID,
+          soundEnabled: st.soundEnabled,
+          liveState: encodeBoardForCloud(st.liveState),
+          freezeState: {
+            frozen: Boolean(st.freezeState && st.freezeState.frozen),
+            snapshot: (st.freezeState && st.freezeState.frozen && st.freezeState.snapshot)
+              ? encodeBoardForCloud(st.freezeState.snapshot)
+              : null,
+          },
+          overlayState: ov,
+        };
+      }
+
+      // ==================== 3. LOCAL STORAGE + CLOUD SYNC ENGINE (REST + SSE + POLLING) ====================
       let store = loadFromStorage(currentRoomId);
       let broadcastChannel = null;
-      let viewerPopup = null;
+      let audiencePopup = null;
       let lastRenderedPublishSeq = store.overlayState.publishSeq || 0;
       let saveFlashTimer = null;
       const undoStack = [];
 
+      // Cloud Sync Runtime State
+      let cloudEventSource = null;
+      let cloudPollTimer = null;
+      let cloudPushDebounceTimer = null;
+      let cloudConnectedState = 'local'; // 'local' | 'connecting' | 'online' | 'polling' | 'error'
+      let cloudErrorMessage = '';
+      let lastCloudUpdatedAt = 0;
+      let cloudDataCache = null;
+
       function loadFromStorage(roomId) {
         try {
           const rawStr = localStorage.getItem(storageKey(roomId));
-          if (rawStr) {
-            return normalizeStore(JSON.parse(rawStr));
-          }
+          if (rawStr) return normalizeStore(JSON.parse(rawStr));
         } catch (err) {
-          console.warn('localStorage read failed:', err);
+          console.warn('localStorage load failed:', err);
         }
         return normalizeStore(null);
       }
 
+      function getCloudEndpoint() {
+        if (!currentDbUrl || !isValidFirebaseDbUrl(currentDbUrl)) return '';
+        return currentDbUrl + '/rooms/' + encodeURIComponent(currentRoomId) + '.json';
+      }
+
+      function updateCloudStatusUI() {
+        if (currentMode !== 'admin') return;
+        const badge = document.getElementById('cloudStatusBadge');
+        const btnAud = document.getElementById('btnCopyAudienceLink');
+        const btnAdm = document.getElementById('btnCopyAdminLink');
+        const hasValidUrl = Boolean(currentDbUrl && isValidFirebaseDbUrl(currentDbUrl));
+
+        btnAud.disabled = !hasValidUrl;
+        btnAdm.disabled = !hasValidUrl;
+
+        if (!hasValidUrl) {
+          badge.className = 'status-pill pill-local';
+          badge.textContent = '⚪ ლოკალური რეჟიმი';
+        } else if (cloudConnectedState === 'online') {
+          badge.className = 'status-pill pill-synced';
+          badge.textContent = '🟢 ონლაინ სინქრონიზაცია აქტიურია';
+        } else if (cloudConnectedState === 'polling') {
+          badge.className = 'status-pill pill-synced';
+          badge.textContent = '🟢 ონლაინ სინქრონიზაცია აქტიურია';
+        } else if (cloudConnectedState === 'connecting') {
+          badge.className = 'status-pill pill-pending';
+          badge.textContent = '🟡 დაკავშირება ღრუბელთან...';
+        } else if (cloudConnectedState === 'error') {
+          badge.className = 'status-pill pill-error';
+          badge.textContent = '🔴 ' + (cloudErrorMessage || 'კავშირის შეცდომა');
+        } else {
+          badge.className = 'status-pill pill-local';
+          badge.textContent = '⚪ ლოკალური რეჟიმი';
+        }
+      }
+
+      function classifyHttpError(status) {
+        if (status === 401 || status === 403) {
+          return 'წვდომა აკრძალულია — Firebase Rules-ში ჩართეთ read/write';
+        }
+        if (status === 404) {
+          return 'ბაზა ვერ მოიძებნა — შეამოწმეთ Firebase URL';
+        }
+        return 'სერვერის შეცდომა (HTTP ' + status + ')';
+      }
+
+      function applyIncomingCloudData(remote) {
+        if (!remote || typeof remote !== 'object' || !remote.liveState) return;
+        const remoteTs = typeof remote.updatedAt === 'number' ? remote.updatedAt : 0;
+
+        // Ignore our own echo so Admin never overwrites its own un-published draft
+        if (remote.senderId === CLIENT_ID && remoteTs <= lastCloudUpdatedAt) {
+          return;
+        }
+        if (remoteTs > 0 && remoteTs < lastCloudUpdatedAt) {
+          return;
+        }
+
+        const incomingLive = normalizeBoardState(remote.liveState);
+        const incomingOverlay = normalizeOverlayState(remote.overlayState);
+        const incomingFreeze = (remote.freezeState && typeof remote.freezeState === 'object')
+          ? {
+              frozen: Boolean(remote.freezeState.frozen),
+              snapshot: remote.freezeState.snapshot ? normalizeBoardState(remote.freezeState.snapshot) : null,
+            }
+          : { frozen: false, snapshot: null };
+
+        const prevSeq = store.overlayState.publishSeq || 0;
+        const adminHadUnpublishedChanges = currentMode === 'admin' && countPendingChanges() > 0;
+
+        lastCloudUpdatedAt = Math.max(lastCloudUpdatedAt, remoteTs || Date.now());
+        store.updatedAt = Math.max(store.updatedAt, lastCloudUpdatedAt);
+        if (remote.soundEnabled !== undefined) store.soundEnabled = Boolean(remote.soundEnabled);
+        store.liveState = incomingLive;
+        store.freezeState = incomingFreeze;
+        store.overlayState = incomingOverlay;
+
+        // If Admin has no local unsaved draft, sync draft to latest published state too
+        if (currentMode === 'admin' && !adminHadUnpublishedChanges) {
+          store.draftState = deepClone(incomingLive);
+        } else if (currentMode === 'admin' && adminHadUnpublishedChanges && remote.senderId !== CLIENT_ID) {
+          showToast('☁️ სხვა ადმინმა განაახლა ეკრანი (თქვენი დრაფტი შენარჩუნებულია)');
+        }
+
+        if (currentMode === 'audience' && incomingOverlay.publishSeq > prevSeq) {
+          playRevealChime();
+        }
+
+        // Persist updated live state locally and push to any open local popup
+        try {
+          localStorage.setItem(storageKey(currentRoomId), JSON.stringify(store));
+        } catch (_) {}
+        pushToAudiencePopup();
+        renderAll();
+      }
+
+      async function pushStateToCloudNow() {
+        const endpoint = getCloudEndpoint();
+        if (!endpoint) return;
+        const payload = buildCloudPayload(store);
+        lastCloudUpdatedAt = Math.max(lastCloudUpdatedAt, payload.updatedAt);
+
+        try {
+          const res = await fetch(endpoint, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) {
+            cloudConnectedState = 'error';
+            cloudErrorMessage = classifyHttpError(res.status);
+            updateCloudStatusUI();
+            showToast('🔴 ' + cloudErrorMessage);
+            return;
+          }
+          if (cloudConnectedState !== 'online') {
+            cloudConnectedState = (cloudEventSource && cloudEventSource.readyState === EventSource.OPEN) ? 'online' : 'polling';
+            cloudErrorMessage = '';
+            updateCloudStatusUI();
+          }
+          flashSaveIndicator(store.updatedAt, true);
+        } catch (err) {
+          cloudConnectedState = 'error';
+          cloudErrorMessage = 'ინტერნეტის ან CORS კავშირის შეცდომა';
+          updateCloudStatusUI();
+        }
+      }
+
+      function scheduleCloudPush(immediate) {
+        if (!getCloudEndpoint()) return;
+        clearTimeout(cloudPushDebounceTimer);
+        if (immediate) {
+          pushStateToCloudNow();
+        } else {
+          cloudPushDebounceTimer = setTimeout(pushStateToCloudNow, 300);
+        }
+      }
+
+      function stopCloudSync() {
+        if (cloudEventSource) {
+          try { cloudEventSource.close(); } catch (_) {}
+          cloudEventSource = null;
+        }
+        if (cloudPollTimer) {
+          clearInterval(cloudPollTimer);
+          cloudPollTimer = null;
+        }
+        clearTimeout(cloudPushDebounceTimer);
+        cloudDataCache = null;
+      }
+
+      function applyNestedPathPatch(targetObj, pathStr, dataVal) {
+        if (!pathStr || pathStr === '/') return dataVal;
+        const keys = pathStr.replace(/^\/+/, '').split('/').filter(Boolean);
+        const root = (targetObj && typeof targetObj === 'object') ? deepClone(targetObj) : {};
+        let cur = root;
+        for (let i = 0; i < keys.length - 1; i++) {
+          const k = keys[i];
+          if (!cur[k] || typeof cur[k] !== 'object') cur[k] = {};
+          cur = cur[k];
+        }
+        cur[keys[keys.length - 1]] = dataVal;
+        return root;
+      }
+
+      async function fetchCloudOnce(initializeIfEmpty) {
+        const endpoint = getCloudEndpoint();
+        if (!endpoint) return false;
+        try {
+          const res = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
+          if (!res.ok) {
+            cloudConnectedState = 'error';
+            cloudErrorMessage = classifyHttpError(res.status);
+            updateCloudStatusUI();
+            return false;
+          }
+          const data = await res.json();
+          cloudDataCache = data;
+          if (data && typeof data === 'object' && data.liveState) {
+            applyIncomingCloudData(data);
+          } else if (initializeIfEmpty && currentMode === 'admin') {
+            // Room is brand new in Firebase — initialize with current live board and verify write permissions
+            await pushStateToCloudNow();
+          }
+          if (cloudConnectedState !== 'online') {
+            cloudConnectedState = (cloudEventSource && cloudEventSource.readyState === EventSource.OPEN) ? 'online' : 'polling';
+            cloudErrorMessage = '';
+            updateCloudStatusUI();
+          }
+          return true;
+        } catch (err) {
+          cloudConnectedState = 'error';
+          cloudErrorMessage = 'სერვერთან დაკავშირება ვერ მოხერხდა';
+          updateCloudStatusUI();
+          return false;
+        }
+      }
+
+      async function startCloudSync(isManualConnect) {
+        stopCloudSync();
+
+        if (!currentDbUrl) {
+          cloudConnectedState = 'local';
+          cloudErrorMessage = '';
+          updateCloudStatusUI();
+          return;
+        }
+
+        if (!isValidFirebaseDbUrl(currentDbUrl)) {
+          cloudConnectedState = 'error';
+          cloudErrorMessage = 'არასწორი Firebase მისამართი';
+          updateCloudStatusUI();
+          if (isManualConnect) showToast('🔴 მიუთითეთ სწორი Firebase Realtime Database URL');
+          return;
+        }
+
+        cloudConnectedState = 'connecting';
+        cloudErrorMessage = '';
+        updateCloudStatusUI();
+
+        // 1. Immediate GET so newly opened devices show the latest scores instantly
+        const ok = await fetchCloudOnce(isManualConnect || currentMode === 'admin');
+        const endpoint = getCloudEndpoint();
+        if (!endpoint) return;
+
+        // 2. Open real-time SSE stream via EventSource (Firebase RTDB REST native streaming)
+        if (typeof EventSource !== 'undefined') {
+          try {
+            const es = new EventSource(endpoint);
+            cloudEventSource = es;
+
+            es.onopen = () => {
+              if (cloudEventSource !== es) return;
+              cloudConnectedState = 'online';
+              cloudErrorMessage = '';
+              updateCloudStatusUI();
+            };
+
+            es.addEventListener('put', (evt) => {
+              if (cloudEventSource !== es) return;
+              try {
+                const msg = JSON.parse(evt.data);
+                if (!msg) return;
+                if (msg.path === '/') {
+                  cloudDataCache = msg.data;
+                  if (msg.data) applyIncomingCloudData(msg.data);
+                } else {
+                  cloudDataCache = applyNestedPathPatch(cloudDataCache, msg.path, msg.data);
+                  if (cloudDataCache) applyIncomingCloudData(cloudDataCache);
+                }
+                cloudConnectedState = 'online';
+                cloudErrorMessage = '';
+                updateCloudStatusUI();
+              } catch (_) {}
+            });
+
+            es.addEventListener('patch', (evt) => {
+              if (cloudEventSource !== es) return;
+              try {
+                const msg = JSON.parse(evt.data);
+                if (!msg || !msg.data || typeof msg.data !== 'object') return;
+                if (msg.path === '/') {
+                  cloudDataCache = Object.assign({}, cloudDataCache || {}, msg.data);
+                } else {
+                  const base = applyNestedPathPatch(cloudDataCache, msg.path, msg.data);
+                  cloudDataCache = base;
+                }
+                if (cloudDataCache) applyIncomingCloudData(cloudDataCache);
+              } catch (_) {}
+            });
+
+            es.addEventListener('cancel', () => {
+              if (cloudEventSource !== es) return;
+              cloudConnectedState = 'error';
+              cloudErrorMessage = 'წვდომა აკრძალულია — Firebase Rules-ში ჩართეთ read/write';
+              updateCloudStatusUI();
+              try { es.close(); } catch (_) {}
+            });
+
+            es.addEventListener('auth_revoked', () => {
+              if (cloudEventSource !== es) return;
+              cloudConnectedState = 'error';
+              cloudErrorMessage = 'ავტორიზაცია გაუქმდა — შეამოწმეთ Firebase Rules';
+              updateCloudStatusUI();
+            });
+
+            es.onerror = () => {
+              // Silent fallback: automatic 2.5s polling keeps sync working behind strict firewalls
+              if (cloudEventSource !== es) return;
+              if (cloudConnectedState === 'online') {
+                cloudConnectedState = 'polling';
+                updateCloudStatusUI();
+              }
+            };
+          } catch (_) {
+            // Fallback polling handles everything if EventSource constructor throws
+          }
+        }
+
+        // 3. Automatic 2.5s fallback polling whenever SSE is not OPEN
+        cloudPollTimer = setInterval(() => {
+          const sseHealthy = cloudEventSource && cloudEventSource.readyState === EventSource.OPEN;
+          if (!sseHealthy) {
+            fetchCloudOnce(false);
+          }
+        }, 2500);
+
+        if (ok && isManualConnect) {
+          showToast('🟢 ონლაინ სინქრონიზაცია დაკავშირებულია!');
+        }
+      }
+
+      // ==================== 4. LOCAL DUAL-MONITOR SYNC & PERSISTENCE ====================
       function formatTimeHHMMSS(ts) {
         const d = new Date(ts);
         return [d.getHours(), d.getMinutes(), d.getSeconds()]
@@ -2043,76 +2535,82 @@
           .join(':');
       }
 
-      function flashSaveIndicator(ts) {
+      function flashSaveIndicator(ts, syncedToCloud) {
         const el = document.getElementById('saveIndicator');
         if (!el) return;
-        el.textContent = '✓ შენახულია ' + formatTimeHHMMSS(ts);
+        el.textContent = (syncedToCloud ? '☁️ სინქრონ. ' : '✓ შენახულია ') + formatTimeHHMMSS(ts);
         el.classList.add('flash');
         clearTimeout(saveFlashTimer);
         saveFlashTimer = setTimeout(() => el.classList.remove('flash'), 650);
       }
 
-      function getViewerEffectiveLiveBoard(st) {
+      function getAudienceEffectiveLiveBoard(st) {
         if (st.freezeState && st.freezeState.frozen && st.freezeState.snapshot) {
           return st.freezeState.snapshot;
         }
         return st.liveState;
       }
 
-      function buildViewerPayload(st) {
+      function buildLocalAudiencePayload(st) {
         return {
           roomId: currentRoomId,
           updatedAt: st.updatedAt,
           soundEnabled: st.soundEnabled,
-          liveState: getViewerEffectiveLiveBoard(st),
+          liveState: getAudienceEffectiveLiveBoard(st),
           overlayState: st.overlayState,
           frozen: Boolean(st.freezeState && st.freezeState.frozen),
         };
       }
 
-      function updateViewerConnectedBadge() {
-        const badge = document.getElementById('viewerConnectedBadge');
+      function updateLocalPopupBadge() {
+        const badge = document.getElementById('localPopupBadge');
         if (!badge) return;
-        const connected = Boolean(viewerPopup && !viewerPopup.closed);
+        const connected = Boolean(audiencePopup && !audiencePopup.closed);
         badge.classList.toggle('hidden', !connected);
       }
 
-      function pushToViewerPopup() {
-        if (viewerPopup && !viewerPopup.closed) {
+      function pushToAudiencePopup() {
+        if (audiencePopup && !audiencePopup.closed) {
           try {
-            viewerPopup.postMessage({ type: 'RSR_VIEWER_SYNC', payload: buildViewerPayload(store) }, '*');
+            audiencePopup.postMessage({ type: 'RSR_AUDIENCE_SYNC', payload: buildLocalAudiencePayload(store) }, '*');
           } catch (_) {}
         }
-        updateViewerConnectedBadge();
+        updateLocalPopupBadge();
       }
 
       function persistAll(options) {
         const opts = options || {};
         store.updatedAt = Date.now();
 
-        // 1. Synchronous bulletproof localStorage write
+        // 1. Local browser persistence
         try {
           localStorage.setItem(storageKey(currentRoomId), JSON.stringify(store));
-          localStorage.setItem('rsr_last_room_v5', currentRoomId);
-          flashSaveIndicator(store.updatedAt);
+          localStorage.setItem(LS_LAST_ROOM_KEY, currentRoomId);
+          if (currentDbUrl) localStorage.setItem(LS_DB_URL_KEY, currentDbUrl);
+          flashSaveIndicator(store.updatedAt, false);
         } catch (err) {
           console.warn('localStorage write failed:', err);
-          showToast('შენახვის შეცდომა: ბრაუზერის მეხსიერება სავსეა ან დაბლოკილია');
         }
 
-        // 2. Direct postMessage to opened Viewer window (0ms)
-        pushToViewerPopup();
+        // 2. Local popup sync (0ms)
+        pushToAudiencePopup();
 
-        // 3. BroadcastChannel for same-browser multi-tab sync
+        // 3. Local same-browser tabs via BroadcastChannel
         if (broadcastChannel) {
           try {
             broadcastChannel.postMessage({
               type: 'RSR_STORE_SYNC',
               roomId: currentRoomId,
+              senderId: CLIENT_ID,
               store: store,
-              viewerPayload: buildViewerPayload(store),
+              audiencePayload: buildLocalAudiencePayload(store),
             });
           } catch (_) {}
+        }
+
+        // 4. Multi-device Cloud Sync (push whenever liveState/overlayState/freezeState changed)
+        if (opts.pushCloud && currentMode === 'admin') {
+          scheduleCloudPush(Boolean(opts.immediateCloud));
         }
 
         if (!opts.skipFullRender) {
@@ -2123,6 +2621,7 @@
       }
 
       function commitDraftChange(options) {
+        const opts = Object.assign({}, options || {});
         if (!store.manualPublish) {
           const diffs = computeDiffKeys(store.liveState, store.draftState);
           store.liveState = deepClone(store.draftState);
@@ -2130,80 +2629,79 @@
             store.overlayState.publishSeq += 1;
             store.overlayState.lastPublishedDiffs = diffs;
           }
+          opts.pushCloud = true;
+          opts.immediateCloud = !opts.skipFullRender;
         }
-        persistAll(options);
+        persistAll(opts);
       }
 
-      function setupSyncChannels(roomId) {
+      function setupBroadcastChannel(roomId) {
         if (broadcastChannel) {
           try { broadcastChannel.close(); } catch (_) {}
           broadcastChannel = null;
         }
         if (typeof BroadcastChannel !== 'undefined') {
-          broadcastChannel = new BroadcastChannel('rsr_scoreboard_ch_' + roomId);
+          broadcastChannel = new BroadcastChannel('rsr_v6_ch_' + roomId);
           broadcastChannel.onmessage = (event) => {
             const msg = event.data;
-            if (!msg || msg.roomId !== currentRoomId) return;
-            if (msg.type === 'VIEWER_READY' && currentMode === 'admin') {
+            if (!msg || msg.roomId !== currentRoomId || msg.senderId === CLIENT_ID) return;
+            if (msg.type === 'AUDIENCE_READY' && currentMode === 'admin') {
               broadcastChannel.postMessage({
                 type: 'RSR_STORE_SYNC',
                 roomId: currentRoomId,
+                senderId: CLIENT_ID,
                 store: store,
-                viewerPayload: buildViewerPayload(store),
+                audiencePayload: buildLocalAudiencePayload(store),
               });
             } else if (msg.type === 'RSR_STORE_SYNC') {
-              if (currentMode === 'viewer' && msg.viewerPayload) {
-                applyIncomingViewerPayload(msg.viewerPayload);
+              if (currentMode === 'audience' && msg.audiencePayload) {
+                applyIncomingLocalAudiencePayload(msg.audiencePayload);
               } else if (currentMode === 'admin' && msg.store && msg.store.updatedAt > store.updatedAt) {
                 store = normalizeStore(msg.store);
                 renderAll();
               }
             }
           };
-          if (currentMode === 'viewer') {
-            broadcastChannel.postMessage({ type: 'VIEWER_READY', roomId: currentRoomId });
+          if (currentMode === 'audience') {
+            broadcastChannel.postMessage({ type: 'AUDIENCE_READY', roomId: currentRoomId, senderId: CLIENT_ID });
           }
         }
       }
 
-      function applyIncomingViewerPayload(payload) {
+      function applyIncomingLocalAudiencePayload(payload) {
         if (!payload || !payload.liveState) return;
         const incomingLive = normalizeBoardState(payload.liveState);
+        const prevSeq = store.overlayState.publishSeq || 0;
         store.liveState = incomingLive;
         store.freezeState = { frozen: Boolean(payload.frozen), snapshot: payload.frozen ? incomingLive : null };
-        if (payload.overlayState) {
-          const prevSeq = store.overlayState.publishSeq || 0;
-          store.overlayState = Object.assign(createDefaultOverlayState(), payload.overlayState);
-          if (payload.soundEnabled !== undefined) store.soundEnabled = Boolean(payload.soundEnabled);
-          if (store.overlayState.publishSeq > prevSeq && currentMode === 'viewer') {
-            playRevealChime();
-          }
+        store.overlayState = normalizeOverlayState(payload.overlayState);
+        if (payload.soundEnabled !== undefined) store.soundEnabled = Boolean(payload.soundEnabled);
+        if (store.overlayState.publishSeq > prevSeq && currentMode === 'audience') {
+          playRevealChime();
         }
         store.updatedAt = payload.updatedAt || Date.now();
         renderAll();
       }
 
-      // PostMessage listener (works both for Admin receiving VIEWER_READY and Viewer receiving RSR_VIEWER_SYNC)
       window.addEventListener('message', (event) => {
         const data = event.data;
         if (!data || typeof data !== 'object') return;
-        if (data.type === 'VIEWER_READY' && currentMode === 'admin') {
-          if (event.source && !viewerPopup) viewerPopup = event.source;
-          pushToViewerPopup();
-        } else if (data.type === 'RSR_VIEWER_SYNC' && data.payload && currentMode === 'viewer') {
-          applyIncomingViewerPayload(data.payload);
+        if (data.type === 'AUDIENCE_READY' && currentMode === 'admin') {
+          if (event.source && !audiencePopup) audiencePopup = event.source;
+          pushToAudiencePopup();
+        } else if (data.type === 'RSR_AUDIENCE_SYNC' && data.payload && currentMode === 'audience') {
+          applyIncomingLocalAudiencePayload(data.payload);
         }
       });
 
-      // localStorage cross-tab fallback listener
       window.addEventListener('storage', (event) => {
         if (event.key !== storageKey(currentRoomId) || !event.newValue) return;
         try {
           const incoming = normalizeStore(JSON.parse(event.newValue));
-          if (incoming.updatedAt >= store.updatedAt) {
+          if (incoming.updatedAt > store.updatedAt) {
             const prevSeq = store.overlayState.publishSeq || 0;
             store = incoming;
-            if (currentMode === 'viewer' && store.overlayState.publishSeq > prevSeq) {
+            if (currentMode === 'audience' && store.overlayState.publishSeq > prevSeq) {
               playRevealChime();
             }
             renderAll();
@@ -2211,9 +2709,9 @@
         } catch (_) {}
       });
 
-      setInterval(updateViewerConnectedBadge, 1500);
+      setInterval(updateLocalPopupBadge, 1500);
 
-      // ==================== 4. SYNTHESIZED STUDIO WEB AUDIO (ZERO EXTERNAL FILES) ====================
+      // ==================== 5. SYNTHESIZED STUDIO WEB AUDIO (GONG, WARNING, FANFARE) ====================
       let audioCtx = null;
 
       function getAudioCtx() {
@@ -2309,7 +2807,7 @@
         });
       }
 
-      // ==================== 5. DIFF ENGINE & SCORE CALCULATIONS ====================
+      // ==================== 6. SCORE CALCULATIONS & DIFF TRACKING ====================
       function getActiveRound(board) {
         return board.rounds.find((r) => r.id === board.activeRoundId) || board.rounds[0];
       }
@@ -2432,16 +2930,47 @@
         if (btn) btn.disabled = undoStack.length === 0;
       }
 
-      // ==================== 6. UI HELPERS (TOAST, MODALS, FULLSCREEN) ====================
+      // ==================== 7. UI UTILITIES (CLIPBOARD, TOAST, MODALS, FULLSCREEN) ====================
+      function copyTextToClipboard(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (_) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function buildShareLink(isAudience) {
+        const base = (window.location.origin && window.location.origin !== 'null')
+          ? (window.location.origin + window.location.pathname)
+          : window.location.href.split('?')[0].split('#')[0];
+        const parts = [];
+        if (isAudience) parts.push('view=audience');
+        parts.push('room=' + encodeURIComponent(currentRoomId));
+        if (currentDbUrl) parts.push('db=' + encodeURIComponent(currentDbUrl));
+        return base + '?' + parts.join('&');
+      }
+
       let toastTimer = null;
       function showToast(msg) {
-        if (currentMode === 'viewer') return;
+        if (currentMode === 'audience') return;
         const el = document.getElementById('toastEl');
         if (!el) return;
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
       }
 
       let confirmCallback = null;
@@ -2467,25 +2996,25 @@
         }
       }
 
-      let viewerFloatTimer = null;
-      function showViewerFloatingBar() {
-        if (currentMode !== 'viewer') return;
-        const bar = document.getElementById('viewerFloatingBar');
+      let audienceFloatTimer = null;
+      function showAudienceFloatingBar() {
+        if (currentMode !== 'audience') return;
+        const bar = document.getElementById('audienceFloatingBar');
         bar.classList.remove('hidden');
         bar.classList.add('visible');
-        clearTimeout(viewerFloatTimer);
-        viewerFloatTimer = setTimeout(() => {
+        clearTimeout(audienceFloatTimer);
+        audienceFloatTimer = setTimeout(() => {
           bar.classList.remove('visible');
         }, 2500);
       }
 
-      window.addEventListener('mousemove', showViewerFloatingBar);
-      window.addEventListener('touchstart', showViewerFloatingBar, { passive: true });
+      window.addEventListener('mousemove', showAudienceFloatingBar);
+      window.addEventListener('touchstart', showAudienceFloatingBar, { passive: true });
 
-      // ==================== 7. RENDERING ENGINE ====================
+      // ==================== 8. RENDERING ENGINE ====================
       function getBoardForCurrentMode() {
-        if (currentMode === 'viewer') {
-          return getViewerEffectiveLiveBoard(store);
+        if (currentMode === 'audience') {
+          return getAudienceEffectiveLiveBoard(store);
         }
         return store.draftState;
       }
@@ -2509,7 +3038,7 @@
 
         toggle.checked = store.manualPublish;
         label.textContent = store.manualPublish ? 'ხელით გამოქვეყნება' : 'ავტო-გაშვება';
-        label.style.color = store.manualPublish ? 'var(--gold)' : '#6ee7b7';
+        label.style.color = store.manualPublish ? 'var(--gold)' : '#6EE7B7';
 
         const isFrozen = Boolean(store.freezeState && store.freezeState.frozen);
         freezeBadge.classList.toggle('hidden', !isFrozen);
@@ -2540,14 +3069,22 @@
         const activeRound = getActiveRound(board);
         const isOverall = board.viewTab === 'overall';
 
-        // Sync round name input ONLY if it's not actively being typed in
+        const dbInput = document.getElementById('dbUrlInput');
+        if (document.activeElement !== dbInput) {
+          dbInput.value = currentDbUrl;
+        }
+
+        const roomInput = document.getElementById('roomCodeInput');
+        if (document.activeElement !== roomInput) {
+          roomInput.value = currentRoomId;
+        }
+
         const roundNameInput = document.getElementById('adminRoundNameInput');
         if (document.activeElement !== roundNameInput) {
           roundNameInput.value = activeRound.name;
         }
         roundNameInput.disabled = isOverall;
 
-        // Question count controls
         const qInput = document.getElementById('questionCountInput');
         if (document.activeElement !== qInput) {
           qInput.value = String(activeRound.questionCount);
@@ -2558,13 +3095,11 @@
           btn.classList.toggle('active', Number(btn.dataset.qPreset) === activeRound.questionCount);
         });
 
-        // Layout mode toggle (visible when >10 questions and not overall tab)
         const layoutWrap = document.getElementById('layoutToggleWrap');
         layoutWrap.classList.toggle('hidden', isOverall || activeRound.questionCount <= 10);
         document.getElementById('btnLayout1Row').classList.toggle('active', board.layoutMode === '1row');
         document.getElementById('btnLayout2Row').classList.toggle('active', board.layoutMode === '2row');
 
-        // Auto-sort & Sound & Timer button states
         const sortBtn = document.getElementById('btnAutoSort');
         sortBtn.textContent = board.autoSort ? 'ავტო-დალაგება: ჩართ.' : 'ავტო-დალაგება: გამორთ.';
         sortBtn.className = board.autoSort ? 'btn btn-sm btn-gold' : 'btn btn-sm';
@@ -2575,11 +3110,7 @@
 
         document.getElementById('btnTimerStartPause').textContent = store.overlayState.timer.running ? '⏸ პაუზა' : '▶ დაწყება';
 
-        const roomInput = document.getElementById('roomCodeInput');
-        if (document.activeElement !== roomInput) {
-          roomInput.value = currentRoomId;
-        }
-
+        updateCloudStatusUI();
         renderRoundsTabs();
       }
 
@@ -2685,7 +3216,7 @@
         if (!subEl.querySelector('input')) subEl.textContent = board.subSuffix;
       }
 
-      function renderBoardGrid(board, justPublishedViewer, diffSet) {
+      function renderBoardGrid(board, justPublishedAudience, diffSet) {
         const wrap = document.getElementById('boardGridWrap');
         const headRow = document.getElementById('boardHeaderRow');
         const bodyRows = document.getElementById('boardBodyRows');
@@ -2724,10 +3255,16 @@
           });
         } else if (useTwoRows) {
           const midHead = document.createElement('div');
-          midHead.style.textAlign = 'center';
-          midHead.style.fontSize = '12px';
-          midHead.style.color = 'var(--steel)';
-          midHead.textContent = 'კითხვები (1 – ' + activeRound.questionCount + ')';
+          midHead.style.display = 'flex';
+          midHead.style.flexWrap = 'wrap';
+          midHead.style.alignItems = 'center';
+          midHead.style.justifyContent = 'center';
+          midHead.style.gap = '4px';
+          const labelSpan = document.createElement('span');
+          labelSpan.style.fontSize = '12px';
+          labelSpan.style.color = 'var(--slate-muted)';
+          labelSpan.textContent = 'კითხვები (1 – ' + activeRound.questionCount + ')';
+          midHead.appendChild(labelSpan);
           headRow.appendChild(midHead);
         } else {
           for (let q = 0; q < activeRound.questionCount; q++) {
@@ -2842,7 +3379,7 @@
                 const stateCls = val === 1 ? 'score-pill-1' : val === 0 ? 'score-pill-0' : 'score-pill-null';
                 const dirtyCls = isCellDirty(activeRound.id, team.id, q) ? ' score-pill-dirty' : '';
                 const activeCls = board.activeQuestion === q ? ' active-q' : '';
-                const flashCls = (justPublishedViewer && diffSet.has(activeRound.id + ':' + team.id + ':' + q)) ? ' reveal-flash' : '';
+                const flashCls = (justPublishedAudience && diffSet.has(activeRound.id + ':' + team.id + ':' + q)) ? ' reveal-flash' : '';
                 btn.className = 'score-pill pill-2row ' + stateCls + dirtyCls + activeCls + flashCls;
 
                 const numBadge = document.createElement('span');
@@ -2875,7 +3412,7 @@
 
               const stateCls = val === 1 ? 'score-pill-1' : val === 0 ? 'score-pill-0' : 'score-pill-null';
               const dirtyCls = isCellDirty(activeRound.id, team.id, q) ? ' score-pill-dirty' : '';
-              const flashCls = (justPublishedViewer && diffSet.has(activeRound.id + ':' + team.id + ':' + q)) ? ' reveal-flash' : '';
+              const flashCls = (justPublishedAudience && diffSet.has(activeRound.id + ':' + team.id + ':' + q)) ? ' reveal-flash' : '';
               btn.className = 'score-pill ' + stateCls + dirtyCls + flashCls;
               btn.textContent = val === 1 ? '1' : val === 0 ? '0' : '—';
 
@@ -2889,7 +3426,7 @@
           totalCol.className = 'col-total';
           const totalBtn = document.createElement('button');
           totalBtn.type = 'button';
-          totalBtn.className = 'total-score-btn' + (justPublishedViewer && diffSet.has('total:' + team.id) ? ' reveal-flash' : '');
+          totalBtn.className = 'total-score-btn' + (justPublishedAudience && diffSet.has('total:' + team.id) ? ' reveal-flash' : '');
           totalBtn.dataset.action = 'spotlight';
           totalBtn.dataset.teamId = team.id;
           totalBtn.textContent = String(getTeamDisplayScore(board, team.id));
@@ -2901,7 +3438,7 @@
         });
       }
 
-      // ==================== 8. OVERLAYS (SPOTLIGHT, PODIUM, BREAK, TIMER) ====================
+      // ==================== 9. OVERLAYS (OPAQUE SPOTLIGHT, PODIUM, BREAK, TIMER) ====================
       let lastSpotlightKey = '';
 
       function renderSpotlight(board) {
@@ -2954,13 +3491,13 @@
             badge.className = 'status-pill pill-saved';
             badge.style.fontSize = '13px';
             badge.style.padding = '7px 14px';
-            badge.innerHTML = '<span style="color:var(--slate-soft);">' + escapeHtml(r.name) + ':</span> <strong style="color:var(--gold);margin-left:4px;">' + getRoundScore(r, team.id) + '</strong>';
+            badge.innerHTML = '<span style="color:var(--slate-muted);">' + escapeHtml(r.name) + ':</span> <strong style="color:var(--gold);margin-left:4px;">' + getRoundScore(r, team.id) + '</strong>';
             wrap.appendChild(badge);
           });
           container.appendChild(wrap);
         } else {
           const qCount = activeRound.questionCount;
-          const cols = qCount <= 10 ? qCount : Math.ceil(qCount / 2); // 18 -> 9 cols (2 rows of 9!)
+          const cols = qCount <= 10 ? qCount : Math.ceil(qCount / 2);
           const grid = document.createElement('div');
           grid.className = 'sp-breakdown-grid';
           grid.style.setProperty('--sp-cols', String(Math.min(10, Math.max(4, cols))));
@@ -2990,8 +3527,9 @@
           canvas.height = window.innerHeight;
         };
         resize();
-        const colors = ['#f5c451', '#fde68a', '#34d399', '#60a5fa', '#ffffff'];
-        const pieces = Array.from({ length: 90 }, () => ({
+        window.addEventListener('resize', resize);
+        const colors = ['#F5B841', '#FDE68A', '#34D399', '#60A5FA', '#FFFFFF'];
+        const pieces = Array.from({ length: 95 }, () => ({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height - canvas.height,
           w: 6 + Math.random() * 6,
@@ -3017,7 +3555,7 @@
             ctx.translate(p.x, p.y);
             ctx.rotate(p.rot);
             ctx.fillStyle = p.color;
-            ctx.globalAlpha = 0.85;
+            ctx.globalAlpha = 0.88;
             ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
             ctx.restore();
           });
@@ -3049,9 +3587,9 @@
 
         const sorted = board.teams.slice().sort((a, b) => getTeamDisplayScore(board, b.id) - getTeamDisplayScore(board, a.id));
         const slots = [
-          { team: sorted[1], place: 2, medal: '🥈', label: 'მე-2 ადგილი', h: '155px', color: '#e2e8f0', border: 'rgba(203,213,225,0.45)', grad: 'rgba(203,213,225,0.18)' },
-          { team: sorted[0], place: 1, medal: '🥇', label: '1-ლი ადგილი', h: '215px', color: '#f5c451', border: 'rgba(245,196,81,0.72)', grad: 'rgba(245,196,81,0.24)' },
-          { team: sorted[2], place: 3, medal: '🥉', label: 'მე-3 ადგილი', h: '120px', color: '#fdba74', border: 'rgba(251,146,60,0.45)', grad: 'rgba(251,146,60,0.18)' },
+          { team: sorted[1], place: 2, medal: '🥈', label: 'მე-2 ადგილი', h: '155px', color: '#E2E8F0', border: 'rgba(203,213,225,0.45)', grad: 'rgba(203,213,225,0.18)' },
+          { team: sorted[0], place: 1, medal: '🥇', label: '1-ლი ადგილი', h: '215px', color: '#F5B841', border: 'rgba(245,184,65,0.72)', grad: 'rgba(245,184,65,0.24)' },
+          { team: sorted[2], place: 3, medal: '🥉', label: 'მე-3 ადგილი', h: '120px', color: '#FDBA74', border: 'rgba(251,146,60,0.45)', grad: 'rgba(251,146,60,0.18)' },
         ];
 
         const grid = document.getElementById('podiumGridEl');
@@ -3063,10 +3601,10 @@
             col.innerHTML =
               '<div class="podium-medal">' + s.medal + '</div>' +
               '<div class="podium-name">' + escapeHtml(s.team.name) + '</div>' +
-              '<div class="podium-score" style="color:' + s.color + ';">' + getTeamDisplayScore(board, s.team.id) + ' <span style="font-size:12px;color:var(--steel);">ქულა</span></div>' +
-              '<div class="podium-block" style="height:' + s.h + ';background:linear-gradient(180deg,' + s.grad + ',#091324);border-top:2px solid ' + s.border + ';border-left:1px solid ' + s.border + ';border-right:1px solid ' + s.border + ';">' +
+              '<div class="podium-score" style="color:' + s.color + ';">' + getTeamDisplayScore(board, s.team.id) + ' <span style="font-size:12px;color:var(--slate-muted);">ქულა</span></div>' +
+              '<div class="podium-block" style="height:' + s.h + ';background:linear-gradient(180deg,' + s.grad + ',#0E1729);border-top:2px solid ' + s.border + ';border-left:1px solid ' + s.border + ';border-right:1px solid ' + s.border + ';">' +
               '<div style="font-size:44px;font-weight:900;color:' + s.color + ';line-height:1;">' + s.place + '</div>' +
-              '<div style="font-size:12px;font-weight:700;color:var(--steel);margin-top:6px;">' + s.label + '</div></div>';
+              '<div style="font-size:12px;font-weight:700;color:var(--slate-muted);margin-top:6px;">' + s.label + '</div></div>';
           }
           grid.appendChild(col);
         });
@@ -3114,12 +3652,12 @@
 
         box.classList.remove('urgent');
         if (rem <= 5 && rem > 0) {
-          digits.style.color = '#fb7185';
-          fill.style.backgroundColor = '#f43f5e';
+          digits.style.color = '#FB7185';
+          fill.style.backgroundColor = '#F43F5E';
           box.classList.add('urgent');
         } else if (rem <= 10 && rem > 0) {
-          digits.style.color = '#fbbf24';
-          fill.style.backgroundColor = '#f59e0b';
+          digits.style.color = '#FBBF24';
+          fill.style.backgroundColor = '#F59E0B';
         } else {
           digits.style.color = 'var(--gold)';
           fill.style.backgroundColor = 'var(--gold)';
@@ -3141,7 +3679,7 @@
             t.remaining = 0;
             t.endAt = null;
             playGong(90);
-            persistAll();
+            persistAll({ pushCloud: true, immediateCloud: true });
           }
         }
       }, 250);
@@ -3154,23 +3692,23 @@
 
       function renderAll() {
         const board = getBoardForCurrentMode();
-        const justPublishedViewer = currentMode === 'viewer' && store.overlayState.publishSeq > lastRenderedPublishSeq;
-        if (currentMode === 'viewer') {
+        const justPublishedAudience = currentMode === 'audience' && store.overlayState.publishSeq > lastRenderedPublishSeq;
+        if (currentMode === 'audience') {
           lastRenderedPublishSeq = store.overlayState.publishSeq;
         }
-        const diffSet = new Set(justPublishedViewer ? (store.overlayState.lastPublishedDiffs || []) : []);
+        const diffSet = new Set(justPublishedAudience ? (store.overlayState.lastPublishedDiffs || []) : []);
 
         syncHeaderTextDisplays(board);
         renderPublishBar();
         renderAdminToolbarControls();
         renderTimerUI();
-        renderBoardGrid(board, justPublishedViewer, diffSet);
+        renderBoardGrid(board, justPublishedAudience, diffSet);
         renderSpotlight(board);
         renderPodium(board);
         renderBreakScreen(board);
       }
 
-      // ==================== 9. INLINE REAL <INPUT> EDITING (ZERO CONTENTEDITABLE) ====================
+      // ==================== 10. INLINE EDITING (REAL <INPUT> ELEMENTS) ====================
       function openInlineFieldEditor(targetEl, field) {
         if (currentMode !== 'admin' || targetEl.querySelector('input')) return;
         if (field === 'roundName' && store.draftState.viewTab === 'overall') return;
@@ -3185,7 +3723,7 @@
         input.type = 'text';
         input.className = 'inline-edit-input';
         input.value = initialVal;
-        input.style.width = Math.max(150, targetEl.offsetWidth + 36) + 'px';
+        input.style.width = Math.max(155, targetEl.offsetWidth + 36) + 'px';
 
         targetEl.textContent = '';
         targetEl.appendChild(input);
@@ -3195,7 +3733,7 @@
         let pushedUndo = false;
         let closed = false;
 
-        const applyValue = (rawVal) => {
+        const applyValue = (rawVal, immediateCloud) => {
           const val = rawVal.trim();
           if (!val) return;
           if (!pushedUndo) {
@@ -3204,7 +3742,7 @@
           }
           if (field === 'breakMessage') {
             store.overlayState.breakMessage = val;
-            persistAll({ skipFullRender: true });
+            persistAll({ skipFullRender: true, pushCloud: true, immediateCloud: Boolean(immediateCloud) });
           } else if (field === 'roundName') {
             activeRound.name = val;
             const adminInput = document.getElementById('adminRoundNameInput');
@@ -3218,15 +3756,13 @@
           }
         };
 
-        input.addEventListener('input', () => {
-          applyValue(input.value);
-        });
+        input.addEventListener('input', () => applyValue(input.value, false));
 
         const finish = (save) => {
           if (closed) return;
           closed = true;
           if (save) {
-            applyValue(input.value);
+            applyValue(input.value, true);
           } else if (pushedUndo && field !== 'breakMessage') {
             store.draftState = normalizeBoardState(undoStack.pop());
             document.getElementById('btnUndo').disabled = undoStack.length === 0;
@@ -3247,7 +3783,6 @@
         if (currentMode !== 'admin') return;
         const team = store.draftState.teams.find((t) => t.id === teamId);
         if (!team) return;
-
         const nameBtn = rowTeamCol.querySelector('.team-name-btn');
         if (!nameBtn) return;
 
@@ -3280,7 +3815,7 @@
         input.addEventListener('blur', () => finish(true));
       }
 
-      // ==================== 10. QUESTION COUNT & MODE SWITCHING ====================
+      // ==================== 11. QUESTION COUNT & MODE SWITCHING ====================
       function setQuestionCount(newCount) {
         if (store.draftState.viewTab === 'overall') return;
         const clamped = clampQCount(newCount);
@@ -3308,17 +3843,17 @@
 
       function applyMode(mode) {
         currentMode = mode;
-        document.body.classList.toggle('mode-viewer', mode === 'viewer');
+        document.body.classList.toggle('mode-audience', mode === 'audience');
         document.body.classList.toggle('mode-admin', mode === 'admin');
-        const floatBar = document.getElementById('viewerFloatingBar');
-        if (mode === 'viewer') {
+        const floatBar = document.getElementById('audienceFloatingBar');
+        if (mode === 'audience') {
           floatBar.classList.remove('hidden');
-          showViewerFloatingBar();
+          showAudienceFloatingBar();
           if (broadcastChannel) {
-            broadcastChannel.postMessage({ type: 'VIEWER_READY', roomId: currentRoomId });
+            broadcastChannel.postMessage({ type: 'AUDIENCE_READY', roomId: currentRoomId, senderId: CLIENT_ID });
           }
           if (window.opener && !window.opener.closed) {
-            try { window.opener.postMessage({ type: 'VIEWER_READY', roomId: currentRoomId }, '*'); } catch (_) {}
+            try { window.opener.postMessage({ type: 'AUDIENCE_READY', roomId: currentRoomId }, '*'); } catch (_) {}
           }
         } else {
           floatBar.classList.add('hidden');
@@ -3327,41 +3862,104 @@
         renderAll();
       }
 
-      function openViewerInNewWindow() {
+      function openAudienceInNewWindow() {
         const isDirectUrl = window.location.protocol === 'http:' || window.location.protocol === 'https:' || window.location.protocol === 'file:';
         if (isDirectUrl) {
-          const base = window.location.href.split('#')[0];
-          const viewerUrl = base + '#viewer&room=' + encodeURIComponent(currentRoomId);
-          viewerPopup = window.open(viewerUrl, 'rsr_viewer_' + currentRoomId, 'width=1366,height=768,menubar=no,toolbar=no,location=no,status=no');
-          if (!viewerPopup) {
+          const audienceUrl = buildShareLink(true);
+          audiencePopup = window.open(audienceUrl, 'rsr_audience_' + currentRoomId, 'width=1366,height=768,menubar=no,toolbar=no,location=no,status=no');
+          if (!audiencePopup) {
             showToast('ბრაუზერმა დაბლოკა ახალი ფანჯარა — დაუშვით Pop-up');
             return;
           }
-          setTimeout(pushToViewerPopup, 250);
-          setTimeout(pushToViewerPopup, 700);
-          updateViewerConnectedBadge();
+          setTimeout(pushToAudiencePopup, 250);
+          setTimeout(pushToAudiencePopup, 750);
+          updateLocalPopupBadge();
           showToast('📺 მაყურებლის ეკრანი გაიხსნა');
         } else {
-          // Fallback for sandboxed preview iframes (about:srcdoc)
-          viewerPopup = window.open('', 'rsr_viewer_' + currentRoomId, 'width=1366,height=768,menubar=no,toolbar=no,location=no,status=no');
-          if (!viewerPopup) {
+          // Sandboxed iframe preview fallback
+          audiencePopup = window.open('', 'rsr_audience_' + currentRoomId, 'width=1366,height=768,menubar=no,toolbar=no,location=no,status=no');
+          if (!audiencePopup) {
             showToast('ბრაუზერმა დაბლოკა ახალი ფანჯარა — დაუშვით Pop-up');
             return;
           }
-          const bootScript = '<script>window.__FORCE_VIEWER_MODE__=true;window.__FORCE_ROOM_ID__=' + JSON.stringify(currentRoomId) + ';<\/script>';
+          const bootScript =
+            '<script>window.__FORCE_AUDIENCE_MODE__=true;window.__FORCE_ROOM_ID__=' + JSON.stringify(currentRoomId) +
+            ';window.__FORCE_DB_URL__=' + JSON.stringify(currentDbUrl) + ';<\/script>';
           const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML.replace('<head>', '<head>' + bootScript);
-          viewerPopup.document.open();
-          viewerPopup.document.write(fullHtml);
-          viewerPopup.document.close();
-          setTimeout(pushToViewerPopup, 250);
-          setTimeout(pushToViewerPopup, 700);
-          updateViewerConnectedBadge();
+          audiencePopup.document.open();
+          audiencePopup.document.write(fullHtml);
+          audiencePopup.document.close();
+          setTimeout(pushToAudiencePopup, 250);
+          setTimeout(pushToAudiencePopup, 750);
+          updateLocalPopupBadge();
           showToast('📺 მაყურებლის ეკრანი გაიხსნა');
         }
       }
 
-      // ==================== 11. EVENT BINDINGS ====================
-      // Manual publish toggle, Publish Live, Revert Draft
+      // ==================== 12. EVENT LISTENERS ====================
+      // Cloud Connect & Share Link Buttons
+      function handleConnectCloud() {
+        const nextUrl = normalizeFirebaseDbUrl(document.getElementById('dbUrlInput').value);
+        const nextRoom = sanitizeRoomId(document.getElementById('roomCodeInput').value);
+        const roomChanged = nextRoom !== currentRoomId;
+
+        currentDbUrl = nextUrl;
+        currentRoomId = nextRoom;
+
+        try {
+          if (currentDbUrl) localStorage.setItem(LS_DB_URL_KEY, currentDbUrl);
+          else localStorage.removeItem(LS_DB_URL_KEY);
+          localStorage.setItem(LS_LAST_ROOM_KEY, currentRoomId);
+        } catch (_) {}
+
+        if (roomChanged) {
+          store = loadFromStorage(currentRoomId);
+          undoStack.length = 0;
+          document.getElementById('btnUndo').disabled = true;
+          lastCloudUpdatedAt = 0;
+          setupBroadcastChannel(currentRoomId);
+        }
+
+        renderAll();
+        if (!currentDbUrl) {
+          stopCloudSync();
+          cloudConnectedState = 'local';
+          updateCloudStatusUI();
+          showToast('⚪ გადართულია ლოკალურ რეჟიმზე (ოთახი: ' + currentRoomId + ')');
+        } else {
+          startCloudSync(true);
+        }
+      }
+
+      document.getElementById('btnConnectCloud').addEventListener('click', handleConnectCloud);
+      document.getElementById('dbUrlInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); handleConnectCloud(); }
+      });
+      document.getElementById('roomCodeInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); handleConnectCloud(); }
+      });
+
+      document.getElementById('btnCopyAudienceLink').addEventListener('click', () => {
+        if (!currentDbUrl) return;
+        const link = buildShareLink(true);
+        if (copyTextToClipboard(link)) {
+          showToast('📺 მაყურებლის ონლაინ ბმული დაკოპირდა!');
+        } else {
+          showToast('კოპირება ვერ მოხერხდა');
+        }
+      });
+
+      document.getElementById('btnCopyAdminLink').addEventListener('click', () => {
+        if (!currentDbUrl) return;
+        const link = buildShareLink(false);
+        if (copyTextToClipboard(link)) {
+          showToast('🛠️ ადმინის ონლაინ ბმული დაკოპირდა!');
+        } else {
+          showToast('კოპირება ვერ მოხერხდა');
+        }
+      });
+
+      // Manual Publish Toggle, Publish Live, Revert Draft
       document.getElementById('toggleManualPublish').addEventListener('change', (e) => {
         store.manualPublish = e.target.checked;
         if (!store.manualPublish) {
@@ -3371,11 +3969,12 @@
             store.overlayState.publishSeq += 1;
             store.overlayState.lastPublishedDiffs = diffs;
           }
+          persistAll({ pushCloud: true, immediateCloud: true });
           showToast('ავტო-გაშვება ჩართულია');
         } else {
+          persistAll();
           showToast('ხელით გამოქვეყნება ჩართულია');
         }
-        persistAll();
       });
 
       function publishDraftToLive() {
@@ -3386,8 +3985,8 @@
         store.overlayState.publishSeq += 1;
         store.overlayState.lastPublishedDiffs = diffs;
         playRevealChime();
-        persistAll();
-        showToast('🚀 შედეგები გაშვებულია მაყურებლის ეკრანზე!');
+        persistAll({ pushCloud: true, immediateCloud: true });
+        showToast('🚀 შედეგები გაშვებულია ყველა მაყურებლის ეკრანზე!');
       }
 
       document.getElementById('btnPublishLive').addEventListener('click', publishDraftToLive);
@@ -3396,17 +3995,16 @@
         pushUndo();
         store.draftState = deepClone(store.liveState);
         persistAll();
-        showToast('↩ ცვლილებები გაუქმდა');
+        showToast('↩ შეუნახავი ცვლილებები გაუქმდა');
       });
 
-      // Dedicated Admin Round Name Input (never loses focus/cursor, saves on every keystroke!)
+      // Dedicated Admin Round Name Input (never loses focus)
       document.getElementById('adminRoundNameInput').addEventListener('input', (e) => {
         if (store.draftState.viewTab === 'overall') return;
         const activeRound = getActiveRound(store.draftState);
         const val = e.target.value;
         activeRound.name = val.trim() ? val : 'ტური';
 
-        // Update UI elements directly without re-rendering the input
         const tabBtn = document.querySelector('[data-round-tab-id="' + activeRound.id + '"]');
         if (tabBtn) tabBtn.textContent = activeRound.name;
         const boardSub = document.getElementById('boardRoundNameEl');
@@ -3415,7 +4013,7 @@
         commitDraftChange({ skipFullRender: true });
       });
 
-      // Question Count controls (-, numeric input, +, preset chips 6/12/18/24)
+      // Question Count controls
       document.getElementById('btnDecQ').addEventListener('click', () => {
         setQuestionCount(getActiveRound(store.draftState).questionCount - 1);
       });
@@ -3449,13 +4047,13 @@
         commitDraftChange();
       });
 
-      // Viewer Launch Buttons
-      document.getElementById('btnOpenViewerWindow').addEventListener('click', openViewerInNewWindow);
-      document.getElementById('btnSwitchViewerHere').addEventListener('click', () => applyMode('viewer'));
-      document.getElementById('btnViewerFullscreen').addEventListener('click', toggleFullscreen);
-      document.getElementById('btnViewerExit').addEventListener('click', () => applyMode('admin'));
+      // Audience Launch & Floating Controls
+      document.getElementById('btnOpenAudienceWindow').addEventListener('click', openAudienceInNewWindow);
+      document.getElementById('btnSwitchAudienceHere').addEventListener('click', () => applyMode('audience'));
+      document.getElementById('btnAudienceFullscreen').addEventListener('click', toggleFullscreen);
+      document.getElementById('btnAudienceExit').addEventListener('click', () => applyMode('admin'));
 
-      // Inline Editing Click Delegation (Brand, Main Title, Round Name, Subtitle, Column Header, Break Message)
+      // Inline Editing Click Delegation
       document.addEventListener('click', (e) => {
         if (currentMode !== 'admin') return;
         const trigger = e.target.closest('[data-inline-field]');
@@ -3464,7 +4062,7 @@
         }
       });
 
-      // Board Body Click Delegation (Cycle score, Spotlight, Edit team, Delete team)
+      // Board Body Click Delegation (Cycle Score, Spotlight, Edit Team, Delete Team)
       document.getElementById('boardBodyRows').addEventListener('click', (e) => {
         const btn = e.target.closest('button[data-action]');
         if (!btn) return;
@@ -3475,7 +4073,7 @@
           store.overlayState.spotlightTeamId = teamId;
           store.overlayState.showPodium = false;
           store.overlayState.showBreak = false;
-          persistAll();
+          persistAll({ pushCloud: true, immediateCloud: true });
           return;
         }
 
@@ -3490,7 +4088,7 @@
             round.scores[teamId] = Array(round.questionCount).fill(null);
           }
           const cur = round.scores[teamId][qIdx];
-          // Cycle: null -> 1 -> 0 -> null
+          // Cycle: — -> 1 -> 0 -> —
           round.scores[teamId][qIdx] = (cur === null || cur === undefined) ? 1 : cur === 1 ? 0 : null;
           commitDraftChange();
         } else if (action === 'edit-team') {
@@ -3512,29 +4110,29 @@
         }
       });
 
-      // Spotlight Navigation
+      // Spotlight Navigation (syncs live to all connected Audience devices)
       function navigateSpotlight(step) {
         const teams = getOrderedTeams(getBoardForCurrentMode());
         const idx = teams.findIndex((t) => t.id === store.overlayState.spotlightTeamId);
         if (idx === -1 || teams.length === 0) return;
         store.overlayState.spotlightTeamId = teams[(idx + step + teams.length) % teams.length].id;
-        persistAll();
+        persistAll({ pushCloud: true, immediateCloud: true });
       }
 
       document.getElementById('btnSpPrev').addEventListener('click', () => navigateSpotlight(-1));
       document.getElementById('btnSpNext').addEventListener('click', () => navigateSpotlight(1));
       document.getElementById('btnCloseSpotlight').addEventListener('click', () => {
         store.overlayState.spotlightTeamId = null;
-        persistAll();
+        persistAll({ pushCloud: true, immediateCloud: true });
       });
 
-      // Timer, Sound, Freeze, Podium, Break
+      // Studio Timer, Sound, Freeze, Podium, Break (all synced live to Cloud + Local Audience)
       document.querySelectorAll('.timer-preset-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const sec = Number(btn.dataset.timer);
           store.overlayState.timer = { duration: sec, remaining: sec, running: false, visible: true, endAt: null };
           warnedAt10 = false;
-          persistAll();
+          persistAll({ pushCloud: true, immediateCloud: true });
         });
       });
 
@@ -3552,7 +4150,7 @@
           warnedAt10 = t.remaining <= 10;
           playGong(116);
         }
-        persistAll();
+        persistAll({ pushCloud: true, immediateCloud: true });
       });
 
       document.getElementById('btnTimerReset').addEventListener('click', () => {
@@ -3561,31 +4159,31 @@
         t.running = false;
         t.endAt = null;
         warnedAt10 = false;
-        persistAll();
+        persistAll({ pushCloud: true, immediateCloud: true });
       });
 
       document.getElementById('btnTimerShowToggle').addEventListener('click', () => {
         const t = store.overlayState.timer;
         t.visible = !t.visible;
         if (!t.visible) { t.running = false; t.endAt = null; }
-        persistAll();
+        persistAll({ pushCloud: true, immediateCloud: true });
       });
 
       document.getElementById('btnSoundToggle').addEventListener('click', () => {
         store.soundEnabled = !store.soundEnabled;
-        persistAll();
+        persistAll({ pushCloud: true, immediateCloud: true });
       });
 
       document.getElementById('btnFreezeToggle').addEventListener('click', () => {
         if (!store.freezeState.frozen) {
           store.freezeState = { frozen: true, snapshot: deepClone(store.liveState) };
-          persistAll();
+          persistAll({ pushCloud: true, immediateCloud: true });
           showToast('❄️ მაყურებლის ეკრანი გაყინულია');
         } else {
           store.freezeState = { frozen: false, snapshot: null };
           store.overlayState.publishSeq += 1;
           playRevealChime();
-          persistAll();
+          persistAll({ pushCloud: true, immediateCloud: true });
           showToast('🔥 შედეგები გამჟღავნებულია მაყურებლის ეკრანზე!');
         }
       });
@@ -3595,24 +4193,24 @@
         store.overlayState.showBreak = false;
         store.overlayState.spotlightTeamId = null;
         if (store.overlayState.showPodium) playVictoryFanfare();
-        persistAll();
+        persistAll({ pushCloud: true, immediateCloud: true });
       });
 
       document.getElementById('btnClosePodium').addEventListener('click', () => {
         store.overlayState.showPodium = false;
-        persistAll();
+        persistAll({ pushCloud: true, immediateCloud: true });
       });
 
       document.getElementById('btnBreakToggle').addEventListener('click', () => {
         store.overlayState.showBreak = !store.overlayState.showBreak;
         store.overlayState.showPodium = false;
         store.overlayState.spotlightTeamId = null;
-        persistAll();
+        persistAll({ pushCloud: true, immediateCloud: true });
       });
 
       document.getElementById('btnCloseBreak').addEventListener('click', () => {
         store.overlayState.showBreak = false;
-        persistAll();
+        persistAll({ pushCloud: true, immediateCloud: true });
       });
 
       // Teams, Auto-Sort, Undo, Clear Round
@@ -3685,18 +4283,7 @@
         if (cb) cb();
       });
 
-      // Room Switch, JSON Backup / Import, CSV Export
-      document.getElementById('btnSwitchRoom').addEventListener('click', () => {
-        const nextRoom = sanitizeRoomId(document.getElementById('roomCodeInput').value);
-        currentRoomId = nextRoom;
-        store = loadFromStorage(currentRoomId);
-        undoStack.length = 0;
-        document.getElementById('btnUndo').disabled = true;
-        setupSyncChannels(currentRoomId);
-        persistAll();
-        showToast('ოთახი: ' + currentRoomId);
-      });
-
+      // JSON Backup / Restore & CSV Export
       document.getElementById('btnBackupJson').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
@@ -3721,7 +4308,7 @@
             const parsed = JSON.parse(String(reader.result));
             pushUndo();
             store = normalizeStore(parsed);
-            persistAll();
+            persistAll({ pushCloud: true, immediateCloud: true });
             showToast('📂 ბექაპი წარმატებით ჩაიტვირთა');
           } catch (_) {
             showToast('ფაილი დაზიანებულია ან არასწორი ფორმატისაა');
@@ -3770,9 +4357,9 @@
         showToast('⬇ CSV ფაილი ჩამოიტვირთა');
       });
 
-      // Double-click in Viewer mode: brandLabel exits to Admin, empty background toggles Fullscreen
+      // Double-click in Audience mode: INTELLECTUAL CHAMPIONSHIP exits to Admin, empty background toggles Fullscreen
       document.addEventListener('dblclick', (e) => {
-        if (currentMode !== 'viewer') return;
+        if (currentMode !== 'audience') return;
         if (e.target && e.target.id === 'brandLabelEl') {
           applyMode('admin');
         } else if (!e.target.closest('button')) {
@@ -3780,12 +4367,12 @@
         }
       });
 
-      // ==================== 12. KEYBOARD SHORTCUTS (ENGLISH & GEORGIAN LAYOUT SAFE) ====================
+      // ==================== 13. KEYBOARD SHORTCUTS (ENGLISH & GEORGIAN LAYOUT SAFE) ====================
       document.addEventListener('keydown', (e) => {
         const tag = document.activeElement && document.activeElement.tagName;
         const isTyping = tag === 'INPUT' || tag === 'TEXTAREA';
 
-        // Ctrl+Enter -> Publish Draft to Live (works even from inputs)
+        // Ctrl+Enter -> Publish Draft to Live (works even while editing an input)
         if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && currentMode === 'admin') {
           e.preventDefault();
           publishDraftToLive();
@@ -3794,21 +4381,21 @@
 
         if (isTyping) return;
 
-        // Physical KeyF -> Fullscreen (works on BOTH English F and Georgian ფ!)
+        // Physical KeyF -> Fullscreen (works on both English F and Georgian ფ)
         if (e.code === 'KeyF' && !e.ctrlKey && !e.metaKey && !e.altKey) {
           e.preventDefault();
           toggleFullscreen();
           return;
         }
 
-        // Shift + Physical KeyA -> Exit Viewer mode (works on BOTH English A and Georgian ა!)
-        if (e.shiftKey && e.code === 'KeyA' && currentMode === 'viewer') {
+        // Shift + Physical KeyA -> Return to Admin (works on both English A and Georgian ა)
+        if (e.shiftKey && e.code === 'KeyA' && currentMode === 'audience') {
           e.preventDefault();
           applyMode('admin');
           return;
         }
 
-        // Ctrl + Physical KeyZ -> Undo (works on BOTH English Z and Georgian ზ!)
+        // Ctrl + Physical KeyZ -> Undo (works on both English Z and Georgian ზ)
         if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ' && currentMode === 'admin') {
           e.preventDefault();
           performUndo();
@@ -3822,28 +4409,33 @@
           else if (e.key === 'Escape') {
             e.preventDefault();
             store.overlayState.spotlightTeamId = null;
-            persistAll();
+            persistAll({ pushCloud: true, immediateCloud: true });
           }
         } else if (e.key === 'Escape' && currentMode === 'admin') {
           if (store.overlayState.showPodium || store.overlayState.showBreak) {
             store.overlayState.showPodium = false;
             store.overlayState.showBreak = false;
-            persistAll();
+            persistAll({ pushCloud: true, immediateCloud: true });
           }
         }
       });
 
-      // ==================== 13. BOOTSTRAP ====================
-      setupSyncChannels(currentRoomId);
+      // ==================== 14. BOOTSTRAP ====================
+      setupBroadcastChannel(currentRoomId);
       applyMode(currentMode);
 
-      // Ensure initial state is persisted immediately on first visit
       try {
         if (!localStorage.getItem(storageKey(currentRoomId))) {
           localStorage.setItem(storageKey(currentRoomId), JSON.stringify(store));
         }
-        flashSaveIndicator(store.updatedAt);
+        flashSaveIndicator(store.updatedAt, false);
       } catch (_) {}
+
+      if (currentDbUrl) {
+        startCloudSync(false);
+      } else {
+        updateCloudStatusUI();
+      }
     })();
   </script>
 </body>
