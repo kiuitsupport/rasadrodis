@@ -4168,19 +4168,19 @@
         const sorted = board.teams.slice().sort((a, b) => getTeamDisplayScore(board, b.id) - getTeamDisplayScore(board, a.id));
         const slots = [
           {
-            team: sorted[1], place: 2, medal: '🥈', label: 'მე-2 ადგილი', h: '155px',
+            team: sorted[1], place: 2, medal: '🥈', label: 'II ადგილი', h: '155px',
             color: light ? '#475569' : '#E2E8F0',
             border: light ? '#94A3B8' : 'rgba(203,213,225,0.45)',
             grad: light ? 'rgba(148,163,184,0.2)' : 'rgba(203,213,225,0.18)',
           },
           {
-            team: sorted[0], place: 1, medal: '🥇', label: '1-ლი ადგილი', h: '215px',
+            team: sorted[0], place: 1, medal: '🥇', label: 'I ადგილი', h: '215px',
             color: 'var(--accent)',
             border: 'var(--accent-border)',
             grad: 'var(--accent-soft)',
           },
           {
-            team: sorted[2], place: 3, medal: '🥉', label: 'მე-3 ადგილი', h: '120px',
+            team: sorted[2], place: 3, medal: '🥉', label: 'III ადგილი', h: '120px',
             color: light ? '#C2410C' : '#FDBA74',
             border: light ? '#FB923C' : 'rgba(251,146,60,0.45)',
             grad: light ? 'rgba(251,146,60,0.2)' : 'rgba(251,146,60,0.18)',
